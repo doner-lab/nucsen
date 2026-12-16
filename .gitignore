@@ -1,0 +1,42 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+build/
+
+# Logs
+*.log
+npm-debug.log*
+
+# Environment
+.env
+.env.local
+.env.*.local
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+ehthumbs.db
+
+# Temporary
+.tmp/
+temp/
+.cache/
+
+# Local files
+local-config.js
+
+# Git toolchain (local-only, never commit)
+.tools/
+*.exe
+install-git-and-init.ps1
+
+# Recycle bin of extracted files
+.git_recycle/
