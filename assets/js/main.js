@@ -144,31 +144,38 @@ if (slides.length > 1) {
 (function () {
   var params = new URLSearchParams(window.location.search);
   if (!params.get('m')) return;
-  var label = params.get('label') || params.get('m');
-  var img = params.get('img');
-  var pdf = params.get('pdf');
+  var model = params.get('m');
+  var label = decodeURIComponent(params.get('label') || model);
+  var img = decodeURIComponent(params.get('img') || '');
+  var pdf = decodeURIComponent(params.get('pdf') || '');
 
-  // Update title
-  var h1 = document.querySelector('.product-detail h1, main h1');
+  // Update h1 — use id if present, else fallback
+  var h1 = document.getElementById('pdTitle') || document.querySelector('main h1');
   if (h1) h1.textContent = label;
-  document.title = label + ' — Datasheet | Nucsen';
+  document.title = label + ' | Nucsen';
 
-  // Update breadcrumb last item
-  var bc = document.querySelector('.breadcrumb span:last-child, .breadcrumb a:last-child');
-  if (bc) bc.textContent = label;
+  // Update breadcrumb
+  var bc = document.getElementById('pdBreadcrumb');
+  if (bc) bc.textContent = model;
 
   // Replace hero image
   if (img) {
-    var imgs = document.querySelectorAll('.product-detail img, main img.hero-img, .product-images img');
-    imgs.forEach(function (imgEl) { imgEl.src = img; imgEl.alt = label; });
+    var mainImg = document.getElementById('pdMainImg');
+    if (mainImg) { mainImg.src = img; mainImg.alt = label; }
+    // Also update the 4 thumbnail images
+    document.querySelectorAll('.product-images img, .grid-cols-4 img, .border.rounded-sm img').forEach(function (el) {
+      el.src = img; el.alt = label;
+    });
   }
 
-  // Replace PDF buttons
+  // Replace PDF button
   if (pdf) {
-    document.querySelectorAll('a[href$="_en.pdf"], a.btn-outline[href]').forEach(function (btn) {
-      if (btn.textContent.match(/[Dd]ownload/)) {
-        btn.href = pdf;
-      }
-    });
+    var pb = document.getElementById('pdPdfBtn');
+    if (pb) { pb.href = pdf; }
+    else {
+      document.querySelectorAll('a.btn-outline').forEach(function (btn) {
+        if (btn.textContent.match(/[Dd]ownload/) || btn.href.match(/\.pdf$/)) btn.href = pdf;
+      });
+    }
   }
 })();

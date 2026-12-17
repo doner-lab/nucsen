@@ -9,7 +9,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>tailwind.config={theme:{extend:{colors:{brand:{red:'#DC002F',charcoal:'#2E3133',dark:'#333333',mid:'#484B4C',muted:'#707273',line:'#e5e7eb',soft:'#FAFAFA'}}}}}</script>
-  <link rel="stylesheet" href="assets/css/style.css?v=11" />
+  <link rel="stylesheet" href="assets/css/style.css?v=13" />
   <!-- SEO: canonical, Open Graph, Twitter Cards -->
   <link rel="canonical" href="https://doner-lab.github.io/nucsen/product-detail.html" />
   <meta property="og:type" content="product" />
@@ -323,12 +323,12 @@
   <!-- Product Hero -->
   <section class="py-12 bg-white border-b border-brand-line">
     <div class="container-n">
-      <div class="breadcrumb mb-4"><a href="index.html">Home</a> / <a href="products.html">Products</a> / <a href="products.html#vi">Voltage / Current</a> / AM5H-A</div>
+      <div class="breadcrumb mb-4"><a href="index.html">Home</a> / <a href="products.html">Products</a> / <a href="products.html#vi">Voltage / Current</a> / <span id="pdBreadcrumb">AM5H-A</span></div>
       <div class="grid md:grid-cols-5 gap-10">
         <!-- Image -->
         <div class="md:col-span-2">
           <div class="border border-brand-line rounded-sm overflow-hidden aspect-square mb-3">
-            <img src="assets/images/products/GA5.jpg" alt="AM5H-A 5-digit V/I Controller" class="w-full h-full object-cover"/>
+            <img id="pdMainImg" src="assets/images/products/GA5.jpg" alt="AM5H-A" class="w-full h-full object-cover"/>
           </div>
           <div class="grid grid-cols-4 gap-2">
             <div class="aspect-square border border-brand-line rounded-sm overflow-hidden">
@@ -351,7 +351,7 @@
             <span class="inline-block px-3 py-1 bg-brand-red text-white text-xs font-bold uppercase tracking-wider rounded-sm">Smart Series</span>
             <span class="inline-block px-3 py-1 bg-brand-soft border border-brand-line text-brand-mid text-xs font-semibold rounded-sm">CE · RoHS</span>
           </div>
-          <h1 class="text-3xl md:text-4xl font-extrabold text-brand-dark mb-2 leading-tight">AM5H-A — 5-digit Smart Voltage / Current Controller</h1>
+          <h1 id="pdTitle" class="text-3xl md:text-4xl font-extrabold text-brand-dark mb-2 leading-tight">AM5H-A — 5-digit Smart Voltage / Current Controller</h1>
           <div class="text-brand-mid text-lg mb-5">Microprocessor-programmable panel meter · 1–4 Alarms · Isolated 0~10V / 4~20mA Retransmission · RS-485 MODBUS RTU</div>
 
           <div class="grid grid-cols-2 md:grid-cols-3 gap-x-6 gap-y-2 text-sm mb-6 pb-6 border-b border-brand-line">
@@ -365,7 +365,7 @@
 
           <div class="flex gap-3 flex-wrap">
             <a href="contact.html" class="btn btn-primary">Request a Quote →</a>
-            <a href="https://www.alstc.com/manual-en/AM5H-A_en.pdf" class="btn btn-outline" target="_blank" rel="noopener">Download Datasheet (PDF · 480 KB)</a>
+            <a id="pdPdfBtn" href="https://www.alstc.com/manual-en/AM5H-A_en.pdf" class="btn btn-outline" target="_blank" rel="noopener">Download Datasheet (PDF · 480 KB)</a>
           </div>
 
           <div class="mt-6 flex gap-6 text-sm">
@@ -542,6 +542,6 @@
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=11"></script>
+  <script src="assets/js/main.js?v=13"></script>
 </body>
 </html>
