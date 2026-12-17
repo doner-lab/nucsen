@@ -969,3 +969,16 @@ body.is-mega-open::before {
   .prod-popover::before { display: none; }
   .prod-content { padding-left: 0; }
 }
+
+/* ============ ALL mega-menus → full-width viewport overlay ============ */
+/* 放文件末尾确保最后声明，覆盖所有前置共享样式 */
+.nav-item { position: static; }
+.nav-item .mega-menu {
+  position: fixed !important;
+  top: var(--nav-h, 105px) !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100vw !important;
+  max-width: none !important;
+  transform: none !important;
+}
