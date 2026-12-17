@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
@@ -12,35 +12,304 @@
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
 <body>
+  <!-- ==================== HEADER ==================== -->
   <header class="site-header">
-    <div class="utility-bar hidden md:block">
+    <!-- Utility Bar -->
+    <div class="h-9 bg-[#f5f5f5] border-b border-brand-line text-xs text-brand-mid hidden md:block">
       <div class="container-n flex items-center justify-between h-full">
-        <div class="flex items-center gap-5"><span>📞 +886-2-8686-5330</span><span>✉️ sales@nucsen.com</span></div>
-        <div class="flex items-center gap-4"><a href="contact.html">Get a Quote</a><span class="text-brand-muted">|</span><span>Taiwan / English</span></div>
+        <div class="flex items-center gap-4">
+          <a href="tel:+886-2-8686-5330" class="hover:text-brand-red font-medium">📞 +886-2-8686-5330</a>
+          <span class="text-brand-muted">|</span>
+          <a href="mailto:sales@nucsen.com" class="hover:text-brand-red font-medium">✉️ sales@nucsen.com</a>
+        </div>
+        <div class="flex items-center gap-3">
+          <a href="#" class="hover:text-brand-red">Sign In</a>
+          <span class="text-brand-muted">|</span>
+          <span class="text-brand-muted">🌐 Taiwan / English</span>
+        </div>
       </div>
     </div>
-    <div class="main-nav-row">
+
+    <!-- Main Nav Row -->
+    <div class="h-[68px] border-b border-brand-line bg-white">
       <div class="container-n flex items-center justify-between h-full">
         <a href="index.html" class="flex items-center gap-2 font-extrabold text-brand-dark text-xl">
-          <span class="inline-flex w-9 h-9 rounded-sm bg-brand-red items-center justify-center font-black">N</span>Nucsen
+          <span class="inline-flex w-9 h-9 rounded-sm bg-brand-red items-center justify-center font-black text-white">N</span>
+          Nucsen
         </a>
-        <nav class="hidden md:flex items-center gap-8">
-          <a href="products.html" class="nav-link active">Products</a>
-          <a href="about.html" class="nav-link">About Us</a>
-          <a href="download.html" class="nav-link">Downloads</a>
-          <a href="contact.html" class="nav-link">Contact</a>
+
+        <nav class="hidden md:flex items-center h-full">
+          <ul class="flex items-center h-full text-[14px] font-bold">
+
+            <!-- ============================================= -->
+            <!-- PRODUCTS — Text-only nested mega-menu         -->
+            <!-- ============================================= -->
+            <li class="nav-item">
+              <a class="nav-trigger" href="products.html">Products<span class="nav-arrow">▾</span></a>
+              <div class="mega-menu">
+                <div class="mega-menu-body">
+                  <div class="container-n py-8">
+                    <div class="grid grid-cols-4 gap-6">
+                      <div>
+                        <a href="products.html#vi" class="mega-heading">Voltage / Current Meters</a>
+                        <ul class="mega-sub space-y-1.5 mt-3 text-[13px] text-brand-mid">
+                          <li><a href="product-detail.html">AM5H-A Smart V/I Controller</a></li>
+                          <li><a href="products.html#vi">LM5 Industrial V/I · 5 Alarms</a></li>
+                          <li><a href="products.html#vi">GA4 / GA5 / GA6 Indicators</a></li>
+                          <li><a href="products.html#vi">AM5S-A Compact 24×48</a></li>
+                          <li><a href="products.html#vi">AMB-A / AMB-D / AMB-M</a></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <a href="products.html#power" class="mega-heading">Power / Multi-Function</a>
+                        <ul class="mega-sub space-y-1.5 mt-3 text-[13px] text-brand-mid">
+                          <li><a href="products.html#power">APM 96×96 Multi-Function</a></li>
+                          <li><a href="products.html#power">AM5P-W / VAR / PF</a></li>
+                          <li><a href="products.html#power">AM5P-FW 10-digit Watt-hour</a></li>
+                          <li><a href="products.html#power">GRVA 3-Phase Protection Relay</a></li>
+                          <li><a href="products.html#power">GPVA 3-Input DC Multi</a></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <a href="products.html#temp" class="mega-heading">Temperature Controllers</a>
+                        <ul class="mega-sub space-y-1.5 mt-3 text-[13px] text-brand-mid">
+                          <li><a href="products.html#temp">AM5H-A-T PT-100</a></li>
+                          <li><a href="products.html#temp">AM5H-T Thermocouple B/E/J/K/R/S/T</a></li>
+                          <li><a href="products.html#temp">LM5-T / AM5S-A-T / AM5S-T</a></li>
+                          <li><a href="products.html#temp">GA4-T / GA5-T / GA6-T</a></li>
+                          <li><a href="products.html#temp">AM5H-DD Temp/Humidity</a></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <a href="products.html#press" class="mega-heading">Pressure / Vacuum</a>
+                        <ul class="mega-sub space-y-1.5 mt-3 text-[13px] text-brand-mid">
+                          <li><a href="products.html#press">AM5H-A-2 Pressure Controller</a></li>
+                          <li><a href="products.html#press">LM5-2 Industrial</a></li>
+                          <li><a href="products.html#press">GA4-2 / GA5-2 / GA6-2</a></li>
+                          <li><a href="products.html#press">AM5H-BD Dual-Input</a></li>
+                          <li><a href="products.html#press">BPS Pressure Transmitter</a></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <a href="products.html#flow" class="mega-heading">Flow / Totalizer</a>
+                        <ul class="mega-sub space-y-1.5 mt-3 text-[13px] text-brand-mid">
+                          <li><a href="products.html#flow">GTA / GTR 10-digit Totalizer</a></li>
+                          <li><a href="products.html#flow">KFM-A / KFM-R / KFM-C</a></li>
+                          <li><a href="products.html#flow">KFS-A / KFS-R / KFS-C Compact</a></li>
+                          <li><a href="products.html#flow">GTA / GDA6 / GDR6 6-digit</a></li>
+                          <li><a href="products.html#flow">GAH Amp / Amp-Hour</a></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <a href="products.html#counter" class="mega-heading">Counters / RPM / Frequency</a>
+                        <ul class="mega-sub space-y-1.5 mt-3 text-[13px] text-brand-mid">
+                          <li><a href="products.html#counter">AM5H-CT Batch Counter</a></li>
+                          <li><a href="products.html#counter">AM6H-C / GC6 6-digit</a></li>
+                          <li><a href="products.html#counter">GR5 / GR6 RPM / Freq</a></li>
+                          <li><a href="products.html#counter">AM5H-R RPM / Line Speed</a></li>
+                          <li><a href="products.html#counter">AM5S-C / AM5S-R Compact</a></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <a href="products.html#iso" class="mega-heading">Signal Isolators / Transmitters</a>
+                        <ul class="mega-sub space-y-1.5 mt-3 text-[13px] text-brand-mid">
+                          <li><a href="products.html#iso">GT / GTD Slim Isolator 6mm</a></li>
+                          <li><a href="products.html#iso">AT / ATD Analog Isolator</a></li>
+                          <li><a href="products.html#iso">ATM-A / ATM-R / ATM-T Display TX</a></li>
+                          <li><a href="products.html#iso">GMTA / GMDA Dual-Output 5-digit</a></li>
+                          <li><a href="products.html#iso">ATM-M / ATM-RH / GMTR Math &amp; Pulse</a></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <a href="products.html#comm" class="mega-heading">MODBUS RTU / Communication</a>
+                        <ul class="mega-sub space-y-1.5 mt-3 text-[13px] text-brand-mid">
+                          <li><a href="products.html#comm">AM5H-S Comm Display</a></li>
+                          <li><a href="products.html#comm">AM5H-S01 Multi-Function Comm</a></li>
+                          <li><a href="products.html#comm">GMTS Communication TX</a></li>
+                          <li><a href="download.html">MODBUS RTU Protocol Manual</a></li>
+                          <li><a href="download.html">MODBUS Example Code</a></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <a href="products.html#special" class="mega-heading">Resistance / Potentiometer</a>
+                        <ul class="mega-sub space-y-1.5 mt-3 text-[13px] text-brand-mid">
+                          <li><a href="products.html#special">AMB-I / GA4-I / GA5-I Resistance</a></li>
+                          <li><a href="products.html#special">AMB-P / GA4-P / GA5-P Potentiometer</a></li>
+                          <li><a href="products.html#special">AM5H-A-I / LM5-I</a></li>
+                          <li><a href="products.html#special">AM5H-A-P / LM5-P</a></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <a href="products.html#special" class="mega-heading">Load Cell / Strain Gauge</a>
+                        <ul class="mega-sub space-y-1.5 mt-3 text-[13px] text-brand-mid">
+                          <li><a href="products.html#special">AMB-L / GA4-L / GA5-L / GA6-L</a></li>
+                          <li><a href="products.html#special">AM5H-A-L / LM5-L</a></li>
+                          <li><a href="products.html#special">LVDT-M Displacement</a></li>
+                          <li><a href="products.html#special">BLV-GM LVDT Sensor</a></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <a href="products.html#special" class="mega-heading">Large Dot-Matrix Displays</a>
+                        <ul class="mega-sub space-y-1.5 mt-3 text-[13px] text-brand-mid">
+                          <li><a href="products.html#special">GBMA V/I 10cm (4") Display</a></li>
+                          <li><a href="products.html#special">GBMT Thermocouple Display</a></li>
+                          <li><a href="products.html#special">GBMC Counter · GBMR RPM</a></li>
+                          <li><a href="products.html#special">GBMS RS-485 Comm Display</a></li>
+                        </ul>
+                      </div>
+                      <div>
+                        <a href="products.html#special" class="mega-heading">Sensors &amp; Accessories</a>
+                        <ul class="mega-sub space-y-1.5 mt-3 text-[13px] text-brand-mid">
+                          <li><a href="products.html#special">GGT PT-100 / TC Sensors</a></li>
+                          <li><a href="products.html#special">GFS Impeller Flow Sensor</a></li>
+                          <li><a href="products.html#special">GL Length Encoder</a></li>
+                          <li><a href="products.html#special">SCT Split-Core CT · BST Shunt</a></li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- ============================================= -->
+            <!-- SOLUTIONS — Image tiles                        -->
+            <!-- ============================================= -->
+            <li class="nav-item">
+              <a class="nav-trigger" href="#">Solutions<span class="nav-arrow">▾</span></a>
+              <div class="mega-menu">
+                <div class="mega-menu-body">
+                  <div class="container-n py-6">
+                    <h3 class="text-[11px] font-bold tracking-[.18em] text-brand-muted uppercase mb-3">Industry / Application</h3>
+                    <div class="grid grid-cols-6 gap-3 mb-6">
+                      <a href="#" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">Machine Building</div></a>
+                      <a href="#" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">Steel Mills</div></a>
+                      <a href="#" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">Power Generation</div></a>
+                      <a href="#" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1565043667867-2c9f38f7b9a7?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">Water Treatment</div></a>
+                      <a href="#" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">Petrochemical</div></a>
+                      <a href="#" class="solution-tile"><div class="solution-img" style="background-image:url('http://www.alstc.com/images/GA5.jpg"></div><div class="solution-label">Semiconductor</div></a>
+                      <a href="#" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">Food / Pharmaceutical</div></a>
+                      <a href="#" class="solution-tile"><div class="solution-img" style="background-image:url('http://www.alstc.com/images/GA5.jpg"></div><div class="solution-label">Metal Processing</div></a>
+                      <a href="#" class="solution-tile"><div class="solution-img" style="background-image:url('http://www.alstc.com/images/GA5.jpg"></div><div class="solution-label">Battery Testing</div></a>
+                    </div>
+                    <div class="border-t border-brand-line pt-4 text-sm flex flex-wrap gap-x-6 gap-y-2">
+                      <a href="contact.html" class="hover:text-brand-red">✉️ Ask an Engineer</a>
+                      <a href="contact.html" class="hover:text-brand-red">💰 Price Inquiry</a>
+                      <a href="contact.html" class="hover:text-brand-red">🧪 Free Trial Unit</a>
+                      <a href="contact.html" class="hover:text-brand-red">📦 Request Sample</a>
+                      <a href="#" class="hover:text-brand-red">📚 Case Studies</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- ============================================= -->
+            <!-- DOWNLOADS — 6 image tiles                      -->
+            <!-- ============================================= -->
+            <li class="nav-item">
+              <a class="nav-trigger" href="download.html">Downloads<span class="nav-arrow">▾</span></a>
+              <div class="mega-menu">
+                <div class="mega-menu-body">
+                  <div class="container-n py-6 grid grid-cols-6 gap-3">
+                    <a href="download.html" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">Catalogs</div></a>
+                    <a href="download.html" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">Datasheets</div></a>
+                    <a href="download.html" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">Operation Manuals</div></a>
+                    <a href="download.html" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">Dimension Drawings</div></a>
+                    <a href="download.html" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1565043667867-2c9f38f7b9a7?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">CE Certificates</div></a>
+                    <a href="download.html" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">MODBUS Protocol</div></a>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- ============================================= -->
+            <!-- SUPPORT — 3 image tiles + sublinks             -->
+            <!-- ============================================= -->
+            <li class="nav-item">
+              <a class="nav-trigger" href="#">Support<span class="nav-arrow">▾</span></a>
+              <div class="mega-menu">
+                <div class="mega-menu-body">
+                  <div class="container-n py-6">
+                    <div class="grid grid-cols-5 gap-3 mb-6">
+                      <a href="contact.html" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1556761175-5973dc0f32e7?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">Product User Support</div></a>
+                      <a href="contact.html" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">Free Trial Unit</div></a>
+                      <a href="contact.html" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">Demo / Test Request</div></a>
+                      <a href="#" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">Repair Service</div></a>
+                      <a href="download.html" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">Certified Models</div></a>
+                    </div>
+                    <div class="border-t border-brand-line pt-4 text-sm flex flex-wrap gap-x-6 gap-y-2">
+                      <span class="text-brand-mid">📞 +886-2-8686-5330 (Mon–Fri 09:00–18:00 GMT+8)</span>
+                      <a href="mailto:sales@nucsen.com" class="hover:text-brand-red">✉️ sales@nucsen.com</a>
+                      <a href="download.html" class="hover:text-brand-red">📚 All Manuals</a>
+                      <a href="#" class="hover:text-brand-red">🔧 Repair Request</a>
+                      <a href="#" class="hover:text-brand-red">📖 General Catalog</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- ============================================= -->
+            <!-- ABOUT US — 5 image tiles + sublinks            -->
+            <!-- ============================================= -->
+            <li class="nav-item">
+              <a class="nav-trigger" href="about.html">About Us<span class="nav-arrow">▾</span></a>
+              <div class="mega-menu">
+                <div class="mega-menu-body">
+                  <div class="container-n py-6">
+                    <div class="grid grid-cols-5 gap-3 mb-6">
+                      <a href="about.html" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">Corporate Overview</div></a>
+                      <a href="about.html" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">Our Technology</div></a>
+                      <a href="about.html" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1565043667867-2c9f38f7b9a7?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">Manufacturing</div></a>
+                      <a href="about.html#oem" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">OEM / ODM Service</div></a>
+                      <a href="#" class="solution-tile"><div class="solution-img" style="background-image:url('https://images.unsplash.com/photo-1551434678-e076c223a692?auto=format&fit=crop&w=400&q=70')"></div><div class="solution-label">Certifications</div></a>
+                    </div>
+                    <div class="border-t border-brand-line pt-4 text-sm flex flex-wrap gap-x-6 gap-y-2">
+                      <a href="contact.html" class="hover:text-brand-red">Contact Us</a>
+                      <a href="#" class="hover:text-brand-red">Global Offices</a>
+                      <a href="#" class="hover:text-brand-red">Trade Shows</a>
+                      <a href="#" class="hover:text-brand-red">Careers</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- ============================================= -->
+            <!-- SUSTAINABILITY — Plain link (no dropdown)      -->
+            <!-- ============================================= -->
+            <li class="nav-item">
+              <a class="nav-link" href="#">Sustainability</a>
+            </li>
+
+            <!-- ============================================= -->
+            <!-- CONTACT US — Plain CTA button                  -->
+            <!-- ============================================= -->
+            <li class="nav-item ml-3">
+              <a class="btn btn-primary" href="contact.html">Contact Us</a>
+            </li>
+
+          </ul>
         </nav>
-        <a href="contact.html" class="hidden md:inline-flex btn btn-primary">Request Quote</a>
+
+        <!-- Mobile toggle -->
         <button class="md:hidden inline-flex w-10 h-10 items-center justify-center rounded border border-brand-line text-brand-dark" data-nav-toggle aria-label="Menu">
           <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
         </button>
       </div>
     </div>
+
+    <!-- Mobile menu drawer -->
     <div class="mobile-menu md:hidden border-t border-brand-line bg-white" data-nav-menu>
-      <div class="container-n py-4 flex flex-col gap-3 text-sm font-semibold">
-        <a href="index.html">Home</a><a href="products.html">Products</a><a href="about.html">About Us</a>
-        <a href="download.html">Downloads</a><a href="contact.html">Contact</a>
-        <a href="contact.html" class="btn btn-primary mt-2 justify-center">Request Quote</a>
+      <div class="container-n py-4 flex flex-col gap-1 text-sm font-semibold">
+        <a href="products.html" class="py-2 border-b border-brand-line">Products</a>
+        <a href="#" class="py-2 border-b border-brand-line">Solutions</a>
+        <a href="download.html" class="py-2 border-b border-brand-line">Downloads</a>
+        <a href="#" class="py-2 border-b border-brand-line">Support</a>
+        <a href="about.html" class="py-2 border-b border-brand-line">About Us</a>
+        <a href="#" class="py-2 border-b border-brand-line">Sustainability</a>
+        <a href="contact.html" class="btn btn-primary mt-2 justify-center">Contact Us</a>
       </div>
     </div>
   </header>
@@ -53,20 +322,20 @@
         <!-- Image -->
         <div class="md:col-span-2">
           <div class="border border-brand-line rounded-sm overflow-hidden aspect-square mb-3">
-            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1000&q=80" alt="AM5H-A 5-digit V/I Controller" class="w-full h-full object-cover"/>
+            <img src="http://www.alstc.com/images/GA5.jpg" alt="AM5H-A 5-digit V/I Controller" class="w-full h-full object-cover"/>
           </div>
           <div class="grid grid-cols-4 gap-2">
             <div class="aspect-square border border-brand-line rounded-sm overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=300&q=70" class="w-full h-full object-cover"/>
+              <img src="http://www.alstc.com/images/GA5.jpg" class="w-full h-full object-cover"/>
             </div>
             <div class="aspect-square border border-brand-line rounded-sm overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?auto=format&fit=crop&w=300&q=70" class="w-full h-full object-cover"/>
+              <img src="http://www.alstc.com/images/GA5.jpg" class="w-full h-full object-cover"/>
             </div>
             <div class="aspect-square border border-brand-line rounded-sm overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1585771724684-38269d6919d4?auto=format&fit=crop&w=300&q=70" class="w-full h-full object-cover"/>
+              <img src="http://www.alstc.com/images/GA5.jpg" class="w-full h-full object-cover"/>
             </div>
             <div class="aspect-square border border-brand-line rounded-sm overflow-hidden">
-              <img src="https://images.unsplash.com/photo-1520637836862-4d197d17c55a?auto=format&fit=crop&w=300&q=70" class="w-full h-full object-cover"/>
+              <img src="http://www.alstc.com/images/GA5.jpg" class="w-full h-full object-cover"/>
             </div>
           </div>
         </div>
@@ -222,19 +491,19 @@
       </div>
       <div class="grid md:grid-cols-4 gap-5">
         <a href="#" class="prod-card">
-          <div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+          <div class="thumb"><img src="http://www.alstc.com/images/GA5.jpg" loading="lazy"/></div>
           <div class="prod-card-body"><div class="prod-model">AM5H-BA / BD / BM</div><div class="prod-spec">Dual-Input V/I Controller</div><span class="prod-more">View Details →</span></div>
         </a>
         <a href="#" class="prod-card">
-          <div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+          <div class="thumb"><img src="http://www.alstc.com/images/GA5.jpg" loading="lazy"/></div>
           <div class="prod-card-body"><div class="prod-model">AM5H-DD / DA / DM</div><div class="prod-spec">Dual-Input Dual-Display</div><span class="prod-more">View Details →</span></div>
         </a>
         <a href="#" class="prod-card">
-          <div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+          <div class="thumb"><img src="http://www.alstc.com/images/GA5.jpg" loading="lazy"/></div>
           <div class="prod-card-body"><div class="prod-model">LM5-A / LM5-D / LM5-M</div><div class="prod-spec">Industrial · 5-Alarm Variant</div><span class="prod-more">View Details →</span></div>
         </a>
         <a href="#" class="prod-card">
-          <div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+          <div class="thumb"><img src="http://www.alstc.com/images/GA5.jpg" loading="lazy"/></div>
           <div class="prod-card-body"><div class="prod-model">AMB-A / AMB-D / AMB-M</div><div class="prod-spec">Basic 4-digit Indicator</div><span class="prod-more">View Details →</span></div>
         </a>
       </div>

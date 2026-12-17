@@ -1,4 +1,4 @@
-/* =============== Nucsen — JS =============== */
+﻿/* =============== Nucsen — JS =============== */
 
 // 1. Mobile nav
 document.addEventListener('click', e => {
@@ -10,7 +10,20 @@ document.addEventListener('click', e => {
   }
 });
 
-// 2. Scroll reveal (fade-up)
+// 2. Desktop mega-menu — add body class overlay on hover
+const navItems = document.querySelectorAll('.nav-item');
+navItems.forEach(item => {
+  item.addEventListener('mouseenter', () => {
+    document.body.classList.add('is-mega-open');
+  });
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('.nav-item')) {
+    document.body.classList.remove('is-mega-open');
+  }
+});
+
+// 3. Scroll reveal (fade-up)
 const observer = new IntersectionObserver((entries) => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
@@ -18,11 +31,11 @@ const observer = new IntersectionObserver((entries) => {
       observer.unobserve(entry.target);
     }
   });
-}, { threshold: 0.1 });
+}, { threshold: 0.08 });
 
 document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
-// 3. Inquiry form — simulated submit
+// 4. Inquiry form — simulated submit
 const form = document.querySelector('[data-inquiry-form]');
 if (form) {
   form.addEventListener('submit', e => {
@@ -43,18 +56,15 @@ if (form) {
   });
 }
 
-// 4. Hero carousel (simple auto-advance on homepage only)
+// 5. Hero carousel (simple auto-advance)
 const slides = document.querySelectorAll('.hero-slide');
 const prevBtn = document.querySelector('.carousel-prev');
 const nextBtn = document.querySelector('.carousel-next');
-
 if (slides.length > 1) {
   let idx = 0;
   const show = n => {
     slides.forEach(s => { s.style.position = 'absolute'; s.style.opacity = '0'; });
-    slides[n].style.position = 'relative';
-    slides[n].style.opacity = '1';
-    idx = n;
+    slides[n].style.position = 'relative'; slides[n].style.opacity = '1'; idx = n;
   };
   show(0);
   nextBtn?.addEventListener('click', () => show((idx + 1) % slides.length));
