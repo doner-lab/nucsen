@@ -627,24 +627,28 @@ body.is-mega-open::before {
   position: relative;
 }
 
-/* Make ASIDE the sticky container (flex items need their own sticky) */
+/* ===== LEFT SIDEBAR — Click-to-Expand Tree Menu (position:fixed, bulletproof) ===== */
 .prod-layout > aside {
-  position: sticky;
+  position: fixed;       /* ← fixed = always visible, never scrolls away */
+  left: 0;
   top: 80px;
-  align-self: flex-start;   /* ← critical for sticky in flex */
-  height: calc(100vh - 100px);
-  flex-shrink: 0;
-}
-
-/* ===== LEFT SIDEBAR — Click-to-Expand Tree Menu ===== */
-.prod-sidebar {
   width: 260px;
-  height: 100%;              /* fill the sticky aside */
+  height: calc(100vh - 100px);
+  z-index: 40;
+}
+.prod-sidebar {
+  width: 100%;
+  height: 100%;
   overflow-y: auto;
   border-right: 1px solid var(--brand-line);
   background: #fff;
   scrollbar-width: thin;
   list-style: none;
+}
+
+/* Push RIGHT content area to the RIGHT of fixed sidebar */
+.prod-layout > .prod-content {
+  margin-left: 260px;
 }
 .prod-sidebar::-webkit-scrollbar { width: 6px; }
 .prod-sidebar::-webkit-scrollbar-thumb { background: #ddd; border-radius: 3px; }
