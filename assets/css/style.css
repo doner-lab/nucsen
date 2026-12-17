@@ -627,13 +627,19 @@ body.is-mega-open::before {
   position: relative;
 }
 
+/* Make ASIDE the sticky container (flex items need their own sticky) */
+.prod-layout > aside {
+  position: sticky;
+  top: 80px;
+  align-self: flex-start;   /* ← critical for sticky in flex */
+  height: calc(100vh - 100px);
+  flex-shrink: 0;
+}
+
 /* ===== LEFT SIDEBAR — Click-to-Expand Tree Menu ===== */
 .prod-sidebar {
   width: 260px;
-  flex-shrink: 0;
-  position: sticky;
-  top: 80px;
-  height: calc(100vh - 100px);
+  height: 100%;              /* fill the sticky aside */
   overflow-y: auto;
   border-right: 1px solid var(--brand-line);
   background: #fff;
