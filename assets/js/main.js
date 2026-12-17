@@ -71,3 +71,75 @@ if (slides.length > 1) {
   prevBtn?.addEventListener('click', () => show((idx - 1 + slides.length) % slides.length));
   setInterval(() => show((idx + 1) % slides.length), 6000);
 }
+/* ============================================
+   Products Sidebar — Collapse + Scrollspy + Smooth Scroll
+   ============================================ */
+(function () {
+  var sidebar = document.querySelector('[data-prod-sidebar]');
+  if (!sidebar) return;
+
+  // 1. Collapse / Expand groups
+  sidebar.querySelectorAll('[data-group-toggle]').forEach(function (hdr) {
+    hdr.addEventListener('click', function () {
+      var group = hdr.closest('[data-group]');
+      group.classList.toggle('collapsed');
+    });
+  });
+
+  // 2. Smooth scroll + highlight on click
+  sidebar.querySelectorAll('[data-scroll]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      var targetId = this.getAttribute('data-scroll');
+      var target = document.getElementById(targetId);
+      if (target) {
+        e.preventDefault();
+        var y = target.getBoundingClientRect().top + window.pageYOffset - 80;
+        window.scrollTo({ top: y, behavior: 'smooth' });
+      }
+    });
+  });
+
+  // 3. Scrollspy — highlight sidebar item matching visible section
+  var articles = document.querySelectorAll('.prod-content article[id]');
+  var allLinks = sidebar.querySelectorAll('[data-scroll]');
+  var subItems = sidebar.querySelectorAll('.prod-sub-item');
+
+  function setActive(id) {
+    // Clear all
+    allLinks.forEach(function (l) { l.classList.remove('active'); });
+    subItems.forEach(function (l) { l.classList.remove('active'); });
+    if (!id) return;
+
+    // Highlight matching group link
+    var match = sidebar.querySelector('[data-scroll="' + id + '"]');
+    if (match) {
+      match.classList.add('active');
+      // Auto-expand its group
+      var group = match.closest('[data-group]');
+      if (group) group.classList.remove('collapsed');
+      // Scroll sidebar to visible
+      var sbRect = sidebar.getBoundingClientRect();
+      var lRect = match.getBoundingClientRect();
+      if (lRect.top < sbRect.top + 20 || lRect.bottom > sbRect.bottom - 20) {
+        sidebar.scrollTop += lRect.top - sbRect.top - sidebar.clientHeight / 3;
+      }
+    }
+  }
+
+  // IntersectionObserver for scrollspy
+  var observer = new IntersectionObserver(function (entries) {
+    // Pick the one with most visible ratio
+    var visible = entries.filter(function (e) { return e.isIntersecting; });
+    if (visible.length === 0) return;
+    visible.sort(function (a, b) { return b.intersectionRatio - a.intersectionRatio; });
+    setActive(visible[0].target.id);
+  }, { threshold: [0.2, 0.5], rootMargin: '-80px 0px -40% 0px' });
+
+  articles.forEach(function (a) { observer.observe(a); });
+
+  // Initial highlight on hash load
+  if (window.location.hash) {
+    var h = window.location.hash.substring(1);
+    setTimeout(function () { setActive(h); }, 400);
+  }
+})();

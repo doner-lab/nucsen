@@ -329,7 +329,151 @@
 
   <!-- ============ PRODUCT LIST ============ -->
   <main class="py-16 bg-white">
-    <div class="container-n space-y-20">
+
+  <!-- ============ PRODUCTS LAYOUT: SIDEBAR + CONTENT ============ -->
+  <div class="prod-layout">
+
+    <!-- LEFT SIDEBAR -->
+    <aside class="prod-sidebar" data-prod-sidebar>
+
+      <!-- Group 1 -->
+      <div class="prod-sidebar-group" data-group>
+        <div class="prod-group-header" data-group-toggle>
+          <span>Voltage / Current Meters</span><span class="group-arrow">▾</span>
+        </div>
+        <div class="prod-group-body">
+          <a href="#vi" class="prod-group-link" data-scroll="vi">Overview</a>
+          <a href="product-detail.html" class="prod-sub-item">AM5H-A · V/I Controller</a>
+          <a href="#vi" class="prod-sub-item">LM5 · Industrial 5-Alarm</a>
+          <a href="#vi" class="prod-sub-item">GA4 / GA5 / GA6 · Indicators</a>
+          <a href="#vi" class="prod-sub-item">AMB-A/D/M · Basic</a>
+          <a href="#vi" class="prod-sub-item">AM5S-A · 24×48 Compact</a>
+        </div>
+      </div>
+
+      <!-- Group 2 -->
+      <div class="prod-sidebar-group" data-group>
+        <div class="prod-group-header" data-group-toggle>
+          <span>Power / Multi-Function</span><span class="group-arrow">▾</span>
+        </div>
+        <div class="prod-group-body">
+          <a href="#power" class="prod-group-link" data-scroll="power">Overview</a>
+          <a href="#power" class="prod-sub-item">APM · 96×96 Multi-Function</a>
+          <a href="#power" class="prod-sub-item">AM5P-W/V · Watt/VAR</a>
+          <a href="#power" class="prod-sub-item">AM5P-C/A · PF/Phase</a>
+          <a href="#power" class="prod-sub-item">AM5P-FW/FV · 10-digit Energy</a>
+          <a href="#power" class="prod-sub-item">GRVA / GPVA · 3-Phase</a>
+        </div>
+      </div>
+
+      <!-- Group 3 -->
+      <div class="prod-sidebar-group collapsed" data-group>
+        <div class="prod-group-header" data-group-toggle>
+          <span>Temperature Controllers</span><span class="group-arrow">▾</span>
+        </div>
+        <div class="prod-group-body">
+          <a href="#temp" class="prod-group-link" data-scroll="temp">Overview</a>
+          <a href="#temp" class="prod-sub-item">AM5H-A-T · PT-100</a>
+          <a href="#temp" class="prod-sub-item">AM5H-T · Thermocouple</a>
+          <a href="#temp" class="prod-sub-item">LM5-T · Industrial</a>
+          <a href="#temp" class="prod-sub-item">AM5S-T · 24×48 Compact</a>
+          <a href="#temp" class="prod-sub-item">AM5H-DD · Temp/Humidity</a>
+        </div>
+      </div>
+
+      <!-- Group 4 -->
+      <div class="prod-sidebar-group collapsed" data-group>
+        <div class="prod-group-header" data-group-toggle>
+          <span>Pressure / Vacuum</span><span class="group-arrow">▾</span>
+        </div>
+        <div class="prod-group-body">
+          <a href="#press" class="prod-group-link" data-scroll="press">Overview</a>
+          <a href="#press" class="prod-sub-item">AMB/GA4/5/6-2 · Indicators</a>
+          <a href="#press" class="prod-sub-item">AM5H-A-2 · Controller</a>
+          <a href="#press" class="prod-sub-item">BPS · Pressure Transmitter</a>
+        </div>
+      </div>
+
+      <!-- Group 5 -->
+      <div class="prod-sidebar-group collapsed" data-group>
+        <div class="prod-group-header" data-group-toggle>
+          <span>Flow / Totalizers</span><span class="group-arrow">▾</span>
+        </div>
+        <div class="prod-group-body">
+          <a href="#flow" class="prod-group-link" data-scroll="flow">Overview</a>
+          <a href="#flow" class="prod-sub-item">GTA / GTR · 10-digit</a>
+          <a href="#flow" class="prod-sub-item">KFM-A/R/C · 5-digit</a>
+          <a href="#flow" class="prod-sub-item">KFM-CT · Batch Totalizer</a>
+          <a href="#flow" class="prod-sub-item">GAH · Amp-Hour</a>
+          <a href="#flow" class="prod-sub-item">GFS · Impeller Sensor</a>
+        </div>
+      </div>
+
+      <!-- Group 6 -->
+      <div class="prod-sidebar-group collapsed" data-group>
+        <div class="prod-group-header" data-group-toggle>
+          <span>Counters / RPM / Freq</span><span class="group-arrow">▾</span>
+        </div>
+        <div class="prod-group-body">
+          <a href="#counter" class="prod-group-link" data-scroll="counter">Overview</a>
+          <a href="#counter" class="prod-sub-item">AM5H-CT / GC6 · 5/6-digit</a>
+          <a href="#counter" class="prod-sub-item">GR5 / GR6 · Frequency</a>
+          <a href="#counter" class="prod-sub-item">AM5H-R · RPM/Line Speed</a>
+          <a href="#counter" class="prod-sub-item">GL · Length Encoder</a>
+          <a href="#counter" class="prod-sub-item">GBMC/R · Large Digit</a>
+        </div>
+      </div>
+
+      <!-- Group 7 -->
+      <div class="prod-sidebar-group collapsed" data-group>
+        <div class="prod-group-header" data-group-toggle>
+          <span>Special Input Meters</span><span class="group-arrow">▾</span>
+        </div>
+        <div class="prod-group-body">
+          <a href="#special" class="prod-group-link" data-scroll="special">Overview</a>
+          <a href="#special" class="prod-sub-item">Resistance · AMB/GA/H Series</a>
+          <a href="#special" class="prod-sub-item">Potentiometer · AMB/GA/H-P</a>
+          <a href="#special" class="prod-sub-item">Load Cell · AMB/GA/H-L</a>
+          <a href="#special" class="prod-sub-item">LVDT-M / BLV-GM</a>
+          <a href="#special" class="prod-sub-item">SCT / BST · CT &amp; Shunt</a>
+        </div>
+      </div>
+
+      <!-- Group 8 -->
+      <div class="prod-sidebar-group collapsed" data-group>
+        <div class="prod-group-header" data-group-toggle>
+          <span>Signal Isolators</span><span class="group-arrow">▾</span>
+        </div>
+        <div class="prod-group-body">
+          <a href="#iso" class="prod-group-link" data-scroll="iso">Overview</a>
+          <a href="#iso" class="prod-sub-item">GT / GTD · Slim Analog</a>
+          <a href="#iso" class="prod-sub-item">AT / ATD · Analog</a>
+          <a href="#iso" class="prod-sub-item">GMTA / GMDA · 5-digit Dual</a>
+          <a href="#iso" class="prod-sub-item">ATM-A/R/T/M · Display</a>
+          <a href="#iso" class="prod-sub-item">KFT-A/R · Flow Isolator</a>
+        </div>
+      </div>
+
+      <!-- Group 9 -->
+      <div class="prod-sidebar-group collapsed" data-group>
+        <div class="prod-group-header" data-group-toggle>
+          <span>MODBUS / RS-485</span><span class="group-arrow">▾</span>
+        </div>
+        <div class="prod-group-body">
+          <a href="#comm" class="prod-group-link" data-scroll="comm">Overview</a>
+          <a href="#comm" class="prod-sub-item">AM5H-S · Comm Display</a>
+          <a href="#comm" class="prod-sub-item">AM5H-S01 · Multi-Function</a>
+          <a href="#comm" class="prod-sub-item">GMTS · Comm Transmitter</a>
+        </div>
+      </div>
+
+    </aside>
+
+    <!-- RIGHT CONTENT AREA -->
+    <div class="prod-content">
+
+      <!-- SECTION CARDS START -->
+      <div class="space-y-20">
 
       <!-- =============== 1. VOLTAGE / CURRENT =============== -->
       <article id="vi" class="fade-up">
@@ -525,6 +669,9 @@
             <div class="prod-card-body"><div class="prod-model">GMTS — Communication Transmitter</div><div class="prod-spec">5-digit · MODBUS RTU input · 0~10V or 4~20mA output</div><span class="prod-more">View Details →</span></div></div>
         </div>
       </article>
+    </div><!-- /prod-content -->
+  </div><!-- /prod-layout -->
+
 
     </div>
 
