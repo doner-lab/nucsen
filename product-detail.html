@@ -545,38 +545,36 @@
   <!-- Inline product detail param handler (no cache issue) -->
   <script>
   (function () {
-    try {
-      var params = new URLSearchParams(window.location.search);
-      var m = params.get('m');
-      if (!m) return;
-      var model = m;
-      var label = decodeURIComponent(params.get('label') || m);
-      var img = decodeURIComponent(params.get('img') || '');
-      var pdf = decodeURIComponent(params.get('pdf') || '');
-
-      // h1
-      var h1 = document.getElementById('pdTitle');
-      if (h1) h1.textContent = label;
-
-      // document.title
-      document.title = label + ' | Nucsen';
-
-      // breadcrumb
-      var bc = document.getElementById('pdBreadcrumb');
-      if (bc) bc.textContent = model;
-
-      // main image
-      if (img) {
-        var mi = document.getElementById('pdMainImg');
-        if (mi) { mi.src = img; mi.alt = label; }
-      }
-
-      // PDF button
-      if (pdf) {
-        var pb = document.getElementById('pdPdfBtn');
-        if (pb) { pb.href = pdf; }
-      }
-    } catch (e) { /* silent */ }
+    var params = new URLSearchParams(window.location.search);
+    var m = params.get('m');
+    if (!m) return;
+    var model = m;
+    var label = decodeURIComponent(params.get('label') || m);
+    var img = decodeURIComponent(params.get('img') || '');
+    var pdf = decodeURIComponent(params.get('pdf') || '');
+    console.log('[DETAIL-INIT] m=' + m + ' label=' + label);
+    // h1
+    var h1 = document.getElementById('pdTitle');
+    console.log('[DETAIL-INIT] pdTitle found=' + (h1 ? 'YES' : 'NO'));
+    if (h1) h1.textContent = label;
+    // document.title
+    document.title = label + ' | Nucsen';
+    // breadcrumb
+    var bc = document.getElementById('pdBreadcrumb');
+    console.log('[DETAIL-INIT] pdBreadcrumb found=' + (bc ? 'YES' : 'NO'));
+    if (bc) bc.textContent = model;
+    // main image
+    if (img) {
+      var mi = document.getElementById('pdMainImg');
+      console.log('[DETAIL-INIT] pdMainImg found=' + (mi ? 'YES' : 'NO') + ' img=' + img);
+      if (mi) { mi.src = img; mi.alt = label; }
+    }
+    // PDF button
+    if (pdf) {
+      var pb = document.getElementById('pdPdfBtn');
+      console.log('[DETAIL-INIT] pdPdfBtn found=' + (pb ? 'YES' : 'NO'));
+      if (pb) { pb.href = pdf; }
+    }
   })();
   </script>
   <script src="assets/js/main.js?v=13"></script>
