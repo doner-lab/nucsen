@@ -1,85 +1,63 @@
-/* ============================================
-   Nucsen — Main JS
-   Sticky header · Mobile nav · Smooth reveal
-   ============================================ */
+/* =============== Nucsen — JS =============== */
 
-(function () {
-  'use strict';
-
-  // ----- Sticky Header Shadow -----
-  const header = document.querySelector('.site-header');
-  if (header) {
-    const onScroll = () => {
-      header.classList.toggle('is-scrolled', window.scrollY > 8);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+// 1. Mobile nav
+document.addEventListener('click', e => {
+  const toggle = e.target.closest('[data-nav-toggle]');
+  if (toggle) {
+    const menu = document.querySelector('[data-nav-menu]');
+    menu.classList.toggle('open');
+    toggle.setAttribute('aria-expanded', menu.classList.contains('open'));
   }
+});
 
-  // ----- Mobile Menu Toggle -----
-  const toggle = document.querySelector('[data-nav-toggle]');
-  const menu = document.querySelector('[data-nav-menu]');
-  if (toggle && menu) {
-    toggle.addEventListener('click', () => {
-      menu.classList.toggle('open');
-      const expanded = menu.classList.contains('open');
-      toggle.setAttribute('aria-expanded', String(expanded));
-    });
-    // close on link click (mobile)
-    menu.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => {
-        menu.classList.remove('open');
-        toggle.setAttribute('aria-expanded', 'false');
-      });
-    });
-  }
-
-  // ----- Active Nav Highlight -----
-  const path = (location.pathname.split('/').pop() || 'index.html').toLowerCase();
-  document.querySelectorAll('.nav-link').forEach(link => {
-    const href = (link.getAttribute('href') || '').toLowerCase();
-    if (href === path) link.classList.add('active');
+// 2. Scroll reveal (fade-up)
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('is-visible');
+      observer.unobserve(entry.target);
+    }
   });
+}, { threshold: 0.1 });
 
-  // ----- Reveal on Scroll (IntersectionObserver) -----
-  const revealEls = document.querySelectorAll('.fade-up');
-  if ('IntersectionObserver' in window && revealEls.length) {
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (e.isIntersecting) {
-          e.target.classList.add('is-visible');
-          io.unobserve(e.target);
-        }
-      });
-    }, { threshold: 0.12 });
-    revealEls.forEach((el) => io.observe(el));
-  } else {
-    revealEls.forEach((el) => el.classList.add('is-visible'));
-  }
+document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
 
-  // ----- Inquiry form: purely static (no backend) -----
-  const form = document.querySelector('[data-inquiry-form]');
-  if (form) {
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const btn = form.querySelector('button[type="submit"]');
-      const original = btn.textContent;
-      btn.textContent = 'Sending…';
-      btn.disabled = true;
-      // Simulate submission — replace with real endpoint later
-      setTimeout(() => {
-        btn.textContent = 'Message Sent ✓';
-        btn.classList.remove('btn-primary');
-        btn.classList.add('btn-outline');
-        form.reset();
-        setTimeout(() => {
-          btn.textContent = original;
-          btn.classList.add('btn-primary');
-          btn.classList.remove('btn-outline');
-          btn.disabled = false;
-        }, 2200);
-      }, 900);
-    });
-  }
+// 3. Inquiry form — simulated submit
+const form = document.querySelector('[data-inquiry-form]');
+if (form) {
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form).entries());
+    const btn = form.querySelector('button[type="submit"]');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+    setTimeout(() => {
+      form.innerHTML = `
+        <div class="text-center py-8 border border-brand-line rounded-sm bg-brand-soft">
+          <div class="text-3xl mb-3">✅</div>
+          <h3 class="font-bold text-brand-dark mb-2">Thank You, ${data.name || data.company || 'Friend'}!</h3>
+          <p class="text-brand-mid text-sm mb-4">Your inquiry has been received. Our team will reply to <strong>${data.email}</strong> within 24 hours.</p>
+          <p class="text-xs text-brand-muted">This is a demo form — no data was actually sent.</p>
+        </div>`;
+    }, 900);
+  });
+}
 
-})();
+// 4. Hero carousel (simple auto-advance on homepage only)
+const slides = document.querySelectorAll('.hero-slide');
+const prevBtn = document.querySelector('.carousel-prev');
+const nextBtn = document.querySelector('.carousel-next');
+
+if (slides.length > 1) {
+  let idx = 0;
+  const show = n => {
+    slides.forEach(s => { s.style.position = 'absolute'; s.style.opacity = '0'; });
+    slides[n].style.position = 'relative';
+    slides[n].style.opacity = '1';
+    idx = n;
+  };
+  show(0);
+  nextBtn?.addEventListener('click', () => show((idx + 1) % slides.length));
+  prevBtn?.addEventListener('click', () => show((idx - 1 + slides.length) % slides.length));
+  setInterval(() => show((idx + 1) % slides.length), 6000);
+}

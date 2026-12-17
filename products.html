@@ -1,17 +1,16 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Industrial Panel Meters & Signal Transmitters | Nucsen Products</title>
-  <meta name="description" content="Browse the complete Nucsen product line: digital panel meters, temperature indicators, pressure meters, power meters, current/voltage meters, speed meters, and signal transmitters." />
-  <meta name="keywords" content="panel meter, signal transmitter, temperature indicator, pressure gauge, power meter, speed meter, industrial instrumentation" />
+  <title>Industrial Panel Meters, Controllers &amp; Signal Isolators | Nucsen Products</title>
+  <meta name="description" content="Full Nucsen product catalog: voltage/current meters, power analyzers, temperature controllers, pressure meters, flow totalizers, counters, tachometers, signal isolators, MODBUS RTU communication displays. 14 families, 100+ models, CE certified." />
+  <meta name="keywords" content="panel meter, voltage meter, current meter, power analyzer, temperature controller, pressure meter, flow totalizer, counter, tachometer, signal isolator, transmitter, MODBUS RTU, RS-485, AM5H, LM5, GT, GTR, GTA, KFM, GR6" />
 
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Nucsen — Products" />
-  <meta property="og:description" content="Seven product families, engineered for industrial automation." />
-  <meta property="og:url" content="https://www.nucsen.com/products.html" />
+  <meta property="og:title" content="Nucsen — Full Product Catalog" />
+  <meta property="og:description" content="14 product families. 100+ models. CE certified. OEM / ODM capable." />
+  <meta property="og:url" content="https://doner-lab.github.io/nucsen/products.html" />
 
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -19,359 +18,317 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
-    tailwind.config = { theme: { extend: { colors: { brand: { primary:'#1e3a8a', accent:'#2563eb', cta:'#0ea5e9', dark:'#111827', ink:'#1f2937', mist:'#374151', line:'#e5e7eb', soft:'#f8fafc' } }, fontFamily: { sans: ['Inter','system-ui','sans-serif'] } } } }
+    tailwind.config = { theme: { extend: { colors: { brand: { red:'#DC002F', charcoal:'#2E3133', dark:'#333333', mid:'#484B4C', muted:'#707273', line:'#e5e7eb', soft:'#FAFAFA' } } } } }
   </script>
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
-<body class="font-sans">
+<body>
 
   <!-- ============ HEADER ============ -->
   <header class="site-header">
-    <div class="container-n flex items-center justify-between h-16 md:h-20">
-      <a href="index.html" class="flex items-center gap-2 font-extrabold text-brand-dark text-xl">
-        <span class="inline-flex w-9 h-9 rounded-lg bg-brand-primary text-white items-center justify-center">
-          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M4 4h3v16H4zM12 4h2l4 10V4h2v16h-2l-4-10v10h-2z"/></svg>
-        </span>
-        Nucsen
-      </a>
-      <nav class="hidden md:flex items-center gap-8">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="products.html" class="nav-link">Products</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="download.html" class="nav-link">Download</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-      </nav>
-      <a href="contact.html" class="hidden md:inline-flex btn btn-primary">Get a Quote</a>
-      <button class="md:hidden inline-flex w-10 h-10 items-center justify-center rounded border border-brand-line text-brand-dark"
-              data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">
-        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/>
-        </svg>
-      </button>
+    <div class="utility-bar hidden md:block">
+      <div class="container-n flex items-center justify-between h-full">
+        <div class="flex items-center gap-5"><span>📞 +886-2-8686-5330</span><span>✉️ sales@nucsen.com</span></div>
+        <div class="flex items-center gap-4"><a href="contact.html">Get a Quote</a><span class="text-brand-muted">|</span><span>Taiwan / English</span></div>
+      </div>
+    </div>
+    <div class="main-nav-row">
+      <div class="container-n flex items-center justify-between h-full">
+        <a href="index.html" class="flex items-center gap-2 font-extrabold text-brand-dark text-xl">
+          <span class="inline-flex w-9 h-9 rounded-sm bg-brand-red text-white items-center justify-center font-black">N</span>
+          Nucsen
+        </a>
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="products.html" class="nav-link active">Products</a>
+          <a href="about.html" class="nav-link">About Us</a>
+          <a href="download.html" class="nav-link">Downloads</a>
+          <a href="contact.html" class="nav-link">Contact</a>
+        </nav>
+        <a href="contact.html" class="hidden md:inline-flex btn btn-primary">Request Quote</a>
+        <button class="md:hidden inline-flex w-10 h-10 items-center justify-center rounded border border-brand-line text-brand-dark" data-nav-toggle aria-label="Menu">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
+        </button>
+      </div>
     </div>
     <div class="mobile-menu md:hidden border-t border-brand-line bg-white" data-nav-menu>
-      <div class="container-n py-4 flex flex-col gap-3">
-        <a href="index.html" class="py-2 font-medium">Home</a>
-        <a href="products.html" class="py-2 font-medium">Products</a>
-        <a href="about.html" class="py-2 font-medium">About</a>
-        <a href="download.html" class="py-2 font-medium">Download</a>
-        <a href="contact.html" class="py-2 font-medium">Contact</a>
-        <a href="contact.html" class="btn btn-primary mt-2">Get a Quote</a>
+      <div class="container-n py-4 flex flex-col gap-3 text-sm font-semibold">
+        <a href="index.html">Home</a><a href="products.html">Products</a><a href="about.html">About Us</a>
+        <a href="download.html">Downloads</a><a href="contact.html">Contact</a>
+        <a href="contact.html" class="btn btn-primary mt-2 justify-center">Request Quote</a>
       </div>
     </div>
   </header>
 
   <!-- ============ PAGE HERO ============ -->
-  <section class="bg-gradient-to-br from-brand-dark to-brand-primary text-white py-16 md:py-24">
+  <section class="page-hero">
     <div class="container-n">
-      <span class="inline-block px-3 py-1 mb-4 rounded-full bg-white/10 border border-white/20 text-xs tracking-[.25em] uppercase font-semibold">
-        PRODUCTS CATALOG
-      </span>
-      <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Industrial Instrumentation</h1>
-      <p class="text-white/75 max-w-2xl text-lg">
-        Seven product families — from panel-mounted indicators to DIN-rail signal converters. All stocked
-        standard, all customizable for OEM and private label.
-      </p>
+      <div class="breadcrumb"><a href="index.html">Home</a> / Products</div>
+      <h1>Industrial Instrumentation Catalog</h1>
+      <p>Seven core measurement disciplines, fourteen product families, over one hundred engineered models — from 4-digit basic indicators to 10-digit MODBUS totalizers with isolated retransmission.</p>
     </div>
   </section>
 
   <!-- ============ PRODUCT LIST ============ -->
-  <main class="py-16 md:py-20 bg-white">
-    <div class="container-n">
+  <main class="py-16 bg-white">
+    <div class="container-n space-y-20">
 
-      <!-- Digital Panel Meter -->
-      <article id="dpm" class="mb-16 fade-up">
-        <div class="flex items-baseline gap-4 mb-5">
-          <h2 class="section-title">Digital Panel Meter</h2>
-          <span class="text-sm text-brand-mist uppercase tracking-widest">Model: NU-DPM Series</span>
+      <!-- =============== 1. VOLTAGE / CURRENT =============== -->
+      <article id="vi" class="fade-up">
+        <div class="flex items-baseline gap-4 mb-6 flex-wrap">
+          <h2 class="section-title">Voltage / Current Meters</h2>
+          <span class="text-sm text-brand-muted font-semibold">Panel &amp; DIN-Rail · 4/5/6 Digit</span>
         </div>
-        <div class="grid md:grid-cols-3 gap-6">
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="NU-DPM-9648" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-DPM-9648</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">96×48 mm · 4-digit LED · DC voltage/current</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
-            </div>
-          </a>
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1585771724684-38269d6919d4?auto=format&fit=crop&w=800&q=80" alt="NU-DPM-7272" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-DPM-7272</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">72×72 mm · 3.5-digit · universal input</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
-            </div>
-          </a>
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?auto=format&fit=crop&w=800&q=80" alt="NU-DPM-4896" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-DPM-4896</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">48×96 mm · AC ammeter · CT operated</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
-            </div>
-          </a>
+        <p class="text-brand-mid mb-6 max-w-3xl">AC, DC, and True RMS measurement in basic LED indicators and fully programmable microprocessor controllers with alarm output, retransmission, and MODBUS RTU.</p>
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AMB-A / AMB-D / AMB-M</div><div class="prod-spec">4-digit 0.8" LED · AC / DC / True RMS · 48×96 mm</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">GA4 / GA5 / GA6</div><div class="prod-spec">4/5/6-digit · AC / DC / True RMS · Panel-mount</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AM5H-A (V/I Controller)</div><div class="prod-spec">5-digit · 1-4 Alarm · 0~10V / 4~20mA · RS-485 MODBUS</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AM5H-BA / AM5H-BD (Dual-Input)</div><div class="prod-spec">5-digit Dual-Input V/I Controller · 1-4 Alarm · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">LM5-A / LM5-D / LM5-M</div><div class="prod-spec">5-digit Industrial · 5 Alarm · 0~10V / 4~20mA · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AM5S-A (24×48 Compact)</div><div class="prod-spec">5-digit · 1 Alarm · Super-slim DIN-rail style panel</div><span class="prod-more">View Details →</span></div></div>
         </div>
       </article>
 
-      <!-- Temperature Indicator -->
-      <article id="temp" class="mb-16 fade-up">
-        <div class="flex items-baseline gap-4 mb-5">
-          <h2 class="section-title">Temperature Indicator</h2>
-          <span class="text-sm text-brand-mist uppercase tracking-widest">Model: NU-TI Series</span>
+      <!-- =============== 2. POWER =============== -->
+      <article id="power" class="fade-up">
+        <div class="flex items-baseline gap-4 mb-6 flex-wrap">
+          <h2 class="section-title">Power / Multi-Function Meters</h2>
+          <span class="text-sm text-brand-muted font-semibold">3-Phase · kWh · MODBUS</span>
         </div>
-        <div class="grid md:grid-cols-3 gap-6">
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1581092921461-eab62e97a780?auto=format&fit=crop&w=800&q=80" alt="NU-TI-PID" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-TI-PID</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">PID controller · K/J/PT100 · Dual display</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
-            </div>
-          </a>
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=800&q=80" alt="NU-TI-SIMPLE" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-TI-SIMPLE</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">Simple indicator · Thermocouple input</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
-            </div>
-          </a>
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" alt="NU-TI-ALARM" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-TI-ALARM</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">High/low alarm · Relay output · RS485</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
-            </div>
-          </a>
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">APM — 96×96 Multi-Function</div><div class="prod-spec">1P2W / 1P3W / 3P3W / 3P4W · 1-2 Alarm · Pulse · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AM5P-W / AM5P-V</div><div class="prod-spec">4½-digit Watt / VAR Controller · Alarm · 0~10V · 4~20mA · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AM5P-C / AM5P-A</div><div class="prod-spec">4½-digit PF / Phase Angle Controller</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AM5P-FW / AM5P-FV</div><div class="prod-spec">10-digit Watt &amp; Whr / VAR &amp; VARhr Controller · Pulse · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">GRVA — 3-Phase V/I Protection Relay</div><div class="prod-spec">3P3W / 3P4W · 1-2 Alarm · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">GPVA — 3-Input DC Multi-Function</div><div class="prod-spec">Up to 3 DC sources · Alarms · Pulse · RS-485</div><span class="prod-more">View Details →</span></div></div>
         </div>
       </article>
 
-      <!-- Pressure Meter -->
-      <article id="press" class="mb-16 fade-up">
-        <div class="flex items-baseline gap-4 mb-5">
-          <h2 class="section-title">Pressure Meter</h2>
-          <span class="text-sm text-brand-mist uppercase tracking-widest">Model: NU-PM Series</span>
+      <!-- =============== 3. TEMPERATURE =============== -->
+      <article id="temp" class="fade-up">
+        <div class="flex items-baseline gap-4 mb-6 flex-wrap">
+          <h2 class="section-title">Temperature Controllers</h2>
+          <span class="text-sm text-brand-muted font-semibold">PT-100 · Thermocouple (B/E/J/K/R/S/T)</span>
         </div>
-        <div class="grid md:grid-cols-3 gap-6">
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1581092160607-ee22621dd758?auto=format&fit=crop&w=800&q=80" alt="NU-PM-DIGITAL" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-PM-DIGITAL</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">Digital pressure gauge · IP65 · 0-10V out</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
-            </div>
-          </a>
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80" alt="NU-PM-TRANSMITTER" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-PM-TRANSMITTER</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">Smart pressure transmitter · HART</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
-            </div>
-          </a>
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=800&q=80" alt="NU-PM-DIFF" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-PM-DIFF</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">Differential pressure · 4-20mA</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
-            </div>
-          </a>
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AMB-T / AMB-2 / GA4-T / GA5-T</div><div class="prod-spec">4/5-digit · PT-100 or 4~20mA input · Basic Indicator</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AM5H-A-T / AM5H-A-2</div><div class="prod-spec">5-digit PT-100 Controller · 1-4 Alarm · 0~10V / 4~20mA · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AM5H-T (Thermocouple)</div><div class="prod-spec">5-digit TC Controller · B/E/J/K/R/S/T · 1-4 Alarm · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">LM5-T / LM5-2</div><div class="prod-spec">5-digit Industrial · 5 Alarm · 0~10V / 4~20mA · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AM5S-A-T / AM5S-T (24×48)</div><div class="prod-spec">5-digit Compact PT-100 / TC · 1 Alarm</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AM5H-DD (Dual-Input Humidity)</div><div class="prod-spec">Dual-Input Dual-Display Temp / Humidity Controller</div><span class="prod-more">View Details →</span></div></div>
         </div>
       </article>
 
-      <!-- Power Meter -->
-      <article id="power" class="mb-16 fade-up">
-        <div class="flex items-baseline gap-4 mb-5">
-          <h2 class="section-title">Power Meter</h2>
-          <span class="text-sm text-brand-mist uppercase tracking-widest">Model: NU-POW Series</span>
+      <!-- =============== 4. PRESSURE =============== -->
+      <article id="press" class="fade-up">
+        <div class="flex items-baseline gap-4 mb-6 flex-wrap">
+          <h2 class="section-title">Pressure / Vacuum Controllers</h2>
+          <span class="text-sm text-brand-muted font-semibold">0~10V / 4~20mA · -1 to 250 bar</span>
         </div>
-        <div class="grid md:grid-cols-3 gap-6">
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?auto=format&fit=crop&w=800&q=80" alt="NU-POW-SINGLE" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-POW-SINGLE</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">Single-phase kWh meter · MODBUS RTU</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AMB-2 / GA4-2 / GA5-2 / GA6-2</div><div class="prod-spec">4/5/6-digit Pressure Indicator · 0~10V or 4~20mA</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AM5H-A-2 / AM5H-BD / AM5H-DD</div><div class="prod-spec">5-digit Pressure Controller · Single / Dual · 1-4 Alarm · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1513828583688-c52646db42da?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">LM5-2 / AM5S-A-2</div><div class="prod-spec">Industrial 5-Alarm · or Compact 1-Alarm (24×48)</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card md:col-span-3">
+            <div class="p-4 border border-brand-line rounded-sm bg-brand-soft flex items-center gap-4 flex-wrap">
+              <div class="font-bold text-brand-dark">🤝 New: BPS Pressure Transmitter</div>
+              <div class="text-sm text-brand-mid">Ranges: -1 / 1 / 6 / 10 / 25 / 40 / 100 / 250 bar · Output 4~20 mAdc · CE certified</div>
+              <a href="contact.html" class="btn btn-primary ml-auto">Ask for Datasheet</a>
             </div>
-          </a>
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=80" alt="NU-POW-3PH" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-POW-3PH</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">Three-phase · kWh / kVARh · 4-tariff</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
-            </div>
-          </a>
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1466611653911-95081537e5b7?auto=format&fit=crop&w=800&q=80" alt="NU-POW-MULTI" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-POW-MULTI</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">Multi-function · V/A/W/Hz · DIN rail</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
-            </div>
-          </a>
+          </div>
         </div>
       </article>
 
-      <!-- Current / Voltage Meter -->
-      <article id="iv" class="mb-16 fade-up">
-        <div class="flex items-baseline gap-4 mb-5">
-          <h2 class="section-title">Current / Voltage Meter</h2>
-          <span class="text-sm text-brand-mist uppercase tracking-widest">Model: NU-IV Series</span>
+      <!-- =============== 5. FLOW / TOTALIZER =============== -->
+      <article id="flow" class="fade-up">
+        <div class="flex items-baseline gap-4 mb-6 flex-wrap">
+          <h2 class="section-title">Flow Totalizers &amp; Amp-Hour</h2>
+          <span class="text-sm text-brand-muted font-semibold">Analog + Pulse Input · 5 / 10 Digit</span>
         </div>
-        <div class="grid md:grid-cols-3 gap-6">
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1526406915894-7bcd65f60845?auto=format&fit=crop&w=800&q=80" alt="NU-IV-AC" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-IV-AC</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">AC ammeter / voltmeter · 0-5A / 0-500V</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
-            </div>
-          </a>
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1555664431-9d41f3b35b62?auto=format&fit=crop&w=800&q=80" alt="NU-IV-DC" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-IV-DC</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">DC ammeter / voltmeter · shunt ready</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
-            </div>
-          </a>
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" alt="NU-IV-ANALOG" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-IV-ANALOG</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">Analog panel meter · 1.5 accuracy class</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
-            </div>
-          </a>
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1565043667867-2c9f38f7b9a7?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">GTA / GTR — 10-digit Totalizer</div><div class="prod-spec">Analog or Pulse input · 1-3 Alarm · 0~10V / 4~20mA · Pulse out · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1565043667867-2c9f38f7b9a7?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">KFM-A / KFM-R / KFM-C</div><div class="prod-spec">5-digit Analog / Pulse / Totalizer · 1-4 Alarm · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1565043667867-2c9f38f7b9a7?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">KFS-A / KFS-R / KFS-C (24×48)</div><div class="prod-spec">Compact 5-digit Flow · 1 Alarm</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1565043667867-2c9f38f7b9a7?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">KFM-CT — 10-digit Totalizer + Batch</div><div class="prod-spec">Pulse input · 1-4 Alarm · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1565043667867-2c9f38f7b9a7?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">GAH — Amp / Amp-Hour Controller</div><div class="prod-spec">AC / DC / True RMS · 1-4 Alarm · 0~10V / 4~20mA · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1565043667867-2c9f38f7b9a7?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">GFS — Impeller Flow Sensor</div><div class="prod-spec">Flow speed 0.3~6 m/s · NPN or Retransmission output</div><span class="prod-more">View Details →</span></div></div>
         </div>
       </article>
 
-      <!-- Speed Meter -->
-      <article id="speed" class="mb-16 fade-up">
-        <div class="flex items-baseline gap-4 mb-5">
-          <h2 class="section-title">Speed Meter</h2>
-          <span class="text-sm text-brand-mist uppercase tracking-widest">Model: NU-SPD Series</span>
+      <!-- =============== 6. COUNTER / RPM =============== -->
+      <article id="counter" class="fade-up">
+        <div class="flex items-baseline gap-4 mb-6 flex-wrap">
+          <h2 class="section-title">Counters / RPM / Frequency</h2>
+          <span class="text-sm text-brand-muted font-semibold">5 / 6 Digit · NPN / PNP / Contact</span>
         </div>
-        <div class="grid md:grid-cols-3 gap-6">
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="NU-SPD-RPM" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-SPD-RPM</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">Tachometer · 0-9999 RPM · Pulse input</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
-            </div>
-          </a>
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1565043667477-5f13f1309781?auto=format&fit=crop&w=800&q=80" alt="NU-SPD-LINE" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-SPD-LINE</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">Line speed · m/min · frequency input</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
-            </div>
-          </a>
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=80" alt="NU-SPD-ALARM" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-SPD-ALARM</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">Over-speed alarm · Relay out · RS485</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
-            </div>
-          </a>
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AM5H-CT / GC6 / AM6H-C</div><div class="prod-spec">5/6-digit Programmable Counter · Batch · 1-4 Alarm · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AM5S-C (24×48)</div><div class="prod-spec">Compact 5-digit Counter · 1 Alarm</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">GR5 / GR6 — Frequency Input</div><div class="prod-spec">5/6-digit Frequency Controller · 1-4 Alarm · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AM5H-R / AM5S-R</div><div class="prod-spec">5-digit RPM / Line Speed / Freq Controller · 1-4 Alarm · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">GL — Length Encoder</div><div class="prod-spec">Resolutions 10cm / 1cm / 1mm · Single or AB-phase output</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">GBMC / GBMR — Large Digit</div><div class="prod-spec">3/4/5/6-digit Dot-Matrix · Counter / RPM · 10cm (4") chars · RS-485</div><span class="prod-more">View Details →</span></div></div>
         </div>
       </article>
 
-      <!-- Signal Transmitter -->
-      <article id="tx" class="mb-4 fade-up">
-        <div class="flex items-baseline gap-4 mb-5">
-          <h2 class="section-title">Signal Transmitter</h2>
-          <span class="text-sm text-brand-mist uppercase tracking-widest">Model: NU-TX Series</span>
+      <!-- =============== 7. RESISTANCE / POTENTIOMETER / LOAD / LVDT =============== -->
+      <article id="special" class="fade-up">
+        <div class="flex items-baseline gap-4 mb-6 flex-wrap">
+          <h2 class="section-title">Special Input Meters</h2>
+          <span class="text-sm text-brand-muted font-semibold">Resistance · Potentiometer · Load Cell · LVDT</span>
         </div>
-        <div class="grid md:grid-cols-3 gap-6">
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=800&q=80" alt="NU-TX-ISO" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-TX-ISO</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">Isolated transmitter · 4-20mA / 0-10V out</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
-            </div>
-          </a>
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="NU-TX-DIN" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-TX-DIN</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">DIN rail mount · 24Vdc · CE certified</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
-            </div>
-          </a>
-          <a href="product-detail.html" class="product-card">
-            <div class="thumb"><img src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=800&q=80" alt="NU-TX-THERMO" class="w-full h-full object-cover" loading="lazy" /></div>
-            <div class="p-5">
-              <h3 class="font-bold text-brand-dark">NU-TX-THERMO</h3>
-              <p class="text-sm text-brand-mist mt-1 mb-3">Thermocouple / RTD transmitter</p>
-              <span class="text-brand-accent text-sm font-semibold">View Details →</span>
-            </div>
-          </a>
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AMB-I / GA4-I / GA5-I / GA6-I / AM5H-A-I / LM5-I</div><div class="prod-spec">Resistance Meter · Basic to Industrial · 1-5 Alarm · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AMB-P / GA4-P / GA5-P / GA6-P / AM5H-A-P / LM5-P</div><div class="prod-spec">Potentiometer Meter · Programmable · 1-5 Alarm · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AMB-L / GA4-L / GA5-L / GA6-L / AM5H-A-L / LM5-L</div><div class="prod-spec">Load Cell / Strain Gauge Meter · 5-digit · 1-5 Alarm · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">LVDT-M / BLV-GM</div><div class="prod-spec">LVDT Displacement Controller · 2.5~50mm ranges · 1-4 Alarm · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">GBMA / GBMT / GBMS — Large Digit</div><div class="prod-spec">3/4/5/6-digit Dot-Matrix · V/I · TC Temp · RS-485 input</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">SCT / BST — CT &amp; Shunt</div><div class="prod-spec">Split-Core Current Transformer · DC Current Shunt</div><span class="prod-more">View Details →</span></div></div>
+        </div>
+      </article>
+
+      <!-- =============== 8. SIGNAL ISOLATOR =============== -->
+      <article id="iso" class="fade-up">
+        <div class="flex items-baseline gap-4 mb-6 flex-wrap">
+          <h2 class="section-title">Signal Isolators &amp; Transmitters</h2>
+          <span class="text-sm text-brand-muted font-semibold">2000V/min Isolation · DIN Rail Slim</span>
+        </div>
+        <p class="text-brand-mid mb-6 max-w-3xl">Every Nucsen isolator features full 4-way isolation (Input / Output / Power / Enclosure) at 2,000 VAC per minute — the highest protection class in the industry.</p>
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">GT / GTD — Slim Analog Isolator</div><div class="prod-spec">V/I / Pot / PT-100 / Load Cell input · 0~10V or 4~20mA output · Dual-output (GTD)</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AT / ATD — Analog Isolator</div><div class="prod-spec">Same inputs as GT · 0~10V or 4~20mA output · Dual-output (ATD)</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">GMTA / GMDA — 5-digit Dual-Output</div><div class="prod-spec">GMTA: Analog · GMDA: Math · 1-2 Alarm · RS-485</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">ATM-A / ATM-R / ATM-T / ATM-M</div><div class="prod-spec">5-digit Display Isolators · Analog / Pulse / TC / Dual-Input Math</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">ATM-RH — Wet/Dry Bulb Temp/Humidity</div><div class="prod-spec">PT-100 input · 5-digit display · Isolated output</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">KFT-A / KFT-R — Flow Isolator</div><div class="prod-spec">Analog or Pulse Flow · Isolated 0~10V / 4~20mA output</div><span class="prod-more">View Details →</span></div></div>
+        </div>
+      </article>
+
+      <!-- =============== 9. MODBUS COMMUNICATION =============== -->
+      <article id="comm" class="fade-up">
+        <div class="flex items-baseline gap-4 mb-6 flex-wrap">
+          <h2 class="section-title">MODBUS RTU / RS-485 Communication</h2>
+          <span class="text-sm text-brand-muted font-semibold">Read All — Single Bus</span>
+        </div>
+        <div class="grid md:grid-cols-3 gap-5">
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AM5H-S — Communication Display</div><div class="prod-spec">5-digit · RS-485 MODBUS RTU input · 1-4 DO · 0~10V or 4~20mA</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">AM5H-S01 — Multi-Function Comm</div><div class="prod-spec">5-digit · MODBUS RTU · 1-4 Alarm · 1-4 OC · 0~10V or 4~20mA</div><span class="prod-more">View Details →</span></div></div>
+          <div class="prod-card"><div class="thumb"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=600&q=70" loading="lazy"/></div>
+            <div class="prod-card-body"><div class="prod-model">GMTS — Communication Transmitter</div><div class="prod-spec">5-digit · MODBUS RTU input · 0~10V or 4~20mA output</div><span class="prod-more">View Details →</span></div></div>
         </div>
       </article>
 
     </div>
+
+    <!-- CTA -->
+    <section class="section-alt py-16 mt-16">
+      <div class="container-n text-center max-w-3xl mx-auto fade-up">
+        <h2 class="text-2xl md:text-3xl font-extrabold mb-3 text-brand-dark">Can't find the exact model you need?</h2>
+        <p class="text-brand-mid mb-6">Our engineering team customizes standard platforms for OEM and ODM projects — different dimensions, firmware, I/O, enclosures, front-panel labels.</p>
+        <a href="contact.html" class="btn btn-primary">Talk to an Engineer →</a>
+      </div>
+    </section>
   </main>
 
-  <!-- ============ CTA ============ -->
-  <section class="py-16 bg-brand-soft">
-    <div class="container-n text-center">
-      <h2 class="text-2xl md:text-3xl font-extrabold mb-4">Can't find the exact spec you need?</h2>
-      <p class="text-brand-mist mb-6 max-w-xl mx-auto">Our engineering team can help you configure a standard product or design a custom variant for your application.</p>
-      <a href="contact.html" class="btn btn-primary">Talk to an Engineer →</a>
-    </div>
-  </section>
-
   <!-- ============ FOOTER ============ -->
-  <footer class="site-footer pt-16 pb-8">
-    <div class="container-n">
-      <div class="grid md:grid-cols-4 gap-10 mb-12">
-        <div>
+  <footer class="site-footer">
+    <div class="container-n py-14">
+      <div class="grid md:grid-cols-4 gap-10">
+        <div class="md:col-span-1">
           <div class="flex items-center gap-2 font-extrabold text-white text-xl mb-4">
-            <span class="inline-flex w-9 h-9 rounded-lg bg-brand-accent text-white items-center justify-center">
-              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M4 4h3v16H4zM12 4h2l4 10V4h2v16h-2l-4-10v10h-2z"/></svg>
-            </span>
+            <span class="inline-flex w-9 h-9 rounded-sm bg-brand-red items-center justify-center font-black">N</span>
             Nucsen
           </div>
-          <p class="text-sm leading-relaxed">Precision industrial meters &amp; signal transmitters, engineered in China for the world.</p>
+          <p class="text-sm leading-relaxed">Precision industrial panel meters, controllers, signal isolators and MODBUS communication devices. Self-developed, CE-certified, OEM / ODM ready.</p>
+          <div class="mt-4 flex gap-2">
+            <a href="#" class="footer-social" aria-label="LinkedIn">in</a>
+            <a href="#" class="footer-social" aria-label="YouTube">▶</a>
+            <a href="#" class="footer-social" aria-label="Twitter">✕</a>
+          </div>
         </div>
         <div>
-          <h4 class="font-bold mb-4">Products</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="products.html#dpm">Digital Panel Meter</a></li>
-            <li><a href="products.html#temp">Temperature Indicator</a></li>
-            <li><a href="products.html#press">Pressure Meter</a></li>
-            <li><a href="products.html#power">Power Meter</a></li>
-            <li><a href="products.html#tx">Signal Transmitter</a></li>
+          <h4>Products</h4>
+          <ul class="text-sm space-y-2">
+            <li><a href="#vi">Voltage / Current Meters</a></li>
+            <li><a href="#power">Power / Multi-Function</a></li>
+            <li><a href="#temp">Temperature Controllers</a></li>
+            <li><a href="#press">Pressure / Vacuum</a></li>
+            <li><a href="#flow">Flow / Totalizers</a></li>
+            <li><a href="#counter">Counters / RPM</a></li>
+            <li><a href="#iso">Signal Isolators</a></li>
+            <li><a href="#comm">MODBUS / RS-485</a></li>
           </ul>
         </div>
         <div>
-          <h4 class="font-bold mb-4">Company</h4>
-          <ul class="space-y-2 text-sm">
+          <h4>Company</h4>
+          <ul class="text-sm space-y-2">
             <li><a href="about.html">About Nucsen</a></li>
-            <li><a href="download.html">Downloads</a></li>
+            <li><a href="about.html#oem">OEM / ODM Service</a></li>
+            <li><a href="download.html">Downloads &amp; Manuals</a></li>
             <li><a href="contact.html">Contact Us</a></li>
           </ul>
         </div>
         <div>
-          <h4 class="font-bold mb-4">Contact</h4>
-          <ul class="space-y-2 text-sm">
-            <li>📧 <a href="mailto:info@nucsen.com">info@nucsen.com</a></li>
-            <li>📱 WhatsApp: +86-xxx-xxxxxxx</li>
-            <li>📍 Shenzhen, China</li>
+          <h4>Contact</h4>
+          <ul class="text-sm space-y-2">
+            <li>📞 +886-2-8686-5330</li>
+            <li>✉️ <a href="mailto:sales@nucsen.com">sales@nucsen.com</a></li>
+            <li>🏭 Shulin District, New Taipei City 238, Taiwan, R.O.C.</li>
           </ul>
         </div>
       </div>
-      <div class="pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between gap-3 text-xs text-white/50">
-        <div>© 2026 Nucsen. All rights reserved.</div>
-        <div>ISO 9001:2015 · CE · RoHS Compliant</div>
+      <div class="footer-bottom">
+        <div>© 2026 Nucsen (Alish Technology Co., Ltd.). All rights reserved.</div>
+        <div class="flex gap-5"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Sitemap</a></div>
       </div>
     </div>
   </footer>

@@ -3,266 +3,171 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-
-  <title>Contact Nucsen — Request Quote, Technical Support, OEM Inquiry</title>
-  <meta name="description" content="Contact Nucsen for product inquiries, OEM / ODM partnerships, technical support, and quotes. Email, WhatsApp, and inquiry form available." />
-  <meta name="keywords" content="contact Nucsen, request quote panel meter, signal transmitter supplier China, WhatsApp industrial meter" />
-
-  <meta property="og:type" content="website" />
-  <meta property="og:title" content="Contact Nucsen" />
-  <meta property="og:description" content="24-hour response · Email, WhatsApp, or inquiry form." />
-  <meta property="og:url" content="https://www.nucsen.com/contact.html" />
-
+  <title>Contact Nucsen — Quote Request, Technical Support, OEM Inquiry</title>
+  <meta name="description" content="Contact Nucsen for quote requests, technical support, OEM / ODM conversations. Sales reply within 24 hours on business days. Email sales@nucsen.com or call +886-2-8686-5330." />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = { theme: { extend: { colors: { brand: { primary:'#1e3a8a', accent:'#2563eb', cta:'#0ea5e9', dark:'#111827', ink:'#1f2937', mist:'#374151', line:'#e5e7eb', soft:'#f8fafc' } }, fontFamily: { sans: ['Inter','system-ui','sans-serif'] } } } }
-  </script>
+  <script>tailwind.config={theme:{extend:{colors:{brand:{red:'#DC002F',charcoal:'#2E3133',dark:'#333333',mid:'#484B4C',muted:'#707273',line:'#e5e7eb',soft:'#FAFAFA'}}}}}</script>
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
-<body class="font-sans">
-
-  <!-- ============ HEADER ============ -->
+<body>
   <header class="site-header">
-    <div class="container-n flex items-center justify-between h-16 md:h-20">
-      <a href="index.html" class="flex items-center gap-2 font-extrabold text-brand-dark text-xl">
-        <span class="inline-flex w-9 h-9 rounded-lg bg-brand-primary text-white items-center justify-center">
-          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M4 4h3v16H4zM12 4h2l4 10V4h2v16h-2l-4-10v10h-2z"/></svg>
-        </span>
-        Nucsen
-      </a>
-      <nav class="hidden md:flex items-center gap-8">
-        <a href="index.html" class="nav-link">Home</a>
-        <a href="products.html" class="nav-link">Products</a>
-        <a href="about.html" class="nav-link">About</a>
-        <a href="download.html" class="nav-link">Download</a>
-        <a href="contact.html" class="nav-link">Contact</a>
-      </nav>
-      <a href="contact.html" class="hidden md:inline-flex btn btn-primary">Get a Quote</a>
-      <button class="md:hidden inline-flex w-10 h-10 items-center justify-center rounded border border-brand-line text-brand-dark"
-              data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">
-        <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2">
-          <path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/>
-        </svg>
-      </button>
+    <div class="utility-bar hidden md:block">
+      <div class="container-n flex items-center justify-between h-full">
+        <div class="flex items-center gap-5"><span>📞 +886-2-8686-5330</span><span>✉️ sales@nucsen.com</span></div>
+        <div class="flex items-center gap-4"><a href="contact.html">Get a Quote</a><span class="text-brand-muted">|</span><span>Taiwan / English</span></div>
+      </div>
+    </div>
+    <div class="main-nav-row">
+      <div class="container-n flex items-center justify-between h-full">
+        <a href="index.html" class="flex items-center gap-2 font-extrabold text-brand-dark text-xl">
+          <span class="inline-flex w-9 h-9 rounded-sm bg-brand-red items-center justify-center font-black">N</span>Nucsen
+        </a>
+        <nav class="hidden md:flex items-center gap-8">
+          <a href="products.html" class="nav-link">Products</a>
+          <a href="about.html" class="nav-link">About Us</a>
+          <a href="download.html" class="nav-link">Downloads</a>
+          <a href="contact.html" class="nav-link active">Contact</a>
+        </nav>
+        <a href="contact.html" class="hidden md:inline-flex btn btn-primary">Request Quote</a>
+        <button class="md:hidden inline-flex w-10 h-10 items-center justify-center rounded border border-brand-line text-brand-dark" data-nav-toggle aria-label="Menu">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
+        </button>
+      </div>
     </div>
     <div class="mobile-menu md:hidden border-t border-brand-line bg-white" data-nav-menu>
-      <div class="container-n py-4 flex flex-col gap-3">
-        <a href="index.html" class="py-2 font-medium">Home</a>
-        <a href="products.html" class="py-2 font-medium">Products</a>
-        <a href="about.html" class="py-2 font-medium">About</a>
-        <a href="download.html" class="py-2 font-medium">Download</a>
-        <a href="contact.html" class="py-2 font-medium">Contact</a>
-        <a href="contact.html" class="btn btn-primary mt-2">Get a Quote</a>
+      <div class="container-n py-4 flex flex-col gap-3 text-sm font-semibold">
+        <a href="index.html">Home</a><a href="products.html">Products</a><a href="about.html">About Us</a>
+        <a href="download.html">Downloads</a><a href="contact.html">Contact</a>
+        <a href="contact.html" class="btn btn-primary mt-2 justify-center">Request Quote</a>
       </div>
     </div>
   </header>
 
-  <!-- ============ PAGE HERO ============ -->
-  <section class="bg-gradient-to-br from-brand-dark to-brand-primary text-white py-16 md:py-24">
+  <section class="page-hero">
     <div class="container-n">
-      <span class="inline-block px-3 py-1 mb-4 rounded-full bg-white/10 border border-white/20 text-xs tracking-[.25em] uppercase font-semibold">
-        GET IN TOUCH
-      </span>
-      <h1 class="text-4xl md:text-5xl font-extrabold mb-4">Contact Nucsen</h1>
-      <p class="text-white/75 max-w-xl text-lg">
-        Send a quote request, ask a technical question, or start an OEM conversation — we reply within 24 hours on business days.
-      </p>
+      <div class="breadcrumb"><a href="index.html">Home</a> / Contact Us</div>
+      <h1>Get in Touch — 24-Hour Response</h1>
+      <p>Send a quote request, ask a technical question, or start an OEM conversation. Our engineers are ready to help.</p>
     </div>
   </section>
 
-  <!-- ============ CONTACT CONTENT ============ -->
-  <section class="py-16 md:py-20 bg-white">
-    <div class="container-n grid lg:grid-cols-5 gap-10">
-
-      <!-- Left: Contact info -->
-      <div class="lg:col-span-2 space-y-6 fade-up">
-        <div>
-          <h2 class="text-2xl font-extrabold text-brand-dark mb-5">Direct Channels</h2>
-
-          <div class="flex gap-4 p-5 rounded-lg border border-brand-line hover:border-brand-accent transition-colors">
-            <div class="icon-ring flex-none">📧</div>
-            <div>
-              <div class="text-xs uppercase tracking-wider text-brand-mist mb-1">Email (all inquiries)</div>
-              <a href="mailto:info@nucsen.com" class="font-bold text-brand-dark hover:text-brand-accent">info@nucsen.com</a>
-            </div>
-          </div>
-
-          <div class="flex gap-4 p-5 rounded-lg border border-brand-line hover:border-brand-accent transition-colors">
-            <div class="icon-ring flex-none">💬</div>
-            <div>
-              <div class="text-xs uppercase tracking-wider text-brand-mist mb-1">WhatsApp / WeChat</div>
-              <!-- REPLACE: real number -->
-              <div class="font-bold text-brand-dark">+86-xxx-xxxxxxx</div>
-              <div class="text-xs text-brand-mist mt-1">Mon–Sat · 09:00–18:00 (GMT+8)</div>
-            </div>
-          </div>
-
-          <div class="flex gap-4 p-5 rounded-lg border border-brand-line hover:border-brand-accent transition-colors">
-            <div class="icon-ring flex-none">📞</div>
-            <div>
-              <div class="text-xs uppercase tracking-wider text-brand-mist mb-1">Phone</div>
-              <div class="font-bold text-brand-dark">+86-755-XXXX-XXXX</div>
-            </div>
-          </div>
-
-          <div class="flex gap-4 p-5 rounded-lg border border-brand-line hover:border-brand-accent transition-colors">
-            <div class="icon-ring flex-none">📍</div>
-            <div>
-              <div class="text-xs uppercase tracking-wider text-brand-mist mb-1">Factory Address</div>
-              <div class="font-bold text-brand-dark">Nucsen Industrial Park<br/>Shenzhen, Guangdong, China</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- REPLACE: map embed -->
-        <div class="aspect-[16/9] rounded-lg overflow-hidden border border-brand-line bg-brand-soft img-placeholder text-sm">
-          [ REPLACE: EMBED GOOGLE MAP HERE ]
-        </div>
-      </div>
-
-      <!-- Right: Inquiry form -->
-      <div class="lg:col-span-3 fade-up">
-        <h2 class="text-2xl font-extrabold text-brand-dark mb-5">Send an Inquiry</h2>
-        <p class="text-sm text-brand-mist mb-6">
-          Tell us what you need. Our sales engineer will get back to you within 24 hours with a
-          specification or quotation. Fields marked <span class="text-red-500">*</span> are required.
-        </p>
-
-        <!-- IMPORTANT: this form is front-end only. Wire to backend / form service later. -->
-        <form data-inquiry-form class="bg-brand-soft rounded-lg border border-brand-line p-6 md:p-8 space-y-5">
-          <div class="grid md:grid-cols-2 gap-5">
-            <div>
-              <label class="form-label" for="f-name">Full Name <span class="text-red-500">*</span></label>
-              <input id="f-name" name="name" type="text" required class="form-input" placeholder="John Smith" />
-            </div>
-            <div>
-              <label class="form-label" for="f-company">Company <span class="text-red-500">*</span></label>
-              <input id="f-company" name="company" type="text" required class="form-input" placeholder="Acme Industries" />
-            </div>
-          </div>
-
-          <div class="grid md:grid-cols-2 gap-5">
-            <div>
-              <label class="form-label" for="f-email">Email <span class="text-red-500">*</span></label>
-              <input id="f-email" name="email" type="email" required class="form-input" placeholder="john@acme.com" />
-            </div>
-            <div>
-              <label class="form-label" for="f-phone">Phone / WhatsApp</label>
-              <input id="f-phone" name="phone" type="tel" class="form-input" placeholder="+1-555-123-4567" />
-            </div>
-          </div>
-
-          <div>
-            <label class="form-label" for="f-country">Country <span class="text-red-500">*</span></label>
-            <input id="f-country" name="country" type="text" required class="form-input" placeholder="United States" />
-          </div>
-
-          <div>
-            <label class="form-label" for="f-topic">Inquiry Type</label>
-            <select id="f-topic" name="topic" class="form-select">
-              <option value="">Please select…</option>
-              <option>Standard Product Quote</option>
-              <option>OEM / ODM / Private Label</option>
-              <option>Technical Support</option>
-              <option>Distributor Partnership</option>
-              <option>Sample Request</option>
-              <option>Other</option>
-            </select>
-          </div>
-
-          <div>
-            <label class="form-label" for="f-msg">Your Message <span class="text-red-500">*</span></label>
-            <textarea id="f-msg" name="message" rows="5" required class="form-textarea"
-                      placeholder="Tell us the product model or type of meter you need, quantity, and any special requirements (input signal, supply voltage, enclosure, etc.)…"></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-primary w-full md:w-auto">
-            Send Inquiry →
-          </button>
-
-          <p class="text-xs text-brand-mist pt-2 border-t border-brand-line">
-            ⓘ This form is static and simulates submission. To go live, wire it to your backend or a form service like
-            <a href="https://formspree.io" class="text-brand-accent underline" target="_blank" rel="noopener">Formspree</a>.
-          </p>
-        </form>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- ============ FAQ ============ -->
-  <section class="py-16 bg-brand-soft">
-    <div class="container-n fade-up">
-      <h2 class="text-2xl font-extrabold text-brand-dark mb-8 text-center">Frequently Asked</h2>
-      <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto">
-        <div>
-          <h3 class="font-bold text-brand-dark mb-2">What's your minimum order quantity?</h3>
-          <p class="text-sm text-brand-mist">Standard catalog products: 1 pc for samples, 10+ for production pricing. Private-label / OEM MOQ depends on the model — ask for details.</p>
-        </div>
-        <div>
-          <h3 class="font-bold text-brand-dark mb-2">How long is lead time?</h3>
-          <p class="text-sm text-brand-mist">Standard models: 3–7 days for stock items, 15–25 days for configured production. Custom / ODM projects: 45–90 days depending on scope.</p>
-        </div>
-        <div>
-          <h3 class="font-bold text-brand-dark mb-2">Do you ship worldwide?</h3>
-          <p class="text-sm text-brand-mist">Yes — DHL, FedEx, UPS, or sea freight via our recommended forwarder. Exworks Shenzhen also available.</p>
-        </div>
-        <div>
-          <h3 class="font-bold text-brand-dark mb-2">Can I get technical drawings / 3D models?</h3>
-          <p class="text-sm text-brand-mist">Yes, contact us with the model number and we will send dimension drawings (PDF) and STEP files upon request.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="site-footer pt-16 pb-8">
+  <main class="py-16 bg-white">
     <div class="container-n">
-      <div class="grid md:grid-cols-4 gap-10 mb-12">
+      <div class="grid md:grid-cols-5 gap-12">
+
+        <!-- Contact info -->
+        <aside class="md:col-span-2 fade-up">
+          <span class="section-eyebrow">Direct Channels</span>
+          <h2 class="section-title mb-6">Speak with Nucsen Directly</h2>
+
+          <div class="space-y-6 text-sm">
+            <div class="p-5 border border-brand-line rounded-sm">
+              <div class="font-bold text-brand-dark mb-1">📞 Phone (Main Office)</div>
+              <div>+886-2-8686-5330</div>
+              <div class="text-brand-muted mt-1">Fax: +886-2-8686-8625</div>
+            </div>
+            <div class="p-5 border border-brand-line rounded-sm">
+              <div class="font-bold text-brand-dark mb-1">✉️ Email</div>
+              <div><a href="mailto:sales@nucsen.com" class="text-brand-red hover:underline">sales@nucsen.com</a></div>
+              <div class="text-brand-muted mt-1">Reply within 24h on business days</div>
+            </div>
+            <div class="p-5 border border-brand-line rounded-sm">
+              <div class="font-bold text-brand-dark mb-1">📱 WhatsApp / Mobile</div>
+              <div>+886-958-051-208</div>
+              <div class="text-brand-muted mt-1">Mr. Ken Wang — Overseas Sales Manager</div>
+            </div>
+            <div class="p-5 border border-brand-line rounded-sm">
+              <div class="font-bold text-brand-dark mb-1">🏭 Factory Address</div>
+              <div>Alish Technology Co., Ltd.<br/>No. 47, Lane 269, Jen Chian Street<br/>Shulin District, New Taipei City 238<br/>Taiwan, R.O.C.</div>
+            </div>
+            <div class="p-5 border border-brand-line rounded-sm bg-brand-soft">
+              <div class="font-bold text-brand-dark mb-1">🕐 Business Hours</div>
+              <div>Mon–Fri · 09:00–18:00 (GMT+8)</div>
+            </div>
+          </div>
+
+          <div class="mt-8">
+            <h3 class="font-bold text-brand-dark mb-3">FAQ</h3>
+            <details class="border-t border-brand-line py-3"><summary class="cursor-pointer font-semibold text-sm">MOQ for standard catalog?</summary><p class="text-sm text-brand-mid mt-2">1 pc for samples, 10+ for production pricing.</p></details>
+            <details class="border-t border-brand-line py-3"><summary class="cursor-pointer font-semibold text-sm">Lead time?</summary><p class="text-sm text-brand-mid mt-2">Standard: 3–7 days stock, 15–25 days configured production. OEM/ODM: 45–90 days.</p></details>
+            <details class="border-t border-brand-line py-3"><summary class="cursor-pointer font-semibold text-sm">Do you ship worldwide?</summary><p class="text-sm text-brand-mid mt-2">Yes — DHL / FedEx / UPS or sea freight. Ex-works Shenzhen also available.</p></details>
+            <details class="border-t border-brand-line py-3"><summary class="cursor-pointer font-semibold text-sm">Can I get STEP files / technical drawings?</summary><p class="text-sm text-brand-mid mt-2">Yes — contact us with the model number and we'll send dimension drawings and STEP files.</p></details>
+          </div>
+        </aside>
+
+        <!-- Form -->
+        <div class="md:col-span-3 fade-up">
+          <span class="section-eyebrow">Inquiry Form</span>
+          <h2 class="section-title mb-6">Send Us Your Request</h2>
+          <form class="space-y-5" data-inquiry-form>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="form-label">Your Name *</label>
+                <input type="text" class="form-input" name="name" required placeholder="John Smith"/>
+              </div>
+              <div>
+                <label class="form-label">Company *</label>
+                <input type="text" class="form-input" name="company" required placeholder="Acme Industries"/>
+              </div>
+            </div>
+            <div class="grid md:grid-cols-2 gap-4">
+              <div>
+                <label class="form-label">Email *</label>
+                <input type="email" class="form-input" name="email" required placeholder="you@company.com"/>
+              </div>
+              <div>
+                <label class="form-label">Phone / WhatsApp</label>
+                <input type="tel" class="form-input" name="phone" placeholder="+1-555-123-4567"/>
+              </div>
+            </div>
+            <div>
+              <label class="form-label">Country</label>
+              <select class="form-select" name="country">
+                <option>United States</option><option>Germany</option><option>United Kingdom</option>
+                <option>Italy</option><option>France</option><option>Spain</option>
+                <option>Poland</option><option>Russia</option><option>Japan</option>
+                <option>Korea</option><option>Taiwan</option><option>China</option>
+                <option>India</option><option>Thailand</option><option>Malaysia</option>
+                <option>Indonesia</option><option>Vietnam</option><option>Philippines</option>
+                <option>Australia</option><option>Brazil</option><option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Inquiry Type</label>
+              <select class="form-select" name="type">
+                <option>Product Quote</option><option>Technical Question</option>
+                <option>OEM / ODM Project</option><option>Sample Request</option>
+                <option>After-Sales / Support</option>
+              </select>
+            </div>
+            <div>
+              <label class="form-label">Message *</label>
+              <textarea class="form-textarea" name="message" rows="6" required placeholder="Tell us about your application, target model numbers, quantity, specifications..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary w-full justify-center">Submit Inquiry →</button>
+            <p class="text-xs text-brand-muted text-center">This form is front-end only — submissions are simulated. For urgent requests, email <a href="mailto:sales@nucsen.com" class="text-brand-red">sales@nucsen.com</a>.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-n py-14">
+      <div class="grid md:grid-cols-4 gap-10">
         <div>
           <div class="flex items-center gap-2 font-extrabold text-white text-xl mb-4">
-            <span class="inline-flex w-9 h-9 rounded-lg bg-brand-accent text-white items-center justify-center">
-              <svg viewBox="0 0 24 24" class="w-5 h-5" fill="currentColor"><path d="M4 4h3v16H4zM12 4h2l4 10V4h2v16h-2l-4-10v10h-2z"/></svg>
-            </span>
-            Nucsen
+            <span class="inline-flex w-9 h-9 rounded-sm bg-brand-red items-center justify-center font-black">N</span>Nucsen
           </div>
-          <p class="text-sm leading-relaxed">Precision industrial meters &amp; signal transmitters, engineered in China for the world.</p>
+          <p class="text-sm leading-relaxed">Alish Technology Co., Ltd. · Founded 2004 · Shulin, Taiwan · CE-certified, self-developed instrumentation.</p>
         </div>
-        <div>
-          <h4 class="font-bold mb-4">Products</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="products.html#dpm">Digital Panel Meter</a></li>
-            <li><a href="products.html#temp">Temperature Indicator</a></li>
-            <li><a href="products.html#press">Pressure Meter</a></li>
-            <li><a href="products.html#power">Power Meter</a></li>
-            <li><a href="products.html#tx">Signal Transmitter</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-bold mb-4">Company</h4>
-          <ul class="space-y-2 text-sm">
-            <li><a href="about.html">About Nucsen</a></li>
-            <li><a href="download.html">Downloads</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
-          </ul>
-        </div>
-        <div>
-          <h4 class="font-bold mb-4">Contact</h4>
-          <ul class="space-y-2 text-sm">
-            <li>📧 <a href="mailto:info@nucsen.com">info@nucsen.com</a></li>
-            <li>📱 WhatsApp: +86-xxx-xxxxxxx</li>
-            <li>📍 Shenzhen, China</li>
-          </ul>
-        </div>
+        <div><h4>Products</h4><ul class="text-sm space-y-2"><li><a href="products.html#vi">Voltage / Current</a></li><li><a href="products.html#power">Power / Multi</a></li><li><a href="products.html#temp">Temperature</a></li><li><a href="products.html#iso">Signal Isolators</a></li></ul></div>
+        <div><h4>Company</h4><ul class="text-sm space-y-2"><li><a href="about.html">About Nucsen</a></li><li><a href="download.html">Downloads</a></li><li><a href="contact.html">Contact</a></li></ul></div>
+        <div><h4>Contact</h4><ul class="text-sm space-y-2"><li>📞 +886-2-8686-5330</li><li>✉️ <a href="mailto:sales@nucsen.com">sales@nucsen.com</a></li><li>🏭 Shulin, New Taipei City 238, Taiwan</li></ul></div>
       </div>
-      <div class="pt-6 border-t border-white/10 flex flex-col md:flex-row justify-between gap-3 text-xs text-white/50">
-        <div>© 2026 Nucsen. All rights reserved.</div>
-        <div>ISO 9001:2015 · CE · RoHS Compliant</div>
-      </div>
+      <div class="footer-bottom"><div>© 2026 Nucsen (Alish Technology Co., Ltd.). All rights reserved.</div><div class="flex gap-5"><a href="#">Privacy</a><a href="#">Terms</a></div></div>
     </div>
   </footer>
 
