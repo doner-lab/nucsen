@@ -546,6 +546,51 @@ body {
   .spec-table th, .spec-table td { padding: 10px 14px; font-size: 13px; }
 }
 
+/* ============ PRODUCTS MEGA-MENU (3-col cards with sidebar icons) ============ */
+.mega-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px 18px;
+  padding: 2px 0;
+}
+.mega-icon-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  background: #fff;
+  border: 1px solid var(--brand-line);
+  border-radius: 3px;
+  transition: border-color .15s ease, background .15s ease, color .15s ease, padding-left .15s ease;
+  color: var(--brand-charcoal);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-decoration: none;
+  line-height: 1.3;
+}
+.mega-icon-link:hover {
+  border-color: var(--brand-red);
+  background: #fff5f5;
+  color: var(--brand-red);
+  padding-left: 17px;
+}
+.mega-ic {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-mid);
+  transition: color .15s ease;
+}
+.mega-ic svg { width: 20px; height: 20px; display: block; }
+.mega-icon-link:hover .mega-ic { color: var(--brand-red); }
+
+@media (max-width: 968px)  { .mega-3col { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 600px)  { .mega-3col { grid-template-columns: 1fr; } }
+
 /* ============ FORM ============ */
 .form-label {
   display: block;
