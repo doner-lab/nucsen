@@ -10,17 +10,18 @@ document.addEventListener('click', e => {
   }
 });
 
-// 2. Desktop mega-menu — add body class overlay on hover
+// 2. Desktop mega-menu — add body class overlay on hover, remove on leave
 const navItems = document.querySelectorAll('.nav-item');
 navItems.forEach(item => {
   item.addEventListener('mouseenter', () => {
     document.body.classList.add('is-mega-open');
   });
-});
-document.addEventListener('click', e => {
-  if (!e.target.closest('.nav-item')) {
+  // Mouse leaving the entire nav-item (including mega-menu child) → remove overlay
+  item.addEventListener('mouseleave', (e) => {
+    // If relatedTarget is still inside this nav-item (e.g., child mega-menu), don't remove
+    if (item.contains(e.relatedTarget)) return;
     document.body.classList.remove('is-mega-open');
-  }
+  });
 });
 
 // 3. Scroll reveal (fade-up)

@@ -514,11 +514,12 @@ body {
 }
 .nav-item:hover .nav-arrow { transform: rotate(180deg); color: var(--brand-red); }
 
+/* Mega-menu: NO gap between trigger and panel — flicker-free hover path */
 .mega-menu {
   position: absolute;
   top: 100%;
   left: 50%;
-  transform: translateX(-50%) translateY(8px);
+  transform: translateX(-50%) translateY(0);
   width: calc(100vw - 40px);
   max-width: 1320px;
   background: #fff;
@@ -527,14 +528,28 @@ body {
   border-radius: 0 0 4px 4px;
   opacity: 0;
   visibility: hidden;
-  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+  pointer-events: none;
+  transition: opacity .18s ease, visibility 0s linear .18s;
   z-index: 100;
 }
+/* Bridge: invisible padding between nav trigger and mega-menu so mouse
+   never leaves the hover target while traveling down to the panel */
+.nav-item { position: relative; }
+.nav-item::after {
+  content: '';
+  position: absolute;
+  left: 0; right: 0;
+  bottom: -12px;   /* 12px invisible bridge */
+  height: 12px;
+  z-index: 99;
+}
+.nav-item:hover::after { background: transparent; }
+
 .nav-item:hover .mega-menu {
   opacity: 1;
   visibility: visible;
-  transform: translateX(-50%) translateY(0);
-  transition: opacity .18s ease, transform .18s ease, visibility 0s linear 0s;
+  pointer-events: auto;
+  transition: opacity .18s ease, visibility 0s linear 0s;
 }
 
 .mega-menu-body { background: #fff; border-radius: 0 0 4px 4px; }
