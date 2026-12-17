@@ -121,6 +121,9 @@
           <div class="ti" onclick="bt('about',this)">📖 关于</div>
           <div class="ti" onclick="bt('contact',this)">✉️ 联系</div>
           <div class="ti" onclick="bt('download',this)">📥 下载</div>
+          <div class="ti" onclick="bt('products',this)">📦 产品页</div>
+          <div class="ti" onclick="bt('detail',this)">🔧 详情页</div>
+          <div class="ti" onclick="bt('nav',this)">🏷️ 导航分类</div>
           <div class="ti" onclick="bt('footer',this)">🔽 页脚</div>
         </div>
 
@@ -199,6 +202,62 @@ With over 30 years of R&amp;D experience and a factory equipped with SMT product
               <div class="fr"><label class="fl">版权年份</label><input id="ftYr" class="fi" value="2025" oninput="sv()"></div>
               <div class="fr"><label class="fl">Country</label><input id="ftCn" class="fi" value="China" oninput="sv()"></div>
             </div>
+          </div>
+        </div>
+
+        <div id="b-products" class="bm">
+          <div class="sc"><div class="font-bold mb-3">产品页侧边栏分类名（Products ▾ mega-menu 12 项）</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="fr"><label class="fl">Voltage / Current</label><input id="nav_vi" class="fi" value="Voltage / Current Meters" oninput="sv()"></div>
+              <div class="fr"><label class="fl">Power</label><input id="nav_power" class="fi" value="Power / Multi-Function" oninput="sv()"></div>
+              <div class="fr"><label class="fl">Temperature</label><input id="nav_temp" class="fi" value="Temperature Controllers" oninput="sv()"></div>
+              <div class="fr"><label class="fl">Pressure / Vacuum</label><input id="nav_press" class="fi" value="Pressure / Vacuum" oninput="sv()"></div>
+              <div class="fr"><label class="fl">Flow</label><input id="nav_flow" class="fi" value="Flow / Totalizer" oninput="sv()"></div>
+              <div class="fr"><label class="fl">Counters / RPM</label><input id="nav_counter" class="fi" value="Counters / RPM / Freq" oninput="sv()"></div>
+              <div class="fr"><label class="fl">Signal Isolators</label><input id="nav_iso" class="fi" value="Signal Isolators" oninput="sv()"></div>
+              <div class="fr"><label class="fl">MODBUS / RS-485</label><input id="nav_comm" class="fi" value="MODBUS / RS-485" oninput="sv()"></div>
+              <div class="fr"><label class="fl">Resistance</label><input id="nav_resist" class="fi" value="Resistance / Potentio" oninput="sv()"></div>
+              <div class="fr"><label class="fl">Load Cell</label><input id="nav_loadcell" class="fi" value="Load Cell / Strain" oninput="sv()"></div>
+              <div class="fr"><label class="fl">Displays</label><input id="nav_display" class="fi" value="Dot-Matrix Displays" oninput="sv()"></div>
+              <div class="fr"><label class="fl">Sensors</label><input id="nav_sensor" class="fi" value="Sensors &amp; Accessories" oninput="sv()"></div>
+            </div>
+          </div>
+          <div class="sc"><div class="font-bold mb-3">产品页 Section 标题（每个 category 大标题）</div>
+            <div class="fr"><label class="fl">Products 页面标题</label><input id="pTitle" class="fi" value="Industrial Panel Meters &amp; Controllers" oninput="sv()"></div>
+            <div class="fr"><label class="fl">Products 页面副标题</label><input id="pSub" class="fi" value="Alish Technology — Taiwan's leading manufacturer of industrial instruments since 1993" oninput="sv()"></div>
+          </div>
+        </div>
+
+        <div id="b-detail" class="bm">
+          <div class="sc"><div class="font-bold mb-3">产品详情页（全局默认值）</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="fr"><label class="fl">默认 Warranty</label><input id="dWarranty" class="fi" value="12 months" oninput="sv()"></div>
+              <div class="fr"><label class="fl">默认 Origin</label><input id="dOrigin" class="fi" value="China" oninput="sv()"></div>
+              <div class="fr"><label class="fl">Request Quote 链接</label><input id="dQuote" class="fi" value="contact.html?sku=" oninput="sv()"></div>
+              <div class="fr"><label class="fl">PDF Button 文字</label><input id="dPdfBtn" class="fi" value="📄 Download Datasheet" oninput="sv()"></div>
+            </div>
+          </div>
+          <div class="sc"><div class="font-bold mb-3">SKU 前缀自动生成规则</div>
+            <div class="text-xs text-gray-500 mb-2">产品详情页的 Model Variants 栏 — 如果产品数据里没有 variants，会用这个规则自动生成</div>
+            <div class="fr"><label class="fl">后缀 1 (标准)</label><input id="v1" class="fi" value="-A | AC input" oninput="sv()"></div>
+            <div class="fr"><label class="fl">后缀 2 (DC)</label><input id="v2" class="fi" value="-D | DC input" oninput="sv()"></div>
+            <div class="fr"><label class="fl">后缀 3 (带继电器)</label><input id="v3" class="fi" value="-R | with 2 relays" oninput="sv()"></div>
+          </div>
+        </div>
+
+        <div id="b-nav" class="bm">
+          <div class="sc"><div class="font-bold mb-3">顶部导航项文字</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="fr"><label class="fl">Products</label><input id="nProducts" class="fi" value="Products" oninput="sv()"></div>
+              <div class="fr"><label class="fl">Solutions</label><input id="nSolutions" class="fi" value="Solutions" oninput="sv()"></div>
+              <div class="fr"><label class="fl">Downloads</label><input id="nDownloads" class="fi" value="Downloads" oninput="sv()"></div>
+              <div class="fr"><label class="fl">Support</label><input id="nSupport" class="fi" value="Support" oninput="sv()"></div>
+              <div class="fr"><label class="fl">About Us</label><input id="nAbout" class="fi" value="About Us" oninput="sv()"></div>
+              <div class="fr"><label class="fl">Contact Us</label><input id="nContact" class="fi" value="Contact Us" oninput="sv()"></div>
+            </div>
+          </div>
+          <div class="sc"><div class="font-bold mb-3">SEO 全局 Canonical Host</div>
+            <div class="fr"><label class="fl">Site URL（用于 sitemap / canonical / OG）</label><input id="seoHost" class="fi" value="https://doner-lab.github.io/nucsen" oninput="sv()"></div>
           </div>
         </div>
       </div>
@@ -344,14 +403,17 @@ async function boot(){
     console.log('[boot] from manifest:',Object.keys(DB).length);
   }catch(e){console.warn('manifest fetch fail',e)}
 
-  // 2️⃣ 再加载 product-data.js 覆盖深度字段
+  // 2️⃣ 再加载 product-data.js 覆盖深度字段（key 归一化：下划线→连字符）
   try{
     await loadS('assets/js/product-data.js');
     if(window.NUCSEN_DB){
       Object.keys(window.NUCSEN_DB).forEach(k=>{
-        DB[k]=Object.assign(DB[k]||{}, window.NUCSEN_DB[k]);
+        // 尝试多个 key 变体匹配
+        const variants=[k, k.replace(/_/g,'-'), k.replace(/-/g,'_')];
+        const target=variants.find(v=>DB[v])||k;
+        DB[target]=Object.assign(DB[target]||{}, window.NUCSEN_DB[k]);
       });
-      console.log('[boot] merged product-data.js:',Object.keys(window.NUCSEN_DB).length);
+      console.log('[boot] merged product-data.js:',Object.keys(window.NUCSEN_DB).length,'→ DB now',Object.keys(DB).length);
     }
   }catch(e){}
 
@@ -371,7 +433,16 @@ async function boot(){
     f1:'SMT Automated Production Line',f2:'EMC / ESD Testing Laboratory',f3:'30+ Years Industrial R&D',
     cCo:'Alish Technology Co., Ltd.',cMail:'sales@nucsen.com',cTel:'+886-2-8686-5330',cFax:'+886-2-8686-5331',cAddr:'No. 8, Lane 12, Fuxing Rd, Xizhi Dist, New Taipei City 221, Taiwan',cOk:'✓ 感谢您的咨询，我们会在 1-2 个工作日内回复。',
     dTitle:'Downloads — Datasheets & Catalogs',dSub:'Download the latest product datasheets, catalogs, and technical documentation for all Nucsen instrument models.',
-    ftCo:'Alish Technology Co., Ltd.',ftBr:'Nucsen',ftYr:'2025',ftCn:'China'
+    ftCo:'Alish Technology Co., Ltd.',ftBr:'Nucsen',ftYr:'2025',ftCn:'China',
+    nav_vi:'Voltage / Current Meters',nav_power:'Power / Multi-Function',nav_temp:'Temperature Controllers',
+    nav_press:'Pressure / Vacuum',nav_flow:'Flow / Totalizer',nav_counter:'Counters / RPM / Freq',
+    nav_iso:'Signal Isolators',nav_comm:'MODBUS / RS-485',nav_resist:'Resistance / Potentio',
+    nav_loadcell:'Load Cell / Strain',nav_display:'Dot-Matrix Displays',nav_sensor:'Sensors & Accessories',
+    pTitle:'Industrial Panel Meters & Controllers',pSub:'Alish Technology — Taiwan leading manufacturer of industrial instruments since 1993',
+    dWarranty:'12 months',dOrigin:'China',dQuote:'contact.html?sku=',dPdfBtn:'📄 Download Datasheet',
+    v1:'-A | AC input',v2:'-D | DC input',v3:'-R | with 2 relays',
+    nProducts:'Products',nSolutions:'Solutions',nDownloads:'Downloads',nSupport:'Support',nAbout:'About Us',nContact:'Contact Us',
+    seoHost:'https://doner-lab.github.io/nucsen'
   };
   window.BUILD=Object.assign(defaults, build||{});
   Object.keys(window.BUILD).forEach(k=>{ const el=document.getElementById(k); if(el) el.value=window.BUILD[k]; });
@@ -393,7 +464,7 @@ function sw(pg){
   if(pg==='prods')rP();
   if(pg==='pub')rDiff();
 }
-function bt(n,el){document.querySelectorAll('.ti').forEach(e=>e.classList.remove('active'));el.classList.add('active');['global','home','about','contact','download','footer'].forEach(x=>{document.getElementById('b-'+x).classList.toggle('active',x===n);document.getElementById('b-'+x).classList.toggle('bm',x!==n)})}
+function bt(n,el){document.querySelectorAll('.ti').forEach(e=>e.classList.remove('active'));el.classList.add('active');['global','home','about','contact','download','products','detail','nav','footer'].forEach(x=>{document.getElementById('b-'+x).classList.toggle('active',x===n);document.getElementById('b-'+x).classList.toggle('bm',x!==n)})}
 function etab(n,el){document.querySelectorAll('#pm .ti').forEach((e,i)=>{const arr=['b','f','s','v'];e.classList.toggle('active',arr[i]===n)});['b','f','s','v'].forEach(x=>document.getElementById('pe-'+x).style.display=(x===n?'':'none'))}
 
 /* ============ 仪表盘 ============ */
@@ -500,7 +571,7 @@ function delP(){
 
 /* ============ 装修自动保存 ============ */
 function sv(){
-  const el=document.querySelectorAll('#b-global .fi, #b-global input[type=color], #b-home .fi, #b-about .fi, #b-contact .fi, #b-download .fi, #b-footer .fi');
+  const el=document.querySelectorAll('#b-global .fi, #b-global input[type=color], #b-home .fi, #b-about .fi, #b-contact .fi, #b-download .fi, #b-products .fi, #b-detail .fi, #b-nav .fi, #b-footer .fi');
   const data={};
   el.forEach(e=>{ if(e.id) data[e.id]=e.value });
   window.BUILD=Object.assign({},data);

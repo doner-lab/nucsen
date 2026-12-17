@@ -2,7 +2,7 @@
     "APM":  {
                 "pdf":  "https://www.alstc.com/manual-en/APM_en.pdf",
                 "title":  "APM 96x96 3-Phase",
-                "category":  "sensor",
+                "category":  "power",
                 "img":  "assets/images/products/A11-APM.jpg"
             },
     "KFT":  {
@@ -38,7 +38,7 @@
     "GT":  {
                "pdf":  "https://www.alstc.com/manual-en/GT_en.pdf",
                "title":  "GT Slim Single-Channel",
-               "category":  "sensor",
+               "category":  "iso",
                "img":  "assets/images/products/GT.jpg"
            },
     "AM5H-B":  {
@@ -74,13 +74,13 @@
     "LM5":  {
                 "pdf":  "https://www.alstc.com/manual-en/LM5_en.pdf",
                 "title":  "LM5 Industrial 5-Alarm",
-                "category":  "temp",
+                "category":  "vi",
                 "img":  "assets/images/products/GA5.jpg"
             },
     "AM5H-CT":  {
                     "pdf":  "https://www.alstc.com/manual-en/AM5H-CT_en.pdf",
                     "title":  "AM5H-CT 5-digit Counter",
-                    "category":  "display",
+                    "category":  "counter",
                     "img":  "assets/images/products/B05-AM5H-CT.jpg"
                 },
     "GL":  {
@@ -110,13 +110,13 @@
     "AM5H-A":  {
                    "pdf":  "https://www.alstc.com/manual-en/AM5H-A_en.pdf",
                    "title":  "AM5H-A V/I Controller",
-                   "category":  "loadcell",
+                   "category":  "vi",
                    "img":  "assets/images/products/GA5.jpg"
                },
     "KFM":  {
                 "pdf":  "https://www.alstc.com/manual-en/GTA_en.pdf",
                 "title":  "KFM Amp-Hour / Flow",
-                "category":  "sensor",
+                "category":  "flow",
                 "img":  "assets/images/products/D01-AM5H-F.jpg"
             },
     "GTA":  {
@@ -128,13 +128,13 @@
     "AMB":  {
                 "pdf":  "https://www.alstc.com/manual-en/AMB_en.pdf",
                 "title":  "AMB-A 4-digit Basic",
-                "category":  "loadcell",
+                "category":  "vi",
                 "img":  "assets/images/products/AMB.jpg"
             },
     "GR5":  {
                 "pdf":  "https://www.alstc.com/manual-en/GR5_en.pdf",
                 "title":  "GR5 5-digit Frequency",
-                "category":  "sensor",
+                "category":  "counter",
                 "img":  "assets/images/products/GR5.jpg"
             },
     "ATM-A":  {
@@ -146,7 +146,7 @@
     "GA4":  {
                 "pdf":  "https://www.alstc.com/manual-en/GA4_en.pdf",
                 "title":  "GA4 4-digit Panel",
-                "category":  "press",
+                "category":  "vi",
                 "img":  "assets/images/products/GA4.jpg"
             },
     "AM5H-DD":  {
@@ -176,13 +176,13 @@
     "AM5S-A":  {
                    "pdf":  "https://www.alstc.com/manual-en/AM5S-A_en.pdf",
                    "title":  "AM5S-A 24x48 Compact",
-                   "category":  "temp",
+                   "category":  "vi",
                    "img":  "assets/images/products/A13-AM5S-A.jpg"
                },
     "GA5":  {
                 "pdf":  "https://www.alstc.com/manual-en/GA5_en.pdf",
                 "title":  "GA5 5-digit Panel",
-                "category":  "display",
+                "category":  "vi",
                 "img":  "assets/images/products/GA5.jpg"
             },
     "AT":  {
