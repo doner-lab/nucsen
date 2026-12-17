@@ -20,7 +20,7 @@
   <script>
     tailwind.config = { theme: { extend: { colors: { brand: { red:'#DC002F', charcoal:'#2E3133', dark:'#333333', mid:'#484B4C', muted:'#707273', line:'#e5e7eb', soft:'#FAFAFA' } } } } }
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=10" />
+  <link rel="stylesheet" href="assets/css/style.css?v=11" />
 </head>
 <body>
 
@@ -333,22 +333,22 @@
   <!-- ============ PRODUCTS LAYOUT: SIDEBAR + CONTENT ============ -->
   <div class="prod-layout">
 
+
     <aside>
       <ul class="prod-sidebar" data-prod-sidebar>
 
+        <!-- 1. Voltage / Current Meters -->
         <li class="prod-sidebar-item" data-popover>
           <a href="#vi" class="prod-sidebar-link" data-scroll="vi">
             Voltage / Current Meters<span class="item-arrow">&rsaquo;</span>
           </a>
           <div class="prod-popover">
-            <a href="#vi" class="popover-overview" data-scroll="vi">
-              <span>View All Voltage / Current Models</span><span class="ov-arrow">&rarr;</span>
-            </a>
+            <a href="#vi" class="popover-overview" data-scroll="vi"><span>View All Voltage / Current</span><span class="ov-arrow">&rarr;</span></a>
             <div class="popover-section">
               <div class="popover-title">Voltage / Current Meters</div>
               <div class="popover-subtitle">Basic Indicators</div>
               <ul class="popover-list">
-                <li><a href="product-detail.html?m=AMB&amp;label=AMB-A%204-digit%20Basic&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAMB_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FAMB.jpg">AMB-A / AMB-D / AMB-M</a></li>
+                <li><a href="product-detail.html?m=AMB&amp;label=AMB-A%2FAMB-D%2FAMB-M%20Basic&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAMB_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FAMB.jpg">AMB-A / AMB-D / AMB-M</a></li>
                 <li><a href="product-detail.html?m=GA4&amp;label=GA4%204-digit%20Panel&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FGA4_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FGA4.jpg">GA4 - 4-digit Panel</a></li>
                 <li><a href="product-detail.html?m=GA5&amp;label=GA5%205-digit%20Panel&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FGA5_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FGA5.jpg">GA5 - 5-digit Panel</a></li>
                 <li><a href="product-detail.html?m=GA6&amp;label=GA6%206-digit%20Panel&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FGA6_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FGA6.jpg">GA6 - 6-digit Panel</a></li>
@@ -356,7 +356,7 @@
               <div class="popover-subtitle">Programmable Controllers</div>
               <ul class="popover-list">
                 <li><a href="product-detail.html?m=AM5H-A&amp;label=AM5H-A%20V%2FI%20Controller&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAM5H-A_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FGA5.jpg">AM5H-A - V/I Controller</a></li>
-                <li><a href="product-detail.html?m=AM5H-B&amp;label=AM5H-BA_BD%20Dual-Input&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAM5H-D_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FC02-AM5H-D-ACDC.jpg">AM5H-BA/BD - Dual-Input</a></li>
+                <li><a href="product-detail.html?m=AM5H-B&amp;label=AM5H-BA%2FBD%20Dual-Input&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAM5H-D_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FC02-AM5H-D-ACDC.jpg">AM5H-BA/BD - Dual-Input</a></li>
                 <li><a href="product-detail.html?m=LM5&amp;label=LM5%20Industrial%205-Alarm&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FLM5_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FGA5.jpg">LM5 - Industrial 5-Alarm</a></li>
                 <li><a href="product-detail.html?m=AM5S-A&amp;label=AM5S-A%2024x48%20Compact&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAM5S-A_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FA13-AM5S-A.jpg">AM5S-A - 24x48 Compact</a></li>
               </ul>
@@ -364,14 +364,13 @@
           </div>
         </li>
 
+        <!-- 2. Power / Multi-Function -->
         <li class="prod-sidebar-item" data-popover>
           <a href="#power" class="prod-sidebar-link" data-scroll="power">
             Power / Multi-Function<span class="item-arrow">&rsaquo;</span>
           </a>
           <div class="prod-popover">
-            <a href="#power" class="popover-overview" data-scroll="power">
-              <span>View All Power Models</span><span class="ov-arrow">&rarr;</span>
-            </a>
+            <a href="#power" class="popover-overview" data-scroll="power"><span>View All Power Models</span><span class="ov-arrow">&rarr;</span></a>
             <div class="popover-section">
               <div class="popover-title">Power / Multi-Function</div>
               <div class="popover-subtitle">Multi-Function Panel</div>
@@ -380,9 +379,9 @@
                 <li><a href="product-detail.html?m=GPVA&amp;label=GPVA%203-Input%20DC&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAPM_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FA11-APM.jpg">GPVA - 3-Input DC</a></li>
                 <li><a href="product-detail.html?m=GRVA&amp;label=GRVA%20V%2FI%20Protection%20Relay&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAPM_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FA11-APM.jpg">GRVA - V/I Protection Relay</a></li>
               </ul>
-              <div class="popover-subtitle">Watt / VAR / PF Controllers</div>
+              <div class="popover-subtitle">Watt / VAR / PF</div>
               <ul class="popover-list">
-                <li><a href="product-detail.html?m=AM5P-W&amp;label=AM5P-W%204%2F2-digit%20Watt&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAM5P-W_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FA07-AM5P-Watt.jpg">AM5P-W - 4 1/2-digit Watt</a></li>
+                <li><a href="product-detail.html?m=AM5P-W&amp;label=AM5P-W%204-1%2F2-digit%20Watt&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAM5P-W_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FA07-AM5P-Watt.jpg">AM5P-W - Watt Meter</a></li>
                 <li><a href="product-detail.html?m=AM5P-W&amp;label=AM5P-V%20VAR%20Controller&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAM5P-W_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FA07-AM5P-Watt.jpg">AM5P-V - VAR Controller</a></li>
                 <li><a href="product-detail.html?m=AM5P-W&amp;label=AM5P-C%20Power%20Factor&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAM5P-W_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FA07-AM5P-Watt.jpg">AM5P-C - Power Factor</a></li>
                 <li><a href="product-detail.html?m=AM5P-F&amp;label=AM5P-FW%2010-digit%20Watt-Hour&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAM5P-F_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FA09-AM5P-F.jpg">AM5P-FW - 10-digit Watt-Hour</a></li>
@@ -391,14 +390,13 @@
           </div>
         </li>
 
+        <!-- 3. Temperature Controllers -->
         <li class="prod-sidebar-item" data-popover>
           <a href="#temp" class="prod-sidebar-link" data-scroll="temp">
             Temperature Controllers<span class="item-arrow">&rsaquo;</span>
           </a>
           <div class="prod-popover">
-            <a href="#temp" class="popover-overview" data-scroll="temp">
-              <span>View All Temp Controllers</span><span class="ov-arrow">&rarr;</span>
-            </a>
+            <a href="#temp" class="popover-overview" data-scroll="temp"><span>View All Temp Controllers</span><span class="ov-arrow">&rarr;</span></a>
             <div class="popover-section">
               <div class="popover-title">Temperature Controllers</div>
               <div class="popover-subtitle">PT-100 RTD Input</div>
@@ -416,16 +414,15 @@
           </div>
         </li>
 
+        <!-- 4. Pressure / Vacuum -->
         <li class="prod-sidebar-item" data-popover>
           <a href="#press" class="prod-sidebar-link" data-scroll="press">
             Pressure / Vacuum<span class="item-arrow">&rsaquo;</span>
           </a>
           <div class="prod-popover">
-            <a href="#press" class="popover-overview" data-scroll="press">
-              <span>View All Pressure Models</span><span class="ov-arrow">&rarr;</span>
-            </a>
+            <a href="#press" class="popover-overview" data-scroll="press"><span>View All Pressure</span><span class="ov-arrow">&rarr;</span></a>
             <div class="popover-section">
-              <div class="popover-title">Pressure / Vacuum Controllers</div>
+              <div class="popover-title">Pressure / Vacuum</div>
               <div class="popover-subtitle">Panel Controllers</div>
               <ul class="popover-list">
                 <li><a href="product-detail.html?m=GA4&amp;label=GA4-2%204-digit%20Pressure&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FGA4_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FGA4.jpg">GA4-2 - 4-digit Pressure</a></li>
@@ -441,16 +438,15 @@
           </div>
         </li>
 
+        <!-- 5. Flow / Totalizer -->
         <li class="prod-sidebar-item" data-popover>
           <a href="#flow" class="prod-sidebar-link" data-scroll="flow">
-            Flow / Totalizers<span class="item-arrow">&rsaquo;</span>
+            Flow / Totalizer<span class="item-arrow">&rsaquo;</span>
           </a>
           <div class="prod-popover">
-            <a href="#flow" class="popover-overview" data-scroll="flow">
-              <span>View All Flow Models</span><span class="ov-arrow">&rarr;</span>
-            </a>
+            <a href="#flow" class="popover-overview" data-scroll="flow"><span>View All Flow Models</span><span class="ov-arrow">&rarr;</span></a>
             <div class="popover-section">
-              <div class="popover-title">Flow Totalizers &amp; Amp-Hour</div>
+              <div class="popover-title">Flow / Totalizer</div>
               <div class="popover-subtitle">10-Digit Totalizers</div>
               <ul class="popover-list">
                 <li><a href="product-detail.html?m=GTA&amp;label=GTA%2010-digit%20Pulse%2FAnalog&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FGTA_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FD01-AM5H-F.jpg">GTA - 10-digit Pulse/Analog</a></li>
@@ -467,14 +463,13 @@
           </div>
         </li>
 
+        <!-- 6. Counters / RPM / Frequency -->
         <li class="prod-sidebar-item" data-popover>
           <a href="#counter" class="prod-sidebar-link" data-scroll="counter">
             Counters / RPM / Freq<span class="item-arrow">&rsaquo;</span>
           </a>
           <div class="prod-popover">
-            <a href="#counter" class="popover-overview" data-scroll="counter">
-              <span>View All Counter Models</span><span class="ov-arrow">&rarr;</span>
-            </a>
+            <a href="#counter" class="popover-overview" data-scroll="counter"><span>View All Counter Models</span><span class="ov-arrow">&rarr;</span></a>
             <div class="popover-section">
               <div class="popover-title">Counters / RPM / Frequency</div>
               <div class="popover-subtitle">Programmable Counters</div>
@@ -494,41 +489,13 @@
           </div>
         </li>
 
-        <li class="prod-sidebar-item" data-popover>
-          <a href="#special" class="prod-sidebar-link" data-scroll="special">
-            Special Input Meters<span class="item-arrow">&rsaquo;</span>
-          </a>
-          <div class="prod-popover">
-            <a href="#special" class="popover-overview" data-scroll="special">
-              <span>View All Special Inputs</span><span class="ov-arrow">&rarr;</span>
-            </a>
-            <div class="popover-section">
-              <div class="popover-title">Special Input Meters</div>
-              <div class="popover-subtitle">Resistance / Potentiometer</div>
-              <ul class="popover-list">
-                <li><a href="product-detail.html?m=AMB&amp;label=AMB-I%20Resistance%20Meter&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAMB_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FAMB.jpg">AMB-I - Resistance Meter</a></li>
-                <li><a href="product-detail.html?m=AM5H-A&amp;label=AM5H-A-I%20Resistance%20Controller&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAM5H-A_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FGA5.jpg">AM5H-A-I - Resistance Ctrl</a></li>
-                <li><a href="product-detail.html?m=AMB&amp;label=AMB-P%20Potentiometer%20Meter&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAMB_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FAMB.jpg">AMB-P - Potentiometer Meter</a></li>
-                <li><a href="product-detail.html?m=AM5H-A&amp;label=AM5H-A-P%20Potentiometer%20Ctrl&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAM5H-A_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FGA5.jpg">AM5H-A-P - Potentiometer Ctrl</a></li>
-              </ul>
-              <div class="popover-subtitle">Load Cell / LVDT</div>
-              <ul class="popover-list">
-                <li><a href="product-detail.html?m=AMB&amp;label=AMB-L%20Load%20Cell%20Meter&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAMB_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FAMB.jpg">AMB-L - Load Cell Meter</a></li>
-                <li><a href="product-detail.html?m=AM5H-A&amp;label=AM5H-A-L%20Load%20Cell%20Controller&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAM5H-A_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FGA5.jpg">AM5H-A-L - Load Cell Ctrl</a></li>
-                <li><a href="product-detail.html?m=AM5H-A&amp;label=LVDT-M%20Displacement&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAM5H-A_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FGA5.jpg">LVDT-M - Displacement</a></li>
-              </ul>
-            </div>
-          </div>
-        </li>
-
+        <!-- 7. Signal Isolators / Transmitters -->
         <li class="prod-sidebar-item" data-popover>
           <a href="#iso" class="prod-sidebar-link" data-scroll="iso">
             Signal Isolators<span class="item-arrow">&rsaquo;</span>
           </a>
           <div class="prod-popover">
-            <a href="#iso" class="popover-overview" data-scroll="iso">
-              <span>View All Isolator Models</span><span class="ov-arrow">&rarr;</span>
-            </a>
+            <a href="#iso" class="popover-overview" data-scroll="iso"><span>View All Isolator Models</span><span class="ov-arrow">&rarr;</span></a>
             <div class="popover-section">
               <div class="popover-title">Signal Isolators &amp; Transmitters</div>
               <div class="popover-subtitle">Slim Analog Isolators</div>
@@ -549,14 +516,13 @@
           </div>
         </li>
 
+        <!-- 8. MODBUS RTU / Communication -->
         <li class="prod-sidebar-item" data-popover>
           <a href="#comm" class="prod-sidebar-link" data-scroll="comm">
             MODBUS / RS-485<span class="item-arrow">&rsaquo;</span>
           </a>
           <div class="prod-popover">
-            <a href="#comm" class="popover-overview" data-scroll="comm">
-              <span>View All MODBUS Models</span><span class="ov-arrow">&rarr;</span>
-            </a>
+            <a href="#comm" class="popover-overview" data-scroll="comm"><span>View All MODBUS Models</span><span class="ov-arrow">&rarr;</span></a>
             <div class="popover-section">
               <div class="popover-title">MODBUS RTU / RS-485</div>
               <ul class="popover-list">
@@ -568,8 +534,84 @@
           </div>
         </li>
 
+        <!-- 9. Resistance / Potentiometer -->
+        <li class="prod-sidebar-item" data-popover>
+          <a href="#special" class="prod-sidebar-link" data-scroll="special">
+            Resistance / Potentio<span class="item-arrow">&rsaquo;</span>
+          </a>
+          <div class="prod-popover">
+            <a href="#special" class="popover-overview" data-scroll="special"><span>View All Resistance Models</span><span class="ov-arrow">&rarr;</span></a>
+            <div class="popover-section">
+              <div class="popover-title">Resistance &amp; Potentiometer</div>
+              <ul class="popover-list">
+                <li><a href="product-detail.html?m=AMB&amp;label=AMB-I%20Resistance%20Meter&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAMB_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FAMB.jpg">AMB-I - Resistance Meter</a></li>
+                <li><a href="product-detail.html?m=AM5H-A&amp;label=AM5H-A-I%20Resistance%20Ctrl&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAM5H-A_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FGA5.jpg">AM5H-A-I - Resistance Ctrl</a></li>
+                <li><a href="product-detail.html?m=AMB&amp;label=AMB-P%20Potentiometer&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAMB_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FAMB.jpg">AMB-P - Potentiometer</a></li>
+                <li><a href="product-detail.html?m=AM5H-A&amp;label=AM5H-A-P%20Potentio%20Ctrl&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAM5H-A_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FGA5.jpg">AM5H-A-P - Potentio Ctrl</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <!-- 10. Load Cell / Strain Gauge -->
+        <li class="prod-sidebar-item" data-popover>
+          <a href="#special" class="prod-sidebar-link" data-scroll="special">
+            Load Cell / Strain<span class="item-arrow">&rsaquo;</span>
+          </a>
+          <div class="prod-popover">
+            <a href="#special" class="popover-overview" data-scroll="special"><span>View All Load Cell Models</span><span class="ov-arrow">&rarr;</span></a>
+            <div class="popover-section">
+              <div class="popover-title">Load Cell &amp; Strain Gauge</div>
+              <ul class="popover-list">
+                <li><a href="product-detail.html?m=AMB&amp;label=AMB-L%20Load%20Cell%20Meter&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAMB_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FAMB.jpg">AMB-L - Load Cell Meter</a></li>
+                <li><a href="product-detail.html?m=AM5H-A&amp;label=AM5H-A-L%20Load%20Cell%20Ctrl&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAM5H-A_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FGA5.jpg">AM5H-A-L - Load Cell Ctrl</a></li>
+                <li><a href="product-detail.html?m=AM5H-A&amp;label=LVDT-M%20Displacement&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAM5H-A_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FGA5.jpg">LVDT-M - Displacement</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <!-- 11. Large Dot-Matrix Displays -->
+        <li class="prod-sidebar-item" data-popover>
+          <a href="#special" class="prod-sidebar-link" data-scroll="special">
+            Dot-Matrix Displays<span class="item-arrow">&rsaquo;</span>
+          </a>
+          <div class="prod-popover">
+            <a href="#special" class="popover-overview" data-scroll="special"><span>View All Display Models</span><span class="ov-arrow">&rarr;</span></a>
+            <div class="popover-section">
+              <div class="popover-title">Large Dot-Matrix Displays</div>
+              <ul class="popover-list">
+                <li><a href="product-detail.html?m=GR5&amp;label=GBMA%20V%2FI%2010cm%20Display&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FGR5_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FGR5.jpg">GBMA - V/I 10cm Display</a></li>
+                <li><a href="product-detail.html?m=GA5&amp;label=GBMT%20Thermocouple%20Display&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FGA5_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FGA5.jpg">GBMT - Thermocouple Display</a></li>
+                <li><a href="product-detail.html?m=GA5&amp;label=GBMC%20Counter%20%C2%B7%20GBMR%20RPM&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FGA5_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FGA5.jpg">GBMC Counter / GBMR RPM</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
+        <!-- 12. Sensors & Accessories -->
+        <li class="prod-sidebar-item" data-popover>
+          <a href="#special" class="prod-sidebar-link" data-scroll="special">
+            Sensors &amp; Accessories<span class="item-arrow">&rsaquo;</span>
+          </a>
+          <div class="prod-popover">
+            <a href="#special" class="popover-overview" data-scroll="special"><span>View All Sensors</span><span class="ov-arrow">&rarr;</span></a>
+            <div class="popover-section">
+              <div class="popover-title">Sensors &amp; Accessories</div>
+              <ul class="popover-list">
+                <li><a href="product-detail.html?m=GT&amp;label=GGT%20PT-100%20%2F%20TC%20Sensors&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FGT_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FGT.jpg">GGT - PT-100 / TC Sensors</a></li>
+                <li><a href="product-detail.html?m=KFM&amp;label=GFS%20Impeller%20Flow%20Sensor&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAM5H-A_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FD01-AM5H-F.jpg">GFS - Impeller Flow Sensor</a></li>
+                <li><a href="product-detail.html?m=GR5&amp;label=GL%20Length%20Encoder&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FGR5_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FGL.jpg">GL - Length Encoder</a></li>
+                <li><a href="product-detail.html?m=APM&amp;label=SCT%20Split-Core%20CT&amp;pdf=https%3A%2F%2Fwww.alstc.com%2Fmanual-en%2FAPM_en.pdf&amp;img=assets%2Fimages%2Fproducts%2FA11-APM.jpg">SCT - Split-Core CT</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+
       </ul>
     </aside>
+
+  >
 
 
 
