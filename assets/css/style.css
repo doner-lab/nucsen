@@ -546,6 +546,52 @@ body {
   .spec-table th, .spec-table td { padding: 10px 14px; font-size: 13px; }
 }
 
+/* ============ PRODUCTS MEGA-MENU (3-col with icons) ============ */
+.mega-3col {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px 28px;
+  padding: 4px 0;
+}
+.mega-icon-link {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  background: #fff;
+  border: 1px solid var(--brand-line);
+  border-radius: 3px;
+  transition: border-color .15s, background .15s, color .15s;
+  color: var(--brand-charcoal);
+  font-size: 14px;
+  letter-spacing: 0;
+}
+.mega-icon-link:hover {
+  border-color: var(--brand-red);
+  background: #fff5f5;
+  color: var(--brand-red);
+  padding-left: 18px;
+}
+.mega-ic {
+  width: 22px;
+  height: 22px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--brand-mid);
+  transition: color .15s;
+}
+.mega-ic svg { width: 20px; height: 20px; display: block; }
+.mega-icon-link:hover .mega-ic { color: var(--brand-red); }
+
+@media (max-width: 900px) {
+  .mega-3col { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 600px) {
+  .mega-3col { grid-template-columns: 1fr; }
+}
+
 /* ============ FORM ============ */
 .form-label {
   display: block;
