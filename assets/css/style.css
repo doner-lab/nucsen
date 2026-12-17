@@ -969,3 +969,16 @@ body.is-mega-open::before {
   .prod-popover::before { display: none; }
   .prod-content { padding-left: 0; }
 }
+
+/* ============ Products mega-menu ONLY → full-width viewport ============ */
+/* 仅针对 Products 导航，不影响其他 nav-item */
+.nav-products { position: static; }
+.nav-products .mega-menu {
+  position: fixed !important;
+  top: 105px !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100vw !important;
+  max-width: none !important;
+  transform: none !important;
+}
