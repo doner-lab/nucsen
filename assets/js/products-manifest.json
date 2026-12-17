@@ -1,18 +1,11 @@
 {
-    "49_display_GT":  {
-                          "key":  "GT",
-                          "title":  "GGT PT-100 / TC Sensors",
-                          "pdf":  "https://www.alstc.com/manual-en/GT_en.pdf",
-                          "img":  "assets/images/products/GT.jpg",
-                          "category":  "display"
-                      },
-    "38_iso_AM5H-S":  {
-                          "key":  "AM5H-S",
-                          "title":  "AM5H-S Comm Display",
-                          "pdf":  "https://www.alstc.com/manual-en/AM5H-A_en.pdf",
-                          "img":  "assets/images/products/GA5.jpg",
-                          "category":  "iso"
-                      },
+    "45_loadcell_LVDT":  {
+                             "key":  "LVDT",
+                             "title":  "LVDT-M Displacement Meter",
+                             "pdf":  "https://www.alstc.com/manual-en/AM5H-A_en.pdf",
+                             "img":  "assets/images/products/GA5.jpg",
+                             "category":  "loadcell"
+                         },
     "16_temp_AM5H-T":  {
                            "key":  "AM5H-T",
                            "title":  "AM5H-T Thermocouple",
@@ -34,20 +27,20 @@
                                "img":  "assets/images/products/GA5.jpg",
                                "category":  "loadcell"
                            },
-    "29_temp_GR5":  {
-                        "key":  "GR5",
-                        "title":  "GR5 5-digit Frequency",
-                        "pdf":  "https://www.alstc.com/manual-en/GR5_en.pdf",
-                        "img":  "assets/images/products/GR5.jpg",
-                        "category":  "temp"
-                    },
-    "50_sensor_KFM":  {
-                          "key":  "KFM",
-                          "title":  "GFS Impeller Flow Sensor",
-                          "pdf":  "https://www.alstc.com/manual-en/GTA_en.pdf",
-                          "img":  "assets/images/products/D01-AM5H-F.jpg",
-                          "category":  "sensor"
-                      },
+    "32_counter_AM5S-C":  {
+                              "key":  "AM5S-C",
+                              "title":  "AM5S-C 24x48 Counter",
+                              "pdf":  "https://www.alstc.com/manual-en/AM5S-A_en.pdf",
+                              "img":  "assets/images/products/A13-AM5S-A.jpg",
+                              "category":  "counter"
+                          },
+    "43_loadcell_AMB":  {
+                            "key":  "AMB",
+                            "title":  "AMB-L Load Cell Meter",
+                            "pdf":  "https://www.alstc.com/manual-en/AMB_en.pdf",
+                            "img":  "assets/images/products/AMB.jpg",
+                            "category":  "loadcell"
+                        },
     "37_iso_KFT":  {
                        "key":  "KFT",
                        "title":  "KFT-A Flow Isolator",
@@ -62,26 +55,19 @@
                       "img":  "assets/images/products/GA5.jpg",
                       "category":  "vi"
                   },
-    "32_temp_AM5S-C":  {
-                           "key":  "AM5S-C",
-                           "title":  "AM5S-C 24x48 Counter",
-                           "pdf":  "https://www.alstc.com/manual-en/AM5S-A_en.pdf",
-                           "img":  "assets/images/products/A13-AM5S-A.jpg",
-                           "category":  "temp"
+    "29_counter_GR5":  {
+                           "key":  "GR5",
+                           "title":  "GR5 5-digit Frequency",
+                           "pdf":  "https://www.alstc.com/manual-en/GR5_en.pdf",
+                           "img":  "assets/images/products/GR5.jpg",
+                           "category":  "counter"
                        },
-    "43_resist_AMB":  {
-                          "key":  "AMB",
-                          "title":  "AMB-L Load Cell Meter",
-                          "pdf":  "https://www.alstc.com/manual-en/AMB_en.pdf",
-                          "img":  "assets/images/products/AMB.jpg",
-                          "category":  "resist"
-                      },
-    "27_temp_AM5H-CT":  {
-                            "key":  "AM5H-CT",
-                            "title":  "AM5H-CT 5-digit Counter",
-                            "pdf":  "https://www.alstc.com/manual-en/AM5H-CT_en.pdf",
-                            "img":  "assets/images/products/B05-AM5H-CT.jpg",
-                            "category":  "temp"
+    "10_power_AM5P-W":  {
+                            "key":  "AM5P-W",
+                            "title":  "AM5P-W 4 1/2-digit Watt",
+                            "pdf":  "https://www.alstc.com/manual-en/AM5P-W_en.pdf",
+                            "img":  "assets/images/products/A07-AM5P-Watt.jpg",
+                            "category":  "power"
                         },
     "34_iso_AT":  {
                       "key":  "AT",
@@ -97,6 +83,20 @@
                          "img":  "assets/images/products/C02-AM5H-D-ACDC.jpg",
                          "category":  "vi"
                      },
+    "46_display_GA5":  {
+                           "key":  "GA5",
+                           "title":  "GBMA V/I 10cm Display",
+                           "pdf":  "https://www.alstc.com/manual-en/GA5_en.pdf",
+                           "img":  "assets/images/products/GA5.jpg",
+                           "category":  "display"
+                       },
+    "38_comm_AM5H-S":  {
+                           "key":  "AM5H-S",
+                           "title":  "AM5H-S Comm Display",
+                           "pdf":  "https://www.alstc.com/manual-en/AM5H-A_en.pdf",
+                           "img":  "assets/images/products/GA5.jpg",
+                           "category":  "comm"
+                       },
     "07_vi_LM5":  {
                       "key":  "LM5",
                       "title":  "LM5 Industrial 5-Alarm",
@@ -118,20 +118,20 @@
                           "img":  "assets/images/products/A11-APM.jpg",
                           "category":  "sensor"
                       },
-    "10_power_AM5P-W":  {
-                            "key":  "AM5P-W",
-                            "title":  "AM5P-W 4 1/2-digit Watt",
-                            "pdf":  "https://www.alstc.com/manual-en/AM5P-W_en.pdf",
-                            "img":  "assets/images/products/A07-AM5P-Watt.jpg",
-                            "category":  "power"
+    "22_press_AM5H-A":  {
+                            "key":  "AM5H-A",
+                            "title":  "AM5H-A-2 Pressure Ctrl",
+                            "pdf":  "https://www.alstc.com/manual-en/AM5H-A_en.pdf",
+                            "img":  "assets/images/products/GA5.jpg",
+                            "category":  "press"
                         },
-    "04_vi_GA6":  {
-                      "key":  "GA6",
-                      "title":  "GA6 6-digit Panel",
-                      "pdf":  "https://www.alstc.com/manual-en/GA6_en.pdf",
-                      "img":  "assets/images/products/GA6.jpg",
-                      "category":  "vi"
-                  },
+    "23_press_BPS":  {
+                         "key":  "BPS",
+                         "title":  "BPS Pressure Transmitter",
+                         "pdf":  "https://www.alstc.com/manual-en/BPS_en.pdf",
+                         "img":  "assets/images/products/FF11-Pressure-BPS.jpg",
+                         "category":  "press"
+                     },
     "02_vi_GA4":  {
                       "key":  "GA4",
                       "title":  "GA4 4-digit Panel",
@@ -139,12 +139,12 @@
                       "img":  "assets/images/products/GA4.jpg",
                       "category":  "vi"
                   },
-    "30_temp_AM5H-R":  {
-                           "key":  "AM5H-R",
-                           "title":  "AM5H-R RPM / Line Speed",
-                           "pdf":  "https://www.alstc.com/manual-en/GR5_en.pdf",
-                           "img":  "assets/images/products/GR5.jpg",
-                           "category":  "temp"
+    "26_flow_AM5H-A":  {
+                           "key":  "AM5H-A",
+                           "title":  "AM5H-A-F Flow Controller",
+                           "pdf":  "https://www.alstc.com/manual-en/AM5H-A_en.pdf",
+                           "img":  "assets/images/products/D01-AM5H-F.jpg",
+                           "category":  "flow"
                        },
     "41_resist_AM5H-A":  {
                              "key":  "AM5H-A",
@@ -153,13 +153,20 @@
                              "img":  "assets/images/products/GA5.jpg",
                              "category":  "resist"
                          },
-    "09_power_APM":  {
-                         "key":  "APM",
-                         "title":  "APM 96x96 3-Phase",
-                         "pdf":  "https://www.alstc.com/manual-en/APM_en.pdf",
-                         "img":  "assets/images/products/A11-APM.jpg",
-                         "category":  "power"
-                     },
+    "31_counter_GL":  {
+                          "key":  "GL",
+                          "title":  "GL Length Encoder",
+                          "pdf":  "https://www.alstc.com/manual-en/AM5H-CT_en.pdf",
+                          "img":  "assets/images/products/GL.jpg",
+                          "category":  "counter"
+                      },
+    "25_flow_KFM":  {
+                        "key":  "KFM",
+                        "title":  "KFM Amp-Hour / Flow",
+                        "pdf":  "https://www.alstc.com/manual-en/GTA_en.pdf",
+                        "img":  "assets/images/products/D01-AM5H-F.jpg",
+                        "category":  "flow"
+                    },
     "42_resist_AMB":  {
                           "key":  "AMB",
                           "title":  "AMB-P Potentiometer Indicator",
@@ -167,20 +174,34 @@
                           "img":  "assets/images/products/AMB.jpg",
                           "category":  "resist"
                       },
-    "22_temp_AM5H-A":  {
-                           "key":  "AM5H-A",
-                           "title":  "AM5H-A-2 Pressure Ctrl",
-                           "pdf":  "https://www.alstc.com/manual-en/AM5H-A_en.pdf",
-                           "img":  "assets/images/products/GA5.jpg",
-                           "category":  "temp"
+    "09_power_APM":  {
+                         "key":  "APM",
+                         "title":  "APM 96x96 3-Phase",
+                         "pdf":  "https://www.alstc.com/manual-en/APM_en.pdf",
+                         "img":  "assets/images/products/A11-APM.jpg",
+                         "category":  "power"
+                     },
+    "04_vi_GA6":  {
+                      "key":  "GA6",
+                      "title":  "GA6 6-digit Panel",
+                      "pdf":  "https://www.alstc.com/manual-en/GA6_en.pdf",
+                      "img":  "assets/images/products/GA6.jpg",
+                      "category":  "vi"
+                  },
+    "28_counter_GC6":  {
+                           "key":  "GC6",
+                           "title":  "GC6 6-digit Counter",
+                           "pdf":  "https://www.alstc.com/manual-en/GC6_en.pdf",
+                           "img":  "assets/images/products/B06-AM6H-C.jpg",
+                           "category":  "counter"
                        },
-    "48_display_AM5H-CT":  {
-                               "key":  "AM5H-CT",
-                               "title":  "GBMC Counter / GBMR RPM",
-                               "pdf":  "https://www.alstc.com/manual-en/AM5H-CT_en.pdf",
-                               "img":  "assets/images/products/GR5.jpg",
-                               "category":  "display"
-                           },
+    "24_flow_GTA":  {
+                        "key":  "GTA",
+                        "title":  "GTA 10-digit Pulse/Analog",
+                        "pdf":  "https://www.alstc.com/manual-en/GTA_en.pdf",
+                        "img":  "assets/images/products/D01-AM5H-F.jpg",
+                        "category":  "flow"
+                    },
     "47_display_GA5":  {
                            "key":  "GA5",
                            "title":  "GBMT Thermocouple Display",
@@ -188,20 +209,20 @@
                            "img":  "assets/images/products/GA5.jpg",
                            "category":  "display"
                        },
-    "46_loadcell_GA5":  {
-                            "key":  "GA5",
-                            "title":  "GBMA V/I 10cm Display",
-                            "pdf":  "https://www.alstc.com/manual-en/GA5_en.pdf",
-                            "img":  "assets/images/products/GA5.jpg",
-                            "category":  "loadcell"
-                        },
-    "28_temp_GC6":  {
-                        "key":  "GC6",
-                        "title":  "GC6 6-digit Counter",
-                        "pdf":  "https://www.alstc.com/manual-en/GC6_en.pdf",
-                        "img":  "assets/images/products/B06-AM6H-C.jpg",
-                        "category":  "temp"
-                    },
+    "39_comm_GMTS":  {
+                         "key":  "GMTS",
+                         "title":  "GMTS Comm Transmitter",
+                         "pdf":  "https://www.alstc.com/manual-en/GT_en.pdf",
+                         "img":  "assets/images/products/GA5.jpg",
+                         "category":  "comm"
+                     },
+    "48_display_AM5H-CT":  {
+                               "key":  "AM5H-CT",
+                               "title":  "GBMC Counter / GBMR RPM",
+                               "pdf":  "https://www.alstc.com/manual-en/AM5H-CT_en.pdf",
+                               "img":  "assets/images/products/GR5.jpg",
+                               "category":  "display"
+                           },
     "35_iso_ATM-A":  {
                          "key":  "ATM-A",
                          "title":  "ATM-A Analog Display",
@@ -216,27 +237,20 @@
                           "img":  "assets/images/products/A11-APM.jpg",
                           "category":  "power"
                       },
-    "24_temp_GTA":  {
-                        "key":  "GTA",
-                        "title":  "GTA 10-digit Pulse/Analog",
-                        "pdf":  "https://www.alstc.com/manual-en/GTA_en.pdf",
-                        "img":  "assets/images/products/D01-AM5H-F.jpg",
-                        "category":  "temp"
-                    },
-    "45_loadcell_LVDT":  {
-                             "key":  "LVDT",
-                             "title":  "LVDT-M Displacement Meter",
-                             "pdf":  "https://www.alstc.com/manual-en/AM5H-A_en.pdf",
-                             "img":  "assets/images/products/GA5.jpg",
-                             "category":  "loadcell"
-                         },
-    "40_comm_AMB":  {
-                        "key":  "AMB",
-                        "title":  "AMB-I Resistance Meter",
-                        "pdf":  "https://www.alstc.com/manual-en/AMB_en.pdf",
-                        "img":  "assets/images/products/AMB.jpg",
-                        "category":  "comm"
-                    },
+    "27_counter_AM5H-CT":  {
+                               "key":  "AM5H-CT",
+                               "title":  "AM5H-CT 5-digit Counter",
+                               "pdf":  "https://www.alstc.com/manual-en/AM5H-CT_en.pdf",
+                               "img":  "assets/images/products/B05-AM5H-CT.jpg",
+                               "category":  "counter"
+                           },
+    "30_counter_AM5H-R":  {
+                              "key":  "AM5H-R",
+                              "title":  "AM5H-R RPM / Line Speed",
+                              "pdf":  "https://www.alstc.com/manual-en/GR5_en.pdf",
+                              "img":  "assets/images/products/GR5.jpg",
+                              "category":  "counter"
+                          },
     "17_temp_LM5":  {
                         "key":  "LM5",
                         "title":  "LM5-T Industrial Temp",
@@ -251,6 +265,13 @@
                             "img":  "assets/images/products/GA5.jpg",
                             "category":  "temp"
                         },
+    "49_sensor_GT":  {
+                         "key":  "GT",
+                         "title":  "GGT PT-100 / TC Sensors",
+                         "pdf":  "https://www.alstc.com/manual-en/GT_en.pdf",
+                         "img":  "assets/images/products/GT.jpg",
+                         "category":  "sensor"
+                     },
     "15_temp_AM5H-A":  {
                            "key":  "AM5H-A",
                            "title":  "AM5H-A-T PT-100 Controller",
@@ -258,6 +279,13 @@
                            "img":  "assets/images/products/GA5.jpg",
                            "category":  "temp"
                        },
+    "40_resist_AMB":  {
+                          "key":  "AMB",
+                          "title":  "AMB-I Resistance Meter",
+                          "pdf":  "https://www.alstc.com/manual-en/AMB_en.pdf",
+                          "img":  "assets/images/products/AMB.jpg",
+                          "category":  "resist"
+                      },
     "20_temp_GA4":  {
                         "key":  "GA4",
                         "title":  "GA4-T PT-100 Basic",
@@ -265,6 +293,13 @@
                         "img":  "assets/images/products/GA4.jpg",
                         "category":  "temp"
                     },
+    "50_sensor_KFM":  {
+                          "key":  "KFM",
+                          "title":  "GFS Impeller Flow Sensor",
+                          "pdf":  "https://www.alstc.com/manual-en/GTA_en.pdf",
+                          "img":  "assets/images/products/D01-AM5H-F.jpg",
+                          "category":  "sensor"
+                      },
     "01_vi_AMB":  {
                       "key":  "AMB",
                       "title":  "AMB-A 4-digit Basic",
@@ -272,13 +307,20 @@
                       "img":  "assets/images/products/AMB.jpg",
                       "category":  "vi"
                   },
-    "26_temp_AM5H-A":  {
-                           "key":  "AM5H-A",
-                           "title":  "AM5H-A-F Flow Controller",
-                           "pdf":  "https://www.alstc.com/manual-en/AM5H-A_en.pdf",
-                           "img":  "assets/images/products/D01-AM5H-F.jpg",
-                           "category":  "temp"
-                       },
+    "33_iso_GT":  {
+                      "key":  "GT",
+                      "title":  "GT Slim Single-Channel",
+                      "pdf":  "https://www.alstc.com/manual-en/GT_en.pdf",
+                      "img":  "assets/images/products/GT.jpg",
+                      "category":  "iso"
+                  },
+    "21_press_GA4":  {
+                         "key":  "GA4",
+                         "title":  "GA4-2 4-digit Pressure",
+                         "pdf":  "https://www.alstc.com/manual-en/GA4_en.pdf",
+                         "img":  "assets/images/products/GA4.jpg",
+                         "category":  "press"
+                     },
     "08_vi_AM5S-A":  {
                          "key":  "AM5S-A",
                          "title":  "AM5S-A 24x48 Compact",
@@ -286,34 +328,6 @@
                          "img":  "assets/images/products/A13-AM5S-A.jpg",
                          "category":  "vi"
                      },
-    "25_temp_KFM":  {
-                        "key":  "KFM",
-                        "title":  "KFM Amp-Hour / Flow",
-                        "pdf":  "https://www.alstc.com/manual-en/GTA_en.pdf",
-                        "img":  "assets/images/products/D01-AM5H-F.jpg",
-                        "category":  "temp"
-                    },
-    "31_temp_GL":  {
-                       "key":  "GL",
-                       "title":  "GL Length Encoder",
-                       "pdf":  "https://www.alstc.com/manual-en/AM5H-CT_en.pdf",
-                       "img":  "assets/images/products/GL.jpg",
-                       "category":  "temp"
-                   },
-    "21_temp_GA4":  {
-                        "key":  "GA4",
-                        "title":  "GA4-2 4-digit Pressure",
-                        "pdf":  "https://www.alstc.com/manual-en/GA4_en.pdf",
-                        "img":  "assets/images/products/GA4.jpg",
-                        "category":  "temp"
-                    },
-    "33_temp_GT":  {
-                       "key":  "GT",
-                       "title":  "GT Slim Single-Channel",
-                       "pdf":  "https://www.alstc.com/manual-en/GT_en.pdf",
-                       "img":  "assets/images/products/GT.jpg",
-                       "category":  "temp"
-                   },
     "12_power_AM5P-F":  {
                             "key":  "AM5P-F",
                             "title":  "AM5P-FW 10-digit Watt-Hour",
@@ -342,13 +356,6 @@
                           "img":  "assets/images/products/A11-APM.jpg",
                           "category":  "power"
                       },
-    "23_temp_BPS":  {
-                        "key":  "BPS",
-                        "title":  "BPS Pressure Transmitter",
-                        "pdf":  "https://www.alstc.com/manual-en/BPS_en.pdf",
-                        "img":  "assets/images/products/FF11-Pressure-BPS.jpg",
-                        "category":  "temp"
-                    },
     "51_sensor_GR5":  {
                           "key":  "GR5",
                           "title":  "GL Rotary Encoder / Length",
