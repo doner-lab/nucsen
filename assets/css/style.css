@@ -759,11 +759,25 @@ body.is-mega-open::before {
   transition: all .12s ease;
   cursor: pointer;
 }
+.prod-sidebar-link .psi-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 10px;
+  color: var(--brand-mid);
+  transition: color .12s ease, transform .12s ease;
+}
+.prod-sidebar-link .psi-icon svg { width: 18px; height: 18px; display: block; }
+.prod-sidebar-link .psi-label { flex: 1; min-width: 0; line-height: 1.3; }
 .prod-sidebar-link:hover {
   background: var(--brand-soft);
   color: var(--brand-red);
   border-left-color: var(--brand-red);
 }
+.prod-sidebar-link:hover .psi-icon { color: var(--brand-red); transform: translateX(-1px); }
 
 /* Arrow: right-pointing chevron, rotates down when expanded */
 .prod-sidebar-link .item-arrow {
