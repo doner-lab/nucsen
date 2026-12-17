@@ -331,20 +331,18 @@ function doLogout(){localStorage.removeItem(LS_L);location.reload()}
 let DB={}, ORIG={}, EDIT_KEY=null, activeCat='all'; window.DB=DB;
 
 async function boot(){
-  // 1️⃣ 先拉 products.html → 全部 prod-card 基础数据
+  // 1️⃣ 先拉 products-manifest.json（从 products.html 预提取）
   try{
-    const hp=await fetch('products.html?_t='+Date.now()).then(r=>r.text());
-    // 提取所有 href="product-detail.html?m=XXX&label=...&pdf=...&img=..." 
-    const hrefRe=/href="(product-detail\.html\?m=([^&]+)&label=([^"&]+)&pdf=([^"&]*)&img=([^"&]*)")/g;
-    let m; while((m=hrefRe.exec(hp))!==null){
-      const key=m[2], label=decodeURIComponent(m[3]), pdf=m[4]?decodeURIComponent(m[4]):'', img=m[5]?decodeURIComponent(m[5]):'';
-      // 找分类：往上找最近的 <article id="xxx">
-      let cat='unknown', ai=hp.lastIndexOf('<article ', m.index);
-      if(ai>=0){const aid=hp.substring(ai,ai+80).match(/id="(\w+)"/); if(aid)cat=aid[1]}
-      DB[key]={ title:label, category:cat, sku:key, input:'', digits:'', img, pdf, features:[], specs1:[], specs2:[], variants:[] };
-    }
-    console.log('[boot] from products.html:',Object.keys(DB).length,'cards');
-  }catch(e){console.warn('fetch products.html fail',e)}
+    const mf=await fetch('assets/js/products-manifest.json?_t='+Date.now()).then(r=>r.json());
+    Object.keys(mf).forEach(k=>{
+      DB[k]={
+        title:mf[k].title||k, category:mf[k].category||'unknown', sku:k,
+        input:'', digits:'', img:mf[k].img||'', pdf:mf[k].pdf||'',
+        features:[], specs1:[], specs2:[], variants:[]
+      };
+    });
+    console.log('[boot] from manifest:',Object.keys(DB).length);
+  }catch(e){console.warn('manifest fetch fail',e)}
 
   // 2️⃣ 再加载 product-data.js 覆盖深度字段
   try{
