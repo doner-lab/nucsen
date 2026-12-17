@@ -328,37 +328,21 @@ function doLogin(){ const p=document.getElementById('pwd').value;
 function doLogout(){localStorage.removeItem(LS_L);location.reload()}
 
 /* ============ 启动：双源加载 ============ */
-let DB={}, ORIG={}, EDIT_KEY=null, activeCat='all';
+let DB={}, ORIG={}, EDIT_KEY=null, activeCat='all'; window.DB=DB;
 
 async function boot(){
   // 1️⃣ 先拉 products.html → 全部 prod-card 基础数据
   try{
     const hp=await fetch('products.html?_t='+Date.now()).then(r=>r.text());
-    const cards=[...hp.matchAll(/<a class="prod-card" href="([^"]+)"[\s\S]*?<div class="prod-model">([^<]+)[\s\S]*?(?:class="prod-info"[^>]*>\s*([^<]+)[\s\S]*?){1,4}/g)];
-    cards.forEach(m=>{
-      const href=m[1], modelOnCard=m[2].trim();
-      const infoBlocks=[...hp.matchAll(/class="prod-info"[^>]*>\s*([^<]+?)\s*</g)].map(x=>x[1].trim());
-      let key='',label='',pdf='',img='';
-      const u=new URL(href,'https://x');
-      const sp=new URLSearchParams(href.includes('?')?href.split('?')[1]:'');
-      key=sp.get('m')||'';
-      label=sp.get('label')||'';
-      pdf=sp.get('pdf')?decodeURIComponent(sp.get('pdf')):'';
-      img=sp.get('img')?decodeURIComponent(sp.get('img')):'';
-      // 找最近的 article 分类
-      const idx=m.index; let cat='unknown';
-      for(const c of CATS){
-        const re=new RegExp(`<article id="${c.id}"`,'g'); let mm;
-        while((mm=re.exec(hp))!==null){ if(mm.index<idx) cat=c.id; else break; }
-      }
-      if(key){
-        DB[key]={
-          title:label, category:cat, sku:modelOnCard,
-          input:infoBlocks[1]||'', digits:infoBlocks[2]||'',
-          img, pdf, features:[], specs1:[], specs2:[], variants:[]
-        };
-      }
-    });
+    // 提取所有 href="product-detail.html?m=XXX&label=...&pdf=...&img=..." 
+    const hrefRe=/href="(product-detail\.html\?m=([^&]+)&label=([^"&]+)&pdf=([^"&]*)&img=([^"&]*)")/g;
+    let m; while((m=hrefRe.exec(hp))!==null){
+      const key=m[2], label=decodeURIComponent(m[3]), pdf=m[4]?decodeURIComponent(m[4]):'', img=m[5]?decodeURIComponent(m[5]):'';
+      // 找分类：往上找最近的 <article id="xxx">
+      let cat='unknown', ai=hp.lastIndexOf('<article ', m.index);
+      if(ai>=0){const aid=hp.substring(ai,ai+80).match(/id="(\w+)"/); if(aid)cat=aid[1]}
+      DB[key]={ title:label, category:cat, sku:key, input:'', digits:'', img, pdf, features:[], specs1:[], specs2:[], variants:[] };
+    }
     console.log('[boot] from products.html:',Object.keys(DB).length,'cards');
   }catch(e){console.warn('fetch products.html fail',e)}
 
@@ -369,7 +353,7 @@ async function boot(){
       Object.keys(window.NUCSEN_DB).forEach(k=>{
         DB[k]=Object.assign(DB[k]||{}, window.NUCSEN_DB[k]);
       });
-      console.log('[boot] merged product-data.js keys:',Object.keys(window.NUCSEN_DB).length);
+      console.log('[boot] merged product-data.js:',Object.keys(window.NUCSEN_DB).length);
     }
   }catch(e){}
 
@@ -377,6 +361,7 @@ async function boot(){
   const saved=localStorage.getItem(LS_P);
   if(saved){ try{ const s=JSON.parse(saved); Object.assign(DB,s); }catch(e){} }
   ORIG=JSON.parse(JSON.stringify(DB));
+  window.DB=DB;
 
   // 4️⃣ 装修数据
   const build=JSON.parse(localStorage.getItem(LS_B)||'null');
