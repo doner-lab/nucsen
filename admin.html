@@ -74,7 +74,7 @@
   <aside class="admin-sidebar">
     <div class="p-5 border-b border-white/10">
       <div class="text-white text-lg font-black">NUCSEN</div>
-      <div class="text-white/50 text-xs">Admin v2.0 · 104 products</div>
+      <div class="text-white/50 text-xs">Admin v2 · Products CMS</div>
     </div>
     <nav class="py-2">
       <div class="ai active" data-pg="dash" onclick="sw('dash')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>仪表盘</div>
@@ -360,7 +360,7 @@ async function boot(){
   if(saved){ try{ const s=JSON.parse(saved); Object.assign(DB,s); }catch(e){} }
   ORIG=JSON.parse(JSON.stringify(DB));
   window.DB=DB;
-
+  setTitles();
   // 4️⃣ 装修数据
   const build=JSON.parse(localStorage.getItem(LS_B)||'null');
   const defaults={
@@ -382,7 +382,8 @@ async function boot(){
 function loadS(s){return new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=s+'?_t='+Date.now();sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 
 /* ============ 导航 ============ */
-const TITLES={dash:'仪表盘',prods:'产品管理 · '+Object.keys(DB).length+' 个',build:'页面装修',pub:'发布导出'};
+function setTitles(){ const n=Object.keys(DB).length; document.querySelector('.ai[data-pg="prods"]').innerHTML=`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>产品管理 (${n})`; }
+const TITLES={dash:'仪表盘',prods:'产品管理',build:'页面装修',pub:'发布导出'};
 function sw(pg){
   document.querySelectorAll('.ai').forEach(e=>e.classList.toggle('active',e.dataset.pg===pg));
   document.querySelectorAll('.ac').forEach(e=>e.classList.remove('active'));
