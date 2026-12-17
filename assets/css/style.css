@@ -301,6 +301,20 @@ body {
 .prod-card-body { padding: 14px 16px 18px; }
 .prod-model { font-weight: 700; font-size: 15px; color: var(--brand-dark); margin-bottom: 4px; }
 .prod-spec { font-size: 13px; color: var(--brand-mid); line-height: 1.5; }
+
+/* 4-line product card info */
+.prod-card-body .prod-info {
+  font-size: 12px;
+  color: #555;
+  line-height: 1.6;
+  display: block;
+}
+.prod-card-body .prod-info span {
+  font-weight: 700;
+  color: #2E3133;
+  display: inline-block;
+  min-width: 54px;
+}
 .prod-more {
   margin-top: 10px;
   font-size: 13px;
@@ -309,6 +323,20 @@ body {
   display: inline-flex;
   align-items: center;
   gap: 2px;
+}
+
+/* 4-line product card info */
+.prod-card-body .prod-info {
+  font-size: 12px;
+  color: #555;
+  line-height: 1.6;
+  display: block;
+}
+.prod-card-body .prod-info span {
+  font-weight: 700;
+  color: #2E3133;
+  display: inline-block;
+  min-width: 54px;
 }
 .prod-more:hover { gap: 6px; }
 
