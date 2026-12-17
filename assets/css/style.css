@@ -679,30 +679,31 @@ body.is-mega-open::before {
   transform: translateX(2px);
 }
 
-/* ===== POPOVER PANEL ===== */
+/* ===== POPOVER PANEL — shown via .open class (JS-controlled), NOT :hover ===== */
 .prod-popover {
   position: absolute;
-  left: 100%;
+  left: 100%;              /* lives to the right of its sidebar-item */
   top: 0;
   width: 420px;
   background: #fff;
   border: 1px solid var(--brand-line);
   border-radius: 2px;
-  box-shadow: 0 12px 32px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.06);
-  z-index: 100;
+  box-shadow: 0 12px 32px rgba(0,0,0,.14), 0 2px 6px rgba(0,0,0,.06);
+  z-index: 1000;
   opacity: 0;
   visibility: hidden;
   transform: translateX(-8px);
-  transition: opacity .18s ease, transform .18s ease, visibility .18s;
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
   padding: 0;
   pointer-events: none;
 }
-.prod-sidebar-item:hover .prod-popover,
-.prod-popover:hover {
+/* Desktop: show when PARENT has .open class (JS adds it on mouseenter) */
+.prod-sidebar-item.open > .prod-popover {
   opacity: 1;
   visibility: visible;
   transform: translateX(0);
   pointer-events: auto;
+  transition: opacity .18s ease, transform .18s ease, visibility 0s linear 0s;
 }
 
 /* Arrow pointer */

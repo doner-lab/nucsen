@@ -73,53 +73,89 @@ if (slides.length > 1) {
   setInterval(() => show((idx + 1) % slides.length), 6000);
 }
 /* ============================================
-   Products Sidebar — Hover Popover + Smooth Scroll + Scrollspy
+   Products Sidebar — JS-Controlled Hover Popover
+   (CSS .open class, NOT CSS :hover — reliable)
    ============================================ */
 (function () {
   var sidebar = document.querySelector('[data-prod-sidebar]');
   if (!sidebar) return;
 
-  // 1. MOBILE: click-to-toggle open (popover always hidden by default on desktop via CSS)
-  var isMobile = function () { return window.innerWidth <= 968; };
+  var MOBILE_MAX_WIDTH = 968;
+
+  function isMobile() { return window.innerWidth <= MOBILE_MAX_WIDTH; }
+
+  // Close all popovers
+  function closeAll() {
+    sidebar.querySelectorAll('[data-popover]').forEach(function (x) {
+      x.classList.remove('open');
+    });
+  }
+
+  // Desktop: mouseenter → add .open; mouseleave → remove .open
+  //          Delay close by 80ms to allow moving mouse into popover panel
+  var closeTimer = null;
+
   sidebar.querySelectorAll('[data-popover]').forEach(function (item) {
-    // Mobile click toggles open class
+    // ----- DESKTOP: hover to show -----
+    item.addEventListener('mouseenter', function () {
+      if (isMobile()) return;
+      if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+      // Close siblings first (so only one popover open at a time)
+      sidebar.querySelectorAll('[data-popover]').forEach(function (x) {
+        if (x !== item) x.classList.remove('open');
+      });
+      item.classList.add('open');
+    });
+
+    item.addEventListener('mouseleave', function () {
+      if (isMobile()) return;
+      // Small delay — lets mouse enter the popover panel before close
+      closeTimer = setTimeout(function () {
+        item.classList.remove('open');
+        closeTimer = null;
+      }, 80);
+    });
+
+    // Also: if mouse re-enters the popover panel itself, keep it open
+    var pop = item.querySelector('.prod-popover');
+    if (pop) {
+      pop.addEventListener('mouseenter', function () {
+        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
+      });
+      pop.addEventListener('mouseleave', function () {
+        if (isMobile()) return;
+        closeTimer = setTimeout(function () {
+          item.classList.remove('open');
+          closeTimer = null;
+        }, 80);
+      });
+    }
+
+    // ----- MOBILE: click to toggle -----
     var link = item.querySelector('.prod-sidebar-link');
     link.addEventListener('click', function (e) {
       if (!isMobile()) return;
       e.preventDefault();
-      var wasOpen = item.classList.contains('open');
-      // close all
-      sidebar.querySelectorAll('[data-popover]').forEach(function (x) { x.classList.remove('open'); });
-      if (!wasOpen) item.classList.add('open');
+      if (item.classList.contains('open')) {
+        item.classList.remove('open');
+      } else {
+        closeAll();
+        item.classList.add('open');
+      }
     });
   });
 
-  // 2. DESKTOP: position popover so it doesn't overflow right edge
-  function clampPopover(item) {
-    var pop = item.querySelector('.prod-popover');
-    if (!pop || isMobile()) return;
-    var rect = pop.getBoundingClientRect();
-    if (rect.right > window.innerWidth - 16) {
-      pop.style.left = 'auto';
-      pop.style.right = '100%';
-      pop.style.transform = 'translateX(8px)';
-      pop.style.borderLeft = 'none';
-      pop.style.borderRight = '1px solid #e5e7eb';
-      var arr = pop.querySelector('::before');
-      // Can't style pseudo via JS — skip arrow reverse, visual acceptable
-    } else {
-      pop.style.left = '';
-      pop.style.right = '';
-      pop.style.transform = '';
-      pop.style.borderLeft = '';
-      pop.style.borderRight = '';
+  // Close popovers when clicking anywhere outside sidebar
+  document.addEventListener('click', function (e) {
+    if (!e.target.closest('[data-prod-sidebar]')) {
+      closeAll();
     }
-  }
-  sidebar.querySelectorAll('[data-popover]').forEach(function (item) {
-    item.addEventListener('mouseenter', function () { clampPopover(item); });
   });
 
-  // 3. Smooth scroll for all [data-scroll] links (both sidebar + popover-overview)
+  // Close all on window resize to mobile threshold
+  window.addEventListener('resize', function () { closeAll(); });
+
+  // ----- Smooth scroll for [data-scroll] links -----
   document.querySelectorAll('[data-scroll]').forEach(function (link) {
     link.addEventListener('click', function (e) {
       var targetId = this.getAttribute('data-scroll');
@@ -133,7 +169,7 @@ if (slides.length > 1) {
     });
   });
 
-  // 4. Scrollspy — highlight active sidebar trigger based on visible article
+  // ----- Scrollspy: highlight active sidebar trigger -----
   var articles = document.querySelectorAll('.prod-content article[id]');
   var triggers = sidebar.querySelectorAll('.prod-sidebar-link[data-scroll]');
 
