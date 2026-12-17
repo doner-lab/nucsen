@@ -627,7 +627,7 @@ body.is-mega-open::before {
   position: relative;
 }
 
-/* ===== LEFT SIDEBAR ===== */
+/* ===== LEFT SIDEBAR — Click-to-Expand Tree Menu ===== */
 .prod-sidebar {
   width: 260px;
   flex-shrink: 0;
@@ -635,19 +635,15 @@ body.is-mega-open::before {
   top: 80px;
   height: calc(100vh - 100px);
   overflow-y: auto;
-  overflow-x: visible;   /* allow popover to overflow */
   border-right: 1px solid var(--brand-line);
   background: #fff;
-  padding-right: 0;
   scrollbar-width: thin;
   list-style: none;
 }
 .prod-sidebar::-webkit-scrollbar { width: 6px; }
 .prod-sidebar::-webkit-scrollbar-thumb { background: #ddd; border-radius: 3px; }
 
-.prod-sidebar-item {
-  position: relative;
-}
+.prod-sidebar-item { position: relative; }
 
 .prod-sidebar-link {
   display: flex;
@@ -662,85 +658,81 @@ body.is-mega-open::before {
   border-bottom: 1px solid var(--brand-line);
   transition: all .12s ease;
   cursor: pointer;
-  white-space: nowrap;
 }
 .prod-sidebar-link:hover {
   background: var(--brand-soft);
   color: var(--brand-red);
   border-left-color: var(--brand-red);
 }
+
+/* Arrow: right-pointing chevron, rotates down when expanded */
 .prod-sidebar-link .item-arrow {
-  font-size: 12px;
+  font-size: 11px;
   color: var(--brand-muted);
-  transition: transform .15s;
+  transition: transform .2s ease, color .15s;
+  display: inline-block;
 }
-.prod-sidebar-item:hover .prod-sidebar-link .item-arrow {
+.prod-sidebar-item.open > .prod-sidebar-link .item-arrow {
+  transform: rotate(90deg);
   color: var(--brand-red);
-  transform: translateX(2px);
 }
+.prod-sidebar-link:hover .item-arrow { color: var(--brand-red); }
 
-/* ===== POPOVER PANEL — shown via .open class (JS-controlled), NOT :hover ===== */
+/* ===== INLINE EXPANSION PANEL (was popover) ===== */
 .prod-popover {
-  position: absolute;
-  left: 100%;              /* lives to the right of its sidebar-item */
-  top: 0;
-  width: 420px;
-  background: #fff;
-  border: 1px solid var(--brand-line);
-  border-radius: 2px;
-  box-shadow: 0 12px 32px rgba(0,0,0,.14), 0 2px 6px rgba(0,0,0,.06);
-  z-index: 1000;
-  opacity: 0;
-  visibility: hidden;
-  transform: translateX(-8px);
-  transition: opacity .18s ease, transform .18s ease, visibility 0s linear .18s;
+  /* No longer absolute — inline flow, expands downward */
+  position: static;
+  width: 100%;
+  background: #fafafa;
+  border-left: 3px solid var(--brand-line);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .28s ease;
   padding: 0;
-  pointer-events: none;
 }
-/* Desktop: show when PARENT has .open class (JS adds it on mouseenter) */
 .prod-sidebar-item.open > .prod-popover {
-  opacity: 1;
-  visibility: visible;
-  transform: translateX(0);
-  pointer-events: auto;
-  transition: opacity .18s ease, transform .18s ease, visibility 0s linear 0s;
+  max-height: 3000px;   /* enough for any single category */
 }
 
-/* Arrow pointer */
-.prod-popover::before {
-  content: '';
-  position: absolute;
-  left: -7px;
-  top: 20px;
-  width: 12px;
-  height: 12px;
-  background: #fff;
-  border-left: 1px solid var(--brand-line);
-  border-top: 1px solid var(--brand-line);
-  transform: rotate(-45deg);
+/* OVERVIEW row at top of expanded panel */
+.prod-popover .popover-overview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--brand-soft);
+  border-bottom: 1px solid var(--brand-line);
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--brand-red);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: .04em;
 }
+.prod-popover .popover-overview:hover { background: #f1f1f1; }
+.prod-popover .ov-arrow { font-size: 14px; }
 
-/* Popover sections */
-.popover-section { padding: 18px 20px 20px; }
+/* Popover sections — compact for inline sidebar */
+.popover-section { padding: 12px 16px 14px; }
 .popover-section + .popover-section { border-top: 1px solid var(--brand-line); }
 
 .popover-title {
   font-weight: 800;
-  font-size: 15px;
+  font-size: 13px;
   color: var(--brand-charcoal);
-  margin-bottom: 12px;
-  padding-bottom: 10px;
+  margin-bottom: 8px;
+  padding-bottom: 6px;
   border-bottom: 2px solid var(--brand-red);
   display: inline-block;
 }
 
 .popover-subtitle {
   font-weight: 700;
-  font-size: 12px;
+  font-size: 11px;
   color: var(--brand-muted);
   text-transform: uppercase;
   letter-spacing: .06em;
-  margin: 10px 0 6px;
+  margin: 10px 0 4px;
 }
 
 .popover-list {

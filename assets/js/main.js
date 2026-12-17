@@ -73,89 +73,30 @@ if (slides.length > 1) {
   setInterval(() => show((idx + 1) % slides.length), 6000);
 }
 /* ============================================
-   Products Sidebar — JS-Controlled Hover Popover
-   (CSS .open class, NOT CSS :hover — reliable)
+   Products Sidebar — Click-to-Expand Tree Menu
    ============================================ */
 (function () {
   var sidebar = document.querySelector('[data-prod-sidebar]');
   if (!sidebar) return;
 
-  var MOBILE_MAX_WIDTH = 968;
+  var popoverItems = sidebar.querySelectorAll('[data-popover]');
 
-  function isMobile() { return window.innerWidth <= MOBILE_MAX_WIDTH; }
-
-  // Close all popovers
-  function closeAll() {
-    sidebar.querySelectorAll('[data-popover]').forEach(function (x) {
-      x.classList.remove('open');
-    });
-  }
-
-  // Desktop: mouseenter → add .open; mouseleave → remove .open
-  //          Delay close by 80ms to allow moving mouse into popover panel
-  var closeTimer = null;
-
-  sidebar.querySelectorAll('[data-popover]').forEach(function (item) {
-    // ----- DESKTOP: hover to show -----
-    item.addEventListener('mouseenter', function () {
-      if (isMobile()) return;
-      if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
-      // Close siblings first (so only one popover open at a time)
-      sidebar.querySelectorAll('[data-popover]').forEach(function (x) {
-        if (x !== item) x.classList.remove('open');
-      });
-      item.classList.add('open');
-    });
-
-    item.addEventListener('mouseleave', function () {
-      if (isMobile()) return;
-      // Small delay — lets mouse enter the popover panel before close
-      closeTimer = setTimeout(function () {
-        item.classList.remove('open');
-        closeTimer = null;
-      }, 80);
-    });
-
-    // Also: if mouse re-enters the popover panel itself, keep it open
-    var pop = item.querySelector('.prod-popover');
-    if (pop) {
-      pop.addEventListener('mouseenter', function () {
-        if (closeTimer) { clearTimeout(closeTimer); closeTimer = null; }
-      });
-      pop.addEventListener('mouseleave', function () {
-        if (isMobile()) return;
-        closeTimer = setTimeout(function () {
-          item.classList.remove('open');
-          closeTimer = null;
-        }, 80);
-      });
-    }
-
-    // ----- MOBILE: click to toggle -----
+  // Each item: click the link → toggle .open class → panel expands/contracts
+  popoverItems.forEach(function (item) {
     var link = item.querySelector('.prod-sidebar-link');
+    if (!link) return;
+
     link.addEventListener('click', function (e) {
-      if (!isMobile()) return;
       e.preventDefault();
-      if (item.classList.contains('open')) {
-        item.classList.remove('open');
-      } else {
-        closeAll();
-        item.classList.add('open');
-      }
+      var isOpen = item.classList.contains('open');
+      // Close all siblings (accordion)
+      popoverItems.forEach(function (x) { x.classList.remove('open'); });
+      // Toggle this one
+      if (!isOpen) item.classList.add('open');
     });
   });
 
-  // Close popovers when clicking anywhere outside sidebar
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest('[data-prod-sidebar]')) {
-      closeAll();
-    }
-  });
-
-  // Close all on window resize to mobile threshold
-  window.addEventListener('resize', function () { closeAll(); });
-
-  // ----- Smooth scroll for [data-scroll] links -----
+  // Smooth scroll for [data-scroll] links
   document.querySelectorAll('[data-scroll]').forEach(function (link) {
     link.addEventListener('click', function (e) {
       var targetId = this.getAttribute('data-scroll');
@@ -169,7 +110,7 @@ if (slides.length > 1) {
     });
   });
 
-  // ----- Scrollspy: highlight active sidebar trigger -----
+  // Scrollspy: highlight active sidebar trigger
   var articles = document.querySelectorAll('.prod-content article[id]');
   var triggers = sidebar.querySelectorAll('.prod-sidebar-link[data-scroll]');
 
