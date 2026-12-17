@@ -72,24 +72,57 @@ if (slides.length > 1) {
   setInterval(() => show((idx + 1) % slides.length), 6000);
 }
 /* ============================================
-   Products Sidebar — Collapse + Scrollspy + Smooth Scroll
+   Products Sidebar — Hover Popover + Smooth Scroll + Scrollspy
    ============================================ */
 (function () {
   var sidebar = document.querySelector('[data-prod-sidebar]');
   if (!sidebar) return;
 
-  // 1. Collapse / Expand groups
-  sidebar.querySelectorAll('[data-group-toggle]').forEach(function (hdr) {
-    hdr.addEventListener('click', function () {
-      var group = hdr.closest('[data-group]');
-      group.classList.toggle('collapsed');
+  // 1. MOBILE: click-to-toggle open (popover always hidden by default on desktop via CSS)
+  var isMobile = function () { return window.innerWidth <= 968; };
+  sidebar.querySelectorAll('[data-popover]').forEach(function (item) {
+    // Mobile click toggles open class
+    var link = item.querySelector('.prod-sidebar-link');
+    link.addEventListener('click', function (e) {
+      if (!isMobile()) return;
+      e.preventDefault();
+      var wasOpen = item.classList.contains('open');
+      // close all
+      sidebar.querySelectorAll('[data-popover]').forEach(function (x) { x.classList.remove('open'); });
+      if (!wasOpen) item.classList.add('open');
     });
   });
 
-  // 2. Smooth scroll + highlight on click
-  sidebar.querySelectorAll('[data-scroll]').forEach(function (link) {
+  // 2. DESKTOP: position popover so it doesn't overflow right edge
+  function clampPopover(item) {
+    var pop = item.querySelector('.prod-popover');
+    if (!pop || isMobile()) return;
+    var rect = pop.getBoundingClientRect();
+    if (rect.right > window.innerWidth - 16) {
+      pop.style.left = 'auto';
+      pop.style.right = '100%';
+      pop.style.transform = 'translateX(8px)';
+      pop.style.borderLeft = 'none';
+      pop.style.borderRight = '1px solid #e5e7eb';
+      var arr = pop.querySelector('::before');
+      // Can't style pseudo via JS — skip arrow reverse, visual acceptable
+    } else {
+      pop.style.left = '';
+      pop.style.right = '';
+      pop.style.transform = '';
+      pop.style.borderLeft = '';
+      pop.style.borderRight = '';
+    }
+  }
+  sidebar.querySelectorAll('[data-popover]').forEach(function (item) {
+    item.addEventListener('mouseenter', function () { clampPopover(item); });
+  });
+
+  // 3. Smooth scroll for all [data-scroll] links (both sidebar + popover-overview)
+  document.querySelectorAll('[data-scroll]').forEach(function (link) {
     link.addEventListener('click', function (e) {
       var targetId = this.getAttribute('data-scroll');
+      if (!targetId) return;
       var target = document.getElementById(targetId);
       if (target) {
         e.preventDefault();
@@ -99,47 +132,65 @@ if (slides.length > 1) {
     });
   });
 
-  // 3. Scrollspy — highlight sidebar item matching visible section
+  // 4. Scrollspy — highlight active sidebar trigger based on visible article
   var articles = document.querySelectorAll('.prod-content article[id]');
-  var allLinks = sidebar.querySelectorAll('[data-scroll]');
-  var subItems = sidebar.querySelectorAll('.prod-sub-item');
+  var triggers = sidebar.querySelectorAll('.prod-sidebar-link[data-scroll]');
 
-  function setActive(id) {
-    // Clear all
-    allLinks.forEach(function (l) { l.classList.remove('active'); });
-    subItems.forEach(function (l) { l.classList.remove('active'); });
+  function setActiveScroll(id) {
+    triggers.forEach(function (t) { t.style.borderLeftColor = ''; t.style.color = ''; });
     if (!id) return;
-
-    // Highlight matching group link
-    var match = sidebar.querySelector('[data-scroll="' + id + '"]');
+    var match = sidebar.querySelector('.prod-sidebar-link[data-scroll="' + id + '"]');
     if (match) {
-      match.classList.add('active');
-      // Auto-expand its group
-      var group = match.closest('[data-group]');
-      if (group) group.classList.remove('collapsed');
-      // Scroll sidebar to visible
-      var sbRect = sidebar.getBoundingClientRect();
-      var lRect = match.getBoundingClientRect();
-      if (lRect.top < sbRect.top + 20 || lRect.bottom > sbRect.bottom - 20) {
-        sidebar.scrollTop += lRect.top - sbRect.top - sidebar.clientHeight / 3;
-      }
+      match.style.borderLeftColor = 'var(--brand-red)';
+      match.style.color = 'var(--brand-red)';
     }
   }
 
-  // IntersectionObserver for scrollspy
-  var observer = new IntersectionObserver(function (entries) {
-    // Pick the one with most visible ratio
-    var visible = entries.filter(function (e) { return e.isIntersecting; });
-    if (visible.length === 0) return;
-    visible.sort(function (a, b) { return b.intersectionRatio - a.intersectionRatio; });
-    setActive(visible[0].target.id);
-  }, { threshold: [0.2, 0.5], rootMargin: '-80px 0px -40% 0px' });
+  if (articles.length && triggers.length && 'IntersectionObserver' in window) {
+    var obs = new IntersectionObserver(function (entries) {
+      var vis = entries.filter(function (e) { return e.isIntersecting; });
+      if (!vis.length) return;
+      vis.sort(function (a, b) { return b.intersectionRatio - a.intersectionRatio; });
+      setActiveScroll(vis[0].target.id);
+    }, { threshold: [0.15, 0.4], rootMargin: '-80px 0px -50% 0px' });
+    articles.forEach(function (a) { obs.observe(a); });
+    if (window.location.hash) {
+      setTimeout(function () { setActiveScroll(window.location.hash.substring(1)); }, 300);
+    }
+  }
+})();
 
-  articles.forEach(function (a) { observer.observe(a); });
+/* ============================================
+   Product Detail Page — dynamic content from URL params
+   ============================================ */
+(function () {
+  var params = new URLSearchParams(window.location.search);
+  if (!params.get('m')) return;
+  var label = params.get('label') || params.get('m');
+  var img = params.get('img');
+  var pdf = params.get('pdf');
 
-  // Initial highlight on hash load
-  if (window.location.hash) {
-    var h = window.location.hash.substring(1);
-    setTimeout(function () { setActive(h); }, 400);
+  // Update title
+  var h1 = document.querySelector('.product-detail h1, main h1');
+  if (h1) h1.textContent = label;
+  document.title = label + ' — Datasheet | Nucsen';
+
+  // Update breadcrumb last item
+  var bc = document.querySelector('.breadcrumb span:last-child, .breadcrumb a:last-child');
+  if (bc) bc.textContent = label;
+
+  // Replace hero image
+  if (img) {
+    var imgs = document.querySelectorAll('.product-detail img, main img.hero-img, .product-images img');
+    imgs.forEach(function (imgEl) { imgEl.src = img; imgEl.alt = label; });
+  }
+
+  // Replace PDF buttons
+  if (pdf) {
+    document.querySelectorAll('a[href$="_en.pdf"], a.btn-outline[href]').forEach(function (btn) {
+      if (btn.textContent.match(/[Dd]ownload/)) {
+        btn.href = pdf;
+      }
+    });
   }
 })();

@@ -1,4 +1,4 @@
-/* ============================================
+﻿/* ============================================
    Nucsen — Keyence-Inspired Design System
    Restrained Palette: Red + Charcoal + White
    ============================================ */
@@ -732,5 +732,209 @@ body.is-mega-open::before {
     border-bottom: 1px solid var(--brand-line);
     max-height: none;
   }
+  .prod-content { padding-left: 0; }
+}
+
+/* ============================================
+   Products Page 鈥?Hover-Popover Sidebar
+   Keyence-style left menu + right pop panels
+   ============================================ */
+
+.prod-layout {
+  display: flex;
+  gap: 0;
+  align-items: flex-start;
+  position: relative;
+}
+
+/* ===== LEFT SIDEBAR ===== */
+.prod-sidebar {
+  width: 260px;
+  flex-shrink: 0;
+  position: sticky;
+  top: 80px;
+  height: calc(100vh - 100px);
+  overflow-y: auto;
+  overflow-x: visible;   /* allow popover to overflow */
+  border-right: 1px solid var(--brand-line);
+  background: #fff;
+  padding-right: 0;
+  scrollbar-width: thin;
+  list-style: none;
+}
+.prod-sidebar::-webkit-scrollbar { width: 6px; }
+.prod-sidebar::-webkit-scrollbar-thumb { background: #ddd; border-radius: 3px; }
+
+.prod-sidebar-item {
+  position: relative;
+}
+
+.prod-sidebar-link {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 13px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--brand-charcoal);
+  text-decoration: none;
+  border-left: 3px solid transparent;
+  border-bottom: 1px solid var(--brand-line);
+  transition: all .12s ease;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.prod-sidebar-link:hover {
+  background: var(--brand-soft);
+  color: var(--brand-red);
+  border-left-color: var(--brand-red);
+}
+.prod-sidebar-link .item-arrow {
+  font-size: 12px;
+  color: var(--brand-muted);
+  transition: transform .15s;
+}
+.prod-sidebar-item:hover .prod-sidebar-link .item-arrow {
+  color: var(--brand-red);
+  transform: translateX(2px);
+}
+
+/* ===== POPOVER PANEL ===== */
+.prod-popover {
+  position: absolute;
+  left: 100%;
+  top: 0;
+  width: 420px;
+  background: #fff;
+  border: 1px solid var(--brand-line);
+  border-radius: 2px;
+  box-shadow: 0 12px 32px rgba(0,0,0,.12), 0 2px 6px rgba(0,0,0,.06);
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-8px);
+  transition: opacity .18s ease, transform .18s ease, visibility .18s;
+  padding: 0;
+  pointer-events: none;
+}
+.prod-sidebar-item:hover .prod-popover,
+.prod-popover:hover {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+  pointer-events: auto;
+}
+
+/* Arrow pointer */
+.prod-popover::before {
+  content: '';
+  position: absolute;
+  left: -7px;
+  top: 20px;
+  width: 12px;
+  height: 12px;
+  background: #fff;
+  border-left: 1px solid var(--brand-line);
+  border-top: 1px solid var(--brand-line);
+  transform: rotate(-45deg);
+}
+
+/* Popover sections */
+.popover-section { padding: 18px 20px 20px; }
+.popover-section + .popover-section { border-top: 1px solid var(--brand-line); }
+
+.popover-title {
+  font-weight: 800;
+  font-size: 15px;
+  color: var(--brand-charcoal);
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid var(--brand-red);
+  display: inline-block;
+}
+
+.popover-subtitle {
+  font-weight: 700;
+  font-size: 12px;
+  color: var(--brand-muted);
+  text-transform: uppercase;
+  letter-spacing: .06em;
+  margin: 10px 0 6px;
+}
+
+.popover-list {
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 12px;
+}
+.popover-list li { margin: 0; }
+.popover-list a {
+  display: block;
+  padding: 7px 10px;
+  font-size: 13px;
+  color: var(--brand-mid);
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  transition: all .12s;
+  line-height: 1.4;
+  border-radius: 1px;
+}
+.popover-list a:hover {
+  background: var(--brand-soft);
+  color: var(--brand-red);
+  border-left-color: var(--brand-red);
+  padding-left: 14px;
+}
+
+/* Overview banner inside popover */
+.popover-overview {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px 20px;
+  background: var(--brand-soft);
+  border-bottom: 1px solid var(--brand-line);
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--brand-charcoal);
+  text-decoration: none;
+  transition: background .12s;
+}
+.popover-overview:hover { background: #F0F0F0; color: var(--brand-red); }
+.popover-overview .ov-arrow { color: var(--brand-muted); font-size: 14px; }
+
+/* ===== RIGHT CONTENT AREA ===== */
+.prod-content {
+  flex: 1;
+  min-width: 0;
+  padding-left: 48px;
+}
+
+/* ===== MOBILE ===== */
+@media (max-width: 968px) {
+  .prod-layout { flex-direction: column; }
+  .prod-sidebar {
+    position: static;
+    width: 100%;
+    height: auto;
+    max-height: none;
+    border-right: none;
+    border-bottom: 1px solid var(--brand-line);
+  }
+  .prod-popover {
+    position: static;
+    width: 100%;
+    border: none;
+    box-shadow: none;
+    border-radius: 0;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    pointer-events: auto;
+    display: none;
+  }
+  .prod-sidebar-item.open .prod-popover { display: block; }
+  .prod-popover::before { display: none; }
   .prod-content { padding-left: 0; }
 }
