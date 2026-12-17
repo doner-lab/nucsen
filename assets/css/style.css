@@ -629,21 +629,23 @@ body.is-mega-open::before {
 
 /* ===== LEFT SIDEBAR — Click-to-Expand Tree Menu (position:fixed, bulletproof) ===== */
 .prod-layout > aside {
-  position: fixed;       /* ← fixed = always visible, never scrolls away */
+  position: fixed;
   left: 0;
-  top: 80px;
+  top: 68px;                    /* right below header */
   width: 260px;
-  height: calc(100vh - 100px);
-  z-index: 40;
+  height: calc(100vh - 68px);   /* fill remaining viewport */
+  z-index: 60;                  /* above content, below header */
 }
 .prod-sidebar {
   width: 100%;
   height: 100%;
   overflow-y: auto;
+  overflow-x: hidden;
   border-right: 1px solid var(--brand-line);
   background: #fff;
   scrollbar-width: thin;
   list-style: none;
+  padding-top: 8px;              /* breathing room so first item isn't cut */
 }
 
 /* Push RIGHT content area to the RIGHT of fixed sidebar */
