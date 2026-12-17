@@ -551,13 +551,14 @@ body {
 .nav-products { position: static; }
 .nav-products::after { display: none; }   /* 去掉 invisible bridge，overlay 不需要 */
 .nav-products .mega-menu {
-  position: fixed;
-  top: 105px;
-  left: 0;
-  right: 0;
-  width: 100vw;
+  position: fixed !important;
+  top: 105px !important;
+  left: 0 !important;
+  right: 0 !important;
+  width: 100vw !important;
+  max-width: none !important;
   height: calc(100vh - 105px);
-  transform: none;
+  transform: none !important;
   border-top: 3px solid var(--brand-red);
   border-radius: 0;
   box-shadow: 0 12px 36px rgba(0,0,0,.18);
