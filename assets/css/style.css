@@ -976,10 +976,12 @@ body.is-mega-open::before {
 .nav-products::after { display: none; }
 .nav-products .mega-menu {
   position: fixed !important;
-  top: 105px !important;
+  top: 104px !important;
   left: 0 !important;
   right: 0 !important;
   width: 100vw !important;
   max-width: none !important;
   transform: none !important;
+  border-top: none !important;
+  z-index: 60 !important;
 }
