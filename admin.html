@@ -6,202 +6,234 @@
 <title>Nucsen Admin · 管理后台</title>
 <script src="https://cdn.tailwindcss.com"></script>
 <style>
-  :root { --admin-red: #DC002F; --admin-dark: #2E3133; --admin-gray: #f5f5f5; }
-  * { box-sizing: border-box; }
-  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
-  .admin-layout { display: flex; min-height: 100vh; }
-  .admin-sidebar { width: 240px; background: var(--admin-dark); color: #fff; flex-shrink: 0; }
-  .admin-main { flex: 1; overflow-x: hidden; }
-  .admin-item { padding: 12px 20px; cursor: pointer; display: flex; align-items: center; gap: 10px; border-left: 3px solid transparent; transition: all .15s; font-size: 14px; }
-  .admin-item:hover { background: rgba(255,255,255,.08); }
-  .admin-item.active { background: rgba(220,0,47,.15); border-left-color: var(--admin-red); }
-  .admin-item svg { width: 18px; height: 18px; }
-  .admin-content { display: none; }
-  .admin-content.active { display: block; }
-  .form-row { margin-bottom: 14px; }
-  .form-label { display: block; font-size: 13px; font-weight: 600; color: #555; margin-bottom: 4px; }
-  .form-input { width: 100%; padding: 8px 12px; border: 1px solid #ddd; border-radius: 6px; font-size: 14px; outline: none; }
-  .form-input:focus { border-color: var(--admin-red); box-shadow: 0 0 0 2px rgba(220,0,47,.1); }
-  .form-textarea { min-height: 70px; font-family: inherit; resize: vertical; }
-  .btn { padding: 8px 16px; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; border: none; transition: all .15s; }
-  .btn-primary { background: var(--admin-red); color: #fff; }
-  .btn-primary:hover { background: #b50027; }
-  .btn-secondary { background: #eee; color: #333; }
-  .btn-secondary:hover { background: #ddd; }
-  .btn-danger { background: #fff; color: var(--admin-red); border: 1px solid var(--admin-red); }
-  .btn-danger:hover { background: var(--admin-red); color: #fff; }
-  .btn-sm { padding: 5px 10px; font-size: 12px; }
-  .prod-card-mini { border: 1px solid #e5e5e5; border-radius: 8px; padding: 12px; cursor: pointer; transition: all .15s; background: #fff; }
-  .prod-card-mini:hover { border-color: var(--admin-red); box-shadow: 0 2px 8px rgba(0,0,0,.06); }
-  .stat-card { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 1px 3px rgba(0,0,0,.06); }
-  .stat-num { font-size: 28px; font-weight: 700; color: var(--admin-red); }
-  .modal-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.5); z-index: 100; display: none; align-items: center; justify-content: center; }
-  .modal-overlay.open { display: flex; }
-  .modal { background: #fff; border-radius: 10px; width: 680px; max-width: 92vw; max-height: 86vh; overflow-y: auto; }
-  .modal-header { padding: 16px 20px; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; }
-  .modal-body { padding: 20px; }
-  .modal-close { cursor: pointer; font-size: 22px; color: #999; border: none; background: none; }
-  .tag { display: inline-block; padding: 2px 8px; border-radius: 4px; font-size: 11px; font-weight: 600; }
-  .tag-new { background: #fff0f0; color: var(--admin-red); }
-  .tag-cat { background: #f0f5ff; color: #3b6; }
-  .login-wrap { min-height: 100vh; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--admin-dark) 0%, #1a1d1f 100%); }
-  .login-box { background: #fff; border-radius: 12px; padding: 40px; width: 360px; box-shadow: 0 20px 60px rgba(0,0,0,.3); }
-  .login-logo { font-size: 28px; font-weight: 900; color: var(--admin-red); text-align: center; margin-bottom: 8px; }
-  .login-sub { text-align: center; color: #666; font-size: 13px; margin-bottom: 24px; }
-  .tab-bar { display: flex; border-bottom: 2px solid #eee; margin-bottom: 16px; }
-  .tab-item { padding: 10px 18px; cursor: pointer; font-size: 14px; font-weight: 600; color: #888; border-bottom: 2px solid transparent; margin-bottom: -2px; }
-  .tab-item.active { color: var(--admin-red); border-bottom-color: var(--admin-red); }
-  .sub-item { padding: 8px 12px; background: #fafafa; border: 1px solid #eee; border-radius: 6px; margin-bottom: 6px; display: flex; justify-content: space-between; align-items: center; }
-  .sub-del { cursor: pointer; color: var(--admin-red); font-size: 13px; padding: 2px 6px; border: none; background: none; }
-  .toast { position: fixed; top: 20px; right: 20px; padding: 12px 20px; background: #333; color: #fff; border-radius: 8px; z-index: 200; opacity: 0; transition: opacity .3s; font-size: 14px; }
-  .toast.show { opacity: 1; }
-  .cat-filter { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 16px; }
-  .cat-chip { padding: 4px 12px; border-radius: 20px; font-size: 12px; cursor: pointer; border: 1px solid #ddd; background: #fff; }
-  .cat-chip.active { background: var(--admin-red); color: #fff; border-color: var(--admin-red); }
+  :root{--ar:#DC002F;--ad:#2E3133;--ag:#f5f5f5}
+  *{box-sizing:border-box}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;margin:0}
+  .admin-layout{display:flex;min-height:100vh}
+  .admin-sidebar{width:240px;background:var(--ad);color:#fff;flex-shrink:0}
+  .admin-main{flex:1;overflow-x:hidden}
+  .ai{padding:12px 20px;cursor:pointer;display:flex;align-items:center;gap:10px;border-left:3px solid transparent;font-size:14px}
+  .ai:hover{background:rgba(255,255,255,.08)}
+  .ai.active{background:rgba(220,0,47,.15);border-left-color:var(--ar)}
+  .ai svg{width:18px;height:18px}
+  .ac{display:none}.ac.active{display:block}
+  .fr{margin-bottom:14px}
+  .fl{display:block;font-size:13px;font-weight:600;color:#555;margin-bottom:4px}
+  .fi{width:100%;padding:8px 12px;border:1px solid #ddd;border-radius:6px;font-size:14px;outline:none}
+  .fi:focus{border-color:var(--ar);box-shadow:0 0 0 2px rgba(220,0,47,.1)}
+  .ft{min-height:60px;font-family:inherit;resize:vertical}
+  .btn{padding:8px 16px;border-radius:6px;font-size:14px;font-weight:600;cursor:pointer;border:none}
+  .btn-p{background:var(--ar);color:#fff}.btn-p:hover{background:#b50027}
+  .btn-s{background:#eee;color:#333}.btn-s:hover{background:#ddd}
+  .btn-d{background:#fff;color:var(--ar);border:1px solid var(--ar)}.btn-d:hover{background:var(--ar);color:#fff}
+  .btn-sm{padding:5px 10px;font-size:12px}
+  .pcm{border:1px solid #e5e5e5;border-radius:8px;padding:12px;cursor:pointer;background:#fff;transition:all .15s}
+  .pcm:hover{border-color:var(--ar);box-shadow:0 2px 8px rgba(0,0,0,.06)}
+  .sc{background:#fff;border-radius:10px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.06);margin-bottom:16px}
+  .sn{font-size:28px;font-weight:700;color:var(--ar)}
+  .mo{position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:100;display:none;align-items:center;justify-content:center}
+  .mo.open{display:flex}
+  .mm{background:#fff;border-radius:10px;width:720px;max-width:94vw;max-height:88vh;overflow-y:auto}
+  .mh{padding:16px 20px;border-bottom:1px solid #eee;display:flex;justify-content:space-between;align-items:center}
+  .mb{padding:20px}
+  .mc{cursor:pointer;font-size:22px;color:#999;border:none;background:none}
+  .tg{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600}
+  .tg-n{background:#fff0f0;color:var(--ar)}.tg-c{background:#f0f5ff;color:#3b6}
+  .lw{min-height:100vh;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--ad) 0%,#1a1d1f 100%)}
+  .lb{background:#fff;border-radius:12px;padding:40px;width:360px;box-shadow:0 20px 60px rgba(0,0,0,.3)}
+  .ll{font-size:28px;font-weight:900;color:var(--ar);text-align:center;margin-bottom:8px}
+  .ls{text-align:center;color:#666;font-size:13px;margin-bottom:24px}
+  .tb{display:flex;border-bottom:2px solid #eee;margin-bottom:16px;flex-wrap:wrap}
+  .ti{padding:10px 16px;cursor:pointer;font-size:13px;font-weight:600;color:#888;border-bottom:2px solid transparent;margin-bottom:-2px}
+  .ti.active{color:var(--ar);border-bottom-color:var(--ar)}
+  .si{padding:8px 12px;background:#fafafa;border:1px solid #eee;border-radius:6px;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center;font-size:13px}
+  .sd{cursor:pointer;color:var(--ar);font-size:13px;padding:2px 6px;border:none;background:none}
+  .to{position:fixed;top:20px;right:20px;padding:12px 20px;background:#333;color:#fff;border-radius:8px;z-index:200;opacity:0;transition:opacity .3s;font-size:14px}
+  .to.show{opacity:1}
+  .cf{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
+  .cc{padding:4px 12px;border-radius:20px;font-size:12px;cursor:pointer;border:1px solid #ddd;background:#fff}
+  .cc.active{background:var(--ar);color:#fff;border-color:var(--ar)}
+  .bm{display:none}.bm.active{display:block}
 </style>
 </head>
 <body>
 
-<!-- ======= 登录页 ======= -->
-<div id="loginPage" class="login-wrap">
-  <div class="login-box">
-    <div class="login-logo">NUCSEN</div>
-    <div class="login-sub">产品管理后台 · Admin Panel</div>
-    <div class="form-row">
-      <label class="form-label">密码</label>
-      <input id="pwdInput" type="password" class="form-input" placeholder="默认: admin123" onkeydown="if(event.key==='Enter')doLogin()">
-    </div>
-    <button class="btn btn-primary w-full" style="width:100%" onclick="doLogin()">登录</button>
-    <div id="loginErr" class="text-red-600 text-sm mt-2" style="display:none">密码错误</div>
+<!-- 登录 -->
+<div id="lp" class="lw">
+  <div class="lb">
+    <div class="ll">NUCSEN</div>
+    <div class="ls">产品管理后台 · Admin Panel v2.0</div>
+    <div class="fr"><label class="fl">密码</label><input id="pwd" type="password" class="fi" placeholder="默认: admin123" onkeydown="if(event.key==='Enter')doLogin()"></div>
+    <button class="btn btn-p" style="width:100%" onclick="doLogin()">登录</button>
+    <div id="ler" style="display:none" class="text-red-600 text-sm mt-2"></div>
   </div>
 </div>
 
-<!-- ======= 主后台 ======= -->
-<div id="adminApp" class="admin-layout" style="display:none">
-
-  <!-- 侧边栏 -->
+<!-- 主后台 -->
+<div id="app" class="admin-layout" style="display:none">
   <aside class="admin-sidebar">
     <div class="p-5 border-b border-white/10">
       <div class="text-white text-lg font-black">NUCSEN</div>
-      <div class="text-white/50 text-xs">Admin Panel v1.0</div>
+      <div class="text-white/50 text-xs">Admin v2.0 · 104 products</div>
     </div>
     <nav class="py-2">
-      <div class="admin-item active" data-page="dashboard" onclick="switchPage('dashboard')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
-        仪表盘
-      </div>
-      <div class="admin-item" data-page="products" onclick="switchPage('products')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-        产品管理
-      </div>
-      <div class="admin-item" data-page="builder" onclick="switchPage('builder')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><path d="M2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/></svg>
-        页面装修
-      </div>
-      <div class="admin-item" data-page="publish" onclick="switchPage('publish')">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-        发布 / 导出
-      </div>
-      <div class="admin-item" onclick="doLogout()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
-        退出登录
-      </div>
+      <div class="ai active" data-pg="dash" onclick="sw('dash')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>仪表盘</div>
+      <div class="ai" data-pg="prods" onclick="sw('prods')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>产品管理 (104)</div>
+      <div class="ai" data-pg="build" onclick="sw('build')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 19l7-7 3 3-7 7-3-3z"/><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"/><circle cx="11" cy="11" r="2"/></svg>页面装修</div>
+      <div class="ai" data-pg="pub" onclick="sw('pub')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>发布导出</div>
+      <div class="ai" onclick="doLogout()"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>退出登录</div>
     </nav>
   </aside>
-
-  <!-- 主内容区 -->
   <main class="admin-main">
     <header class="bg-white border-b border-gray-200 px-6 py-4 flex justify-between items-center sticky top-0 z-10">
-      <div>
-        <h1 id="pageTitle" class="text-xl font-bold text-gray-800">仪表盘</h1>
-        <div class="text-xs text-gray-500 mt-1">Nucsen Industrial Instruments Admin</div>
-      </div>
-      <div class="flex items-center gap-3">
-        <span id="saveStatus" class="text-xs text-gray-400">所有改动暂存于浏览器</span>
-        <button class="btn btn-primary btn-sm" onclick="switchPage('publish')">📤 发布</button>
-      </div>
+      <div><h1 id="pt" class="text-xl font-bold text-gray-800">仪表盘</h1></div>
+      <div class="flex items-center gap-3"><span id="saveStatus" class="text-xs text-gray-400">暂存于浏览器</span><button class="btn btn-p btn-sm" onclick="sw('pub')">📤 发布</button></div>
     </header>
-
     <div class="p-6">
 
-      <!-- ======= 仪表盘 ======= -->
-      <div id="page-dashboard" class="admin-content active">
+      <!-- 仪表盘 -->
+      <div id="p-dash" class="ac active">
         <div class="grid grid-cols-4 gap-4 mb-6">
-          <div class="stat-card"><div class="text-sm text-gray-500">产品总数</div><div class="stat-num mt-1" id="statTotal">0</div></div>
-          <div class="stat-card"><div class="text-sm text-gray-500">分类数</div><div class="stat-num mt-1" id="statCat">0</div></div>
-          <div class="stat-card"><div class="text-sm text-gray-500">有规格的产品</div><div class="stat-num mt-1" id="statWithSpec">0</div></div>
-          <div class="stat-card"><div class="text-sm text-gray-500">上次保存</div><div class="text-sm mt-1 text-gray-600" id="statLastSave">—</div></div>
+          <div class="sc"><div class="text-sm text-gray-500">产品总数</div><div class="sn mt-1" id="sTot">0</div></div>
+          <div class="sc"><div class="text-sm text-gray-500">有完整规格</div><div class="sn mt-1" id="sFull">0</div></div>
+          <div class="sc"><div class="text-sm text-gray-500">仅有卡片信息</div><div class="sn mt-1" id="sBasic">0</div></div>
+          <div class="sc"><div class="text-sm text-gray-500">装修项</div><div class="sn mt-1" id="sBuild">0</div></div>
         </div>
-        <div class="stat-card">
-          <div class="font-bold mb-3">分类分布</div>
-          <div id="catBars"></div>
-        </div>
+        <div class="sc"><div class="font-bold mb-3">分类分布</div><div id="cBars"></div></div>
+        <div class="sc"><div class="font-bold mb-3">最近修改</div><div id="rMod" class="text-sm text-gray-600">—</div></div>
       </div>
 
-      <!-- ======= 产品管理 ======= -->
-      <div id="page-products" class="admin-content">
+      <!-- 产品管理 -->
+      <div id="p-prods" class="ac">
         <div class="flex justify-between items-center mb-4">
-          <input id="prodSearch" class="form-input" style="max-width:320px" placeholder="🔍 搜索型号或标题..." oninput="renderProducts()">
-          <button class="btn btn-primary" onclick="openProductModal()">+ 新增产品</button>
+          <input id="pSrch" class="fi" style="max-width:360px" placeholder="🔍 搜索型号 / 标题 / SKU" oninput="rP()">
+          <button class="btn btn-p" onclick="openPM()">+ 新增产品</button>
         </div>
-        <div class="cat-filter" id="catFilter"></div>
-        <div id="prodGrid" class="grid grid-cols-3 gap-3"></div>
+        <div class="cf" id="cF"></div>
+        <div id="pG" class="grid grid-cols-3 gap-3"></div>
       </div>
 
-      <!-- ======= 页面装修 ======= -->
-      <div id="page-builder" class="admin-content">
-        <div class="tab-bar">
-          <div class="tab-item active" onclick="switchBuilderTab('theme',this)">主题颜色</div>
-          <div class="tab-item" onclick="switchBuilderTab('hero',this)">首页 Hero</div>
-          <div class="tab-item" onclick="switchBuilderTab('footer',this)">页脚信息</div>
+      <!-- 页面装修 -->
+      <div id="p-build" class="ac">
+        <div class="tb">
+          <div class="ti active" onclick="bt('global',this)">🌐 全局设置</div>
+          <div class="ti" onclick="bt('home',this)">🏠 首页</div>
+          <div class="ti" onclick="bt('about',this)">📖 关于</div>
+          <div class="ti" onclick="bt('contact',this)">✉️ 联系</div>
+          <div class="ti" onclick="bt('download',this)">📥 下载</div>
+          <div class="ti" onclick="bt('footer',this)">🔽 页脚</div>
         </div>
-        <div id="builder-theme">
-          <div class="grid grid-cols-2 gap-6">
-            <div class="stat-card">
-              <div class="font-bold mb-3">品牌主色（红）</div>
-              <input type="color" id="brandRed" class="w-20 h-10 border-0 cursor-pointer" onchange="setTheme()">
-              <div class="text-xs text-gray-500 mt-2">当前值会写入 style.css 的 --brand-red 变量</div>
-            </div>
-            <div class="stat-card">
-              <div class="font-bold mb-3">顶部导航 / 页脚深色</div>
-              <input type="color" id="brandDark" class="w-20 h-10 border-0 cursor-pointer" onchange="setTheme()">
+
+        <div id="b-global" class="bm active">
+          <div class="grid grid-cols-2 gap-4">
+            <div class="sc"><div class="font-bold mb-3">品牌主色</div><input type="color" id="gRed" class="w-20 h-10 border-0 cursor-pointer" oninput="sv()"><div class="text-xs text-gray-500 mt-2">写入 --brand-red 变量</div></div>
+            <div class="sc"><div class="font-bold mb-3">深色（导航/页脚）</div><input type="color" id="gDark" class="w-20 h-10 border-0 cursor-pointer" oninput="sv()"></div>
+            <div class="sc"><div class="font-bold mb-3">Logo 文字</div><input id="gLogo" class="fi" value="NUCSEN" oninput="sv()"></div>
+            <div class="sc"><div class="font-bold mb-3">首页 Canonical</div><input id="gHost" class="fi" value="https://doner-lab.github.io/nucsen" oninput="sv()"></div>
+          </div>
+        </div>
+
+        <div id="b-home" class="bm">
+          <div class="sc"><div class="font-bold mb-3">Hero 区</div>
+            <div class="fr"><label class="fl">主标题</label><input id="hTitle" class="fi" oninput="sv()"></div>
+            <div class="fr"><label class="fl">副标题</label><textarea id="hSub" class="fi ft" oninput="sv()"></textarea></div>
+            <div class="fr"><label class="fl">CTA 按钮文字</label><input id="hCta" class="fi" value="View Products" oninput="sv()"></div>
+          </div>
+          <div class="sc"><div class="font-bold mb-3">Stats 数据（4 个数字块）</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="fr"><label class="fl">数字 1</label><input id="s1v" class="fi" value="30+" oninput="sv()"></div>
+              <div class="fr"><label class="fl">标签 1</label><input id="s1l" class="fi" value="Years Experience" oninput="sv()"></div>
+              <div class="fr"><label class="fl">数字 2</label><input id="s2v" class="fi" value="500+" oninput="sv()"></div>
+              <div class="fr"><label class="fl">标签 2</label><input id="s2l" class="fi" value="Models" oninput="sv()"></div>
+              <div class="fr"><label class="fl">数字 3</label><input id="s3v" class="fi" value="100k+" oninput="sv()"></div>
+              <div class="fr"><label class="fl">标签 3</label><input id="s3l" class="fi" value="Units Shipped" oninput="sv()"></div>
+              <div class="fr"><label class="fl">数字 4</label><input id="s4v" class="fi" value="40+" oninput="sv()"></div>
+              <div class="fr"><label class="fl">标签 4</label><input id="s4l" class="fi" value="Countries" oninput="sv()"></div>
             </div>
           </div>
         </div>
-        <div id="builder-hero" style="display:none">
-          <div class="stat-card">
-            <div class="form-row"><label class="form-label">Hero 主标题</label><input id="heroTitle" class="form-input" value="Precision Panel Meters &amp; Controllers" oninput="setHero()"></div>
-            <div class="form-row"><label class="form-label">Hero 副标题</label><textarea id="heroSub" class="form-input form-textarea" oninput="setHero()">台湾 Alish Technology · 超过 30 年工业仪表制造经验 · OEM / ODM 定制</textarea></div>
+
+        <div id="b-about" class="bm">
+          <div class="sc"><div class="font-bold mb-3">OUR STORY</div>
+            <div class="fr"><label class="fl">主标题</label><input id="aTitle" class="fi" value="About Alish Technology" oninput="sv()"></div>
+            <div class="fr"><label class="fl">公司介绍（段落）</label>
+              <textarea id="aBody" class="fi ft" style="min-height:180px" oninput="sv()">Founded in 1993, Alish Technology Co., Ltd. is a leading manufacturer of industrial panel meters, controllers, and signal isolators based in Taiwan. Our Nucsen international brand serves customers across 40+ countries with reliable, CE-approved instruments for power, temperature, pressure, and process measurement.
+
+With over 30 years of R&amp;D experience and a factory equipped with SMT production lines, we offer both standard catalog models and OEM / ODM customization for panel builders, system integrators, and industrial equipment manufacturers worldwide.</textarea>
+            </div>
+          </div>
+          <div class="sc"><div class="font-bold mb-3">KEY FACILITIES 亮点</div>
+            <div class="fr"><label class="fl">亮点 1</label><input id="f1" class="fi" value="SMT Automated Production Line" oninput="sv()"></div>
+            <div class="fr"><label class="fl">亮点 2</label><input id="f2" class="fi" value="EMC / ESD Testing Laboratory" oninput="sv()"></div>
+            <div class="fr"><label class="fl">亮点 3</label><input id="f3" class="fi" value="30+ Years Industrial R&amp;D" oninput="sv()"></div>
           </div>
         </div>
-        <div id="builder-footer" style="display:none">
-          <div class="stat-card">
-            <div class="form-row"><label class="form-label">公司名称</label><input id="footCompany" class="form-input" value="Alish Technology Co., Ltd." oninput="setFooter()"></div>
-            <div class="form-row"><label class="form-label">地址</label><input id="footAddr" class="form-input" value="No. 8, Lane 12, Fuxing Rd, Xizhi Dist, New Taipei City 221, Taiwan" oninput="setFooter()"></div>
-            <div class="form-row"><label class="form-label">电话</label><input id="footTel" class="form-input" value="+886-2-8686-5330" oninput="setFooter()"></div>
-            <div class="form-row"><label class="form-label">邮箱</label><input id="footMail" class="form-input" value="sales@nucsen.com" oninput="setFooter()"></div>
+
+        <div id="b-contact" class="bm">
+          <div class="sc"><div class="font-bold mb-3">联系信息</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="fr"><label class="fl">公司名</label><input id="cCo" class="fi" value="Alish Technology Co., Ltd." oninput="sv()"></div>
+              <div class="fr"><label class="fl">邮箱</label><input id="cMail" class="fi" value="sales@nucsen.com" oninput="sv()"></div>
+              <div class="fr"><label class="fl">电话</label><input id="cTel" class="fi" value="+886-2-8686-5330" oninput="sv()"></div>
+              <div class="fr"><label class="fl">传真</label><input id="cFax" class="fi" value="+886-2-8686-5331" oninput="sv()"></div>
+            </div>
+            <div class="fr"><label class="fl">地址（英文）</label><input id="cAddr" class="fi" value="No. 8, Lane 12, Fuxing Rd, Xizhi Dist, New Taipei City 221, Taiwan" oninput="sv()"></div>
+          </div>
+          <div class="sc"><div class="font-bold mb-3">表单提示</div>
+            <div class="fr"><label class="fl">成功提示</label><input id="cOk" class="fi" value="✓ 感谢您的咨询，我们会在 1-2 个工作日内回复。" oninput="sv()"></div>
+          </div>
+        </div>
+
+        <div id="b-download" class="bm">
+          <div class="sc"><div class="font-bold mb-3">下载页介绍</div>
+            <div class="fr"><label class="fl">页面标题</label><input id="dTitle" class="fi" value="Downloads — Datasheets &amp; Catalogs" oninput="sv()"></div>
+            <div class="fr"><label class="fl">副标题</label><textarea id="dSub" class="fi ft" oninput="sv()">Download the latest product datasheets, catalogs, and technical documentation for all Nucsen instrument models. All PDFs are hosted on the official Alish Technology website.</textarea></div>
+          </div>
+        </div>
+
+        <div id="b-footer" class="bm">
+          <div class="sc"><div class="font-bold mb-3">页脚公司信息</div>
+            <div class="grid grid-cols-2 gap-3">
+              <div class="fr"><label class="fl">公司名</label><input id="ftCo" class="fi" value="Alish Technology Co., Ltd." oninput="sv()"></div>
+              <div class="fr"><label class="fl">品牌</label><input id="ftBr" class="fi" value="Nucsen" oninput="sv()"></div>
+              <div class="fr"><label class="fl">版权年份</label><input id="ftYr" class="fi" value="2025" oninput="sv()"></div>
+              <div class="fr"><label class="fl">Country</label><input id="ftCn" class="fi" value="China" oninput="sv()"></div>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- ======= 发布 ======= -->
-      <div id="page-publish" class="admin-content">
-        <div class="stat-card mb-4">
+      <!-- 发布 -->
+      <div id="p-pub" class="ac">
+        <div class="sc">
           <div class="font-bold text-lg mb-2">📤 发布变更到网站</div>
           <div class="text-sm text-gray-600 mb-4">
-            点击「导出」按钮会下载修改后的 <code>product-data.js</code> 或 CSS 片段。
-            然后把下载的文件覆盖到 GitHub 仓库对应位置（<code>assets/js/product-data.js</code>），push 即可。
+            点击「导出」下载修改后的文件，覆盖 GitHub 仓库对应位置 push 即可。
+            <br>主要覆盖：<code>assets/js/product-data.js</code> · 全局装修合并到 <code>assets/css/style.css</code>
           </div>
-          <div class="flex gap-3">
-            <button class="btn btn-primary" onclick="exportJS()">⬇️ 导出 product-data.js</button>
-            <button class="btn btn-secondary" onclick="exportCSS()">⬇️ 导出 style.css 片段</button>
-            <button class="btn btn-secondary" onclick="exportAll()">📦 全部导出</button>
-            <button class="btn btn-danger" onclick="resetAll()">↺ 恢复原始数据</button>
+          <div class="flex gap-3 flex-wrap">
+            <button class="btn btn-p" onclick="eJS()">⬇️ 导出 product-data.js（104 产品）</button>
+            <button class="btn btn-s" onclick="eCSS()">⬇️ 导出 style.css 片段（主题）</button>
+            <button class="btn btn-s" onclick="eCONTENT()">⬇️ 导出 content-override.json（装修）</button>
+            <button class="btn btn-s" onclick="eALL()">📦 全部打包导出（ZIP-like）</button>
+            <button class="btn btn-d" onclick="resetAll()">↺ 恢复原始数据</button>
           </div>
         </div>
-        <div class="stat-card">
-          <div class="font-bold mb-2">变更预览</div>
-          <div id="diffPreview" class="text-xs text-gray-600 bg-gray-50 rounded p-4" style="max-height:300px;overflow-y:auto">—</div>
+        <div class="sc">
+          <div class="font-bold mb-2">本次变更预览</div>
+          <div id="diff" class="text-xs text-gray-600 bg-gray-50 rounded p-4" style="max-height:300px;overflow-y:auto">加载中…</div>
+        </div>
+        <div class="sc">
+          <div class="font-bold mb-2">📖 手动发布步骤</div>
+          <ol class="text-sm text-gray-700 space-y-2 list-decimal pl-5">
+            <li>点击「📦 全部打包导出」下载所有变更文件</li>
+            <li>解压后覆盖 GitHub 仓库对应位置：<br>
+              <code>assets/js/product-data.js</code> ← 产品数据<br>
+              <code>assets/css/style.css</code> ← 追加主题变量（或用 content-override.json 配合 admin-apply.js 自动替换）
+            </li>
+            <li>git add . && git commit -m "admin export: product updates + theme" && git push</li>
+            <li>等待 1 分钟 GitHub Pages 生效 → Ctrl+Shift+R 硬刷新网站 ✅</li>
+          </ol>
         </div>
       </div>
 
@@ -209,27 +241,22 @@
   </main>
 </div>
 
-<!-- ======= 产品编辑弹窗 ======= -->
-<div id="productModal" class="modal-overlay">
-  <div class="modal">
-    <div class="modal-header">
-      <div class="font-bold" id="modalTitle">新增产品</div>
-      <button class="modal-close" onclick="closeProductModal()">&times;</button>
-    </div>
-    <div class="modal-body">
-      <div class="tab-bar">
-        <div class="tab-item active" onclick="switchEditTab('basic',this)">基础信息</div>
-        <div class="tab-item" onclick="switchEditTab('features',this)">Features</div>
-        <div class="tab-item" onclick="switchEditTab('specs',this)">规格表</div>
-        <div class="tab-item" onclick="switchEditTab('variants',this)">SKU 变体</div>
+<!-- 产品弹窗 -->
+<div id="pm" class="mo">
+  <div class="mm">
+    <div class="mh"><div class="font-bold" id="pmT">新增产品</div><button class="mc" onclick="closePM()">×</button></div>
+    <div class="mb">
+      <div class="tb">
+        <div class="ti active" onclick="etab('b',this)">基础信息</div>
+        <div class="ti" onclick="etab('f',this)">Features</div>
+        <div class="ti" onclick="etab('s',this)">规格表</div>
+        <div class="ti" onclick="etab('v',this)">SKU 变体</div>
       </div>
-
-      <!-- Basic -->
-      <div id="edit-basic">
+      <div id="pe-b">
         <div class="grid grid-cols-2 gap-3">
-          <div class="form-row"><label class="form-label">型号 (key)</label><input id="fModel" class="form-input" placeholder="AMB (英文，无空格)"></div>
-          <div class="form-row"><label class="form-label">分类</label>
-            <select id="fCat" class="form-input">
+          <div class="fr"><label class="fl">型号 (key)</label><input id="fK" class="fi" placeholder="AMB"></div>
+          <div class="fr"><label class="fl">分类</label>
+            <select id="fC" class="fi">
               <option value="vi">Voltage / Current</option>
               <option value="power">Power / Multi-Function</option>
               <option value="temp">Temperature</option>
@@ -241,393 +268,305 @@
               <option value="resist">Resistance / Potentio</option>
               <option value="loadcell">Load Cell / Strain</option>
               <option value="display">Dot-Matrix Displays</option>
-              <option value="sensor">Sensors &amp; Accessories</option>
+              <option value="sensor">Sensors & Accessories</option>
             </select>
           </div>
         </div>
-        <div class="form-row"><label class="form-label">标题</label><input id="fTitle" class="form-input"></div>
-        <div class="form-row"><label class="form-label">副标题</label><input id="fSub" class="form-input"></div>
-        <div class="form-row"><label class="form-label">SKU 前缀</label><input id="fSku" class="form-input" placeholder="AMB-A / AMB-D / AMB-M"></div>
+        <div class="fr"><label class="fl">标题</label><input id="fT" class="fi"></div>
+        <div class="fr"><label class="fl">副标题</label><input id="fS" class="fi"></div>
         <div class="grid grid-cols-2 gap-3">
-          <div class="form-row"><label class="form-label">输入</label><input id="fInput" class="form-input"></div>
-          <div class="form-row"><label class="form-label">输出 / 显示</label><input id="fDigits" class="form-input"></div>
+          <div class="fr"><label class="fl">输入 (Input)</label><input id="fI" class="fi"></div>
+          <div class="fr"><label class="fl">输出/显示 (Output)</label><input id="fO" class="fi"></div>
         </div>
         <div class="grid grid-cols-2 gap-3">
-          <div class="form-row"><label class="form-label">图片路径</label><input id="fImg" class="form-input" placeholder="assets/images/products/AMB.jpg"></div>
-          <div class="form-row"><label class="form-label">PDF 链接</label><input id="fPdf" class="form-input" placeholder="https://www.alstc.com/manual-en/AMB_en.pdf"></div>
+          <div class="fr"><label class="fl">SKU 前缀</label><input id="fSk" class="fi" placeholder="AMB-A / AMB-D"></div>
+          <div class="fr"><label class="fl">图片路径</label><input id="fIm" class="fi" placeholder="assets/images/products/AMB.jpg"></div>
         </div>
+        <div class="fr"><label class="fl">PDF 链接</label><input id="fP" class="fi" placeholder="https://www.alstc.com/manual-en/XXX_en.pdf"></div>
       </div>
-
-      <!-- Features -->
-      <div id="edit-features" style="display:none">
-        <div class="text-xs text-gray-500 mb-2">每行一条 feature，支持 HTML 加粗</div>
-        <textarea id="fFeatures" class="form-input form-textarea" style="min-height:200px" placeholder="Multiple Input types / display selectable&#10;CE approved&#10;Max. Hold / Data Hold / Reset"></textarea>
+      <div id="pe-f" style="display:none">
+        <div class="text-xs text-gray-500 mb-2">每行一条 feature，支持 HTML</div>
+        <textarea id="fFe" class="fi ft" style="min-height:200px"></textarea>
       </div>
-
-      <!-- Specs -->
-      <div id="edit-specs" style="display:none">
-        <div class="form-row">
-          <label class="form-label">规格表 1（Electrical）— 每行 "键 | 值"</label>
-          <textarea id="fSpecs1" class="form-input form-textarea" style="min-height:150px" placeholder="Accuracy DC | ±0.1% F.S. ±1 digit&#10;Display | High-brightness RED LED · 20.3 mm"></textarea>
-        </div>
-        <div class="form-row">
-          <label class="form-label">规格表 2（Environmental）— 每行 "键 | 值"</label>
-          <textarea id="fSpecs2" class="form-input form-textarea" style="min-height:120px" placeholder="Operating Temp | -10°C ~ +60°C&#10;Power Supply | AC/DC 100~240 V"></textarea>
-        </div>
+      <div id="pe-s" style="display:none">
+        <div class="fr"><label class="fl">规格表 1（Electrical）— 每行 "键 | 值"</label><textarea id="fS1" class="fi ft" style="min-height:150px"></textarea></div>
+        <div class="fr"><label class="fl">规格表 2（Environmental）— 每行 "键 | 值"</label><textarea id="fS2" class="fi ft" style="min-height:120px"></textarea></div>
       </div>
-
-      <!-- Variants -->
-      <div id="edit-variants" style="display:none">
-        <div class="text-xs text-gray-500 mb-2">每行一个 SKU，格式：型号 | 备注</div>
-        <textarea id="fVariants" class="form-input form-textarea" style="min-height:120px" placeholder="AMB-A | AC input&#10;AMB-D | DC input&#10;AMB-M | True RMS + 2 relays"></textarea>
+      <div id="pe-v" style="display:none">
+        <div class="text-xs text-gray-500 mb-2">每行：型号 | 备注</div>
+        <textarea id="fV" class="fi ft" style="min-height:120px"></textarea>
       </div>
-
       <div class="flex justify-end gap-3 mt-6 border-t pt-4">
-        <button class="btn btn-secondary" onclick="closeProductModal()">取消</button>
-        <button class="btn btn-primary" onclick="saveProduct()">💾 保存</button>
+        <button class="btn btn-s" onclick="closePM()">取消</button>
+        <button class="btn btn-d" onclick="delP()" id="delBtn" style="display:none">🗑 删除</button>
+        <button class="btn btn-p" onclick="saveP()">💾 保存</button>
       </div>
     </div>
   </div>
 </div>
 
-<!-- Toast -->
-<div id="toast" class="toast"></div>
+<div id="to" class="to"></div>
 
 <script>
 /* ============ 常量 ============ */
-const CATS = [
-  { id: "vi", name: "Voltage / Current" },
-  { id: "power", name: "Power / Multi-Function" },
-  { id: "temp", name: "Temperature" },
-  { id: "press", name: "Pressure / Vacuum" },
-  { id: "flow", name: "Flow / Totalizer" },
-  { id: "counter", name: "Counters / RPM / Freq" },
-  { id: "iso", name: "Signal Isolators" },
-  { id: "comm", name: "MODBUS / RS-485" },
-  { id: "resist", name: "Resistance / Potentio" },
-  { id: "loadcell", name: "Load Cell / Strain" },
-  { id: "display", name: "Dot-Matrix Displays" },
-  { id: "sensor", name: "Sensors & Accessories" }
+const CATS=[
+  {id:"vi",name:"Voltage / Current"},{id:"power",name:"Power / Multi-Function"},
+  {id:"temp",name:"Temperature"},{id:"press",name:"Pressure / Vacuum"},
+  {id:"flow",name:"Flow / Totalizer"},{id:"counter",name:"Counters / RPM / Freq"},
+  {id:"iso",name:"Signal Isolators"},{id:"comm",name:"MODBUS / RS-485"},
+  {id:"resist",name:"Resistance / Potentio"},{id:"loadcell",name:"Load Cell / Strain"},
+  {id:"display",name:"Dot-Matrix Displays"},{id:"sensor",name:"Sensors & Accessories"}
 ];
-const ADMIN_PASS = "admin123";
-const LS_KEY = "nucsen_admin_data_v1";
+const CID = Object.fromEntries(CATS.map(c=>[c.id,c.name]));
+const LS_P="nucsen_prod_v2", LS_B="nucsen_build_v2", LS_L="nucsen_auth_v2";
 
 /* ============ 登录 ============ */
-function doLogin() {
-  const pwd = document.getElementById('pwdInput').value;
-  if (pwd === ADMIN_PASS || localStorage.getItem('nucsen_admin_auth') === '1') {
-    localStorage.setItem('nucsen_admin_auth', '1');
-    document.getElementById('loginPage').style.display = 'none';
-    document.getElementById('adminApp').style.display = 'flex';
-    boot();
-  } else {
-    document.getElementById('loginErr').style.display = 'block';
-  }
+function doLogin(){ const p=document.getElementById('pwd').value;
+  if(p==='admin123'||localStorage.getItem(LS_L)==='1'){localStorage.setItem(LS_L,'1');document.getElementById('lp').style.display='none';document.getElementById('app').style.display='flex';boot();}
+  else{document.getElementById('ler').textContent='密码错误';document.getElementById('ler').style.display='block';}
 }
-function doLogout() { localStorage.removeItem('nucsen_admin_auth'); location.reload(); }
+function doLogout(){localStorage.removeItem(LS_L);location.reload()}
 
-/* ============ 启动 ============ */
-let DB = {};
-let ORIG = {};
-let EDITING_KEY = null;
+/* ============ 启动：双源加载 ============ */
+let DB={}, ORIG={}, EDIT_KEY=null, activeCat='all';
 
-async function boot() {
-  document.getElementById('pwdInput').value = '';
-  // 加载原始数据（从 product-data.js）
-  try {
-    await loadScript('assets/js/product-data.js');
-    DB = JSON.parse(JSON.stringify(window.NUCSEN_DB || {}));
-  } catch(e) { DB = {} }
-  ORIG = JSON.parse(JSON.stringify(DB));
-  // 覆盖 localStorage 里的编辑
-  const saved = localStorage.getItem(LS_KEY);
-  if (saved) {
-    try { DB = JSON.parse(saved); } catch(e) {}
-  }
-  // 加载 builder 设置
-  const theme = JSON.parse(localStorage.getItem('nucsen_theme') || '{}');
-  if (theme.brandRed) document.getElementById('brandRed').value = theme.brandRed;
-  if (theme.brandDark) document.getElementById('brandDark').value = theme.brandDark;
-  if (theme.heroTitle) document.getElementById('heroTitle').value = theme.heroTitle;
-  if (theme.heroSub) document.getElementById('heroSub').value = theme.heroSub;
-  if (theme.footCompany) document.getElementById('footCompany').value = theme.footCompany;
-  if (theme.footAddr) document.getElementById('footAddr').value = theme.footAddr;
-  if (theme.footTel) document.getElementById('footTel').value = theme.footTel;
-  if (theme.footMail) document.getElementById('footMail').value = theme.footMail;
-  renderDashboard();
-  renderProducts();
-  renderCatFilter();
-  switchPage('dashboard');
+async function boot(){
+  // 1️⃣ 先拉 products.html → 全部 prod-card 基础数据
+  try{
+    const hp=await fetch('products.html?_t='+Date.now()).then(r=>r.text());
+    const cards=[...hp.matchAll(/<a class="prod-card" href="([^"]+)"[\s\S]*?<div class="prod-model">([^<]+)[\s\S]*?(?:class="prod-info"[^>]*>\s*([^<]+)[\s\S]*?){1,4}/g)];
+    cards.forEach(m=>{
+      const href=m[1], modelOnCard=m[2].trim();
+      const infoBlocks=[...hp.matchAll(/class="prod-info"[^>]*>\s*([^<]+?)\s*</g)].map(x=>x[1].trim());
+      let key='',label='',pdf='',img='';
+      const u=new URL(href,'https://x');
+      const sp=new URLSearchParams(href.includes('?')?href.split('?')[1]:'');
+      key=sp.get('m')||'';
+      label=sp.get('label')||'';
+      pdf=sp.get('pdf')?decodeURIComponent(sp.get('pdf')):'';
+      img=sp.get('img')?decodeURIComponent(sp.get('img')):'';
+      // 找最近的 article 分类
+      const idx=m.index; let cat='unknown';
+      for(const c of CATS){
+        const re=new RegExp(`<article id="${c.id}"`,'g'); let mm;
+        while((mm=re.exec(hp))!==null){ if(mm.index<idx) cat=c.id; else break; }
+      }
+      if(key){
+        DB[key]={
+          title:label, category:cat, sku:modelOnCard,
+          input:infoBlocks[1]||'', digits:infoBlocks[2]||'',
+          img, pdf, features:[], specs1:[], specs2:[], variants:[]
+        };
+      }
+    });
+    console.log('[boot] from products.html:',Object.keys(DB).length,'cards');
+  }catch(e){console.warn('fetch products.html fail',e)}
+
+  // 2️⃣ 再加载 product-data.js 覆盖深度字段
+  try{
+    await loadS('assets/js/product-data.js');
+    if(window.NUCSEN_DB){
+      Object.keys(window.NUCSEN_DB).forEach(k=>{
+        DB[k]=Object.assign(DB[k]||{}, window.NUCSEN_DB[k]);
+      });
+      console.log('[boot] merged product-data.js keys:',Object.keys(window.NUCSEN_DB).length);
+    }
+  }catch(e){}
+
+  // 3️⃣ localStorage 覆盖
+  const saved=localStorage.getItem(LS_P);
+  if(saved){ try{ const s=JSON.parse(saved); Object.assign(DB,s); }catch(e){} }
+  ORIG=JSON.parse(JSON.stringify(DB));
+
+  // 4️⃣ 装修数据
+  const build=JSON.parse(localStorage.getItem(LS_B)||'null');
+  const defaults={
+    gRed:'#DC002F',gDark:'#2E3133',gLogo:'NUCSEN',gHost:'https://doner-lab.github.io/nucsen',
+    hTitle:'Precision Panel Meters & Controllers',hSub:'台湾 Alish Technology · 超过 30 年工业仪表制造经验 · OEM / ODM 定制',hCta:'View Products',
+    s1v:'30+',s1l:'Years Experience',s2v:'500+',s2l:'Models',s3v:'100k+',s3l:'Units Shipped',s4v:'40+',s4l:'Countries',
+    aTitle:'About Alish Technology',aBody:'Founded in 1993, Alish Technology Co., Ltd. is a leading manufacturer of industrial panel meters, controllers, and signal isolators based in Taiwan.',
+    f1:'SMT Automated Production Line',f2:'EMC / ESD Testing Laboratory',f3:'30+ Years Industrial R&D',
+    cCo:'Alish Technology Co., Ltd.',cMail:'sales@nucsen.com',cTel:'+886-2-8686-5330',cFax:'+886-2-8686-5331',cAddr:'No. 8, Lane 12, Fuxing Rd, Xizhi Dist, New Taipei City 221, Taiwan',cOk:'✓ 感谢您的咨询，我们会在 1-2 个工作日内回复。',
+    dTitle:'Downloads — Datasheets & Catalogs',dSub:'Download the latest product datasheets, catalogs, and technical documentation for all Nucsen instrument models.',
+    ftCo:'Alish Technology Co., Ltd.',ftBr:'Nucsen',ftYr:'2025',ftCn:'China'
+  };
+  window.BUILD=Object.assign(defaults, build||{});
+  Object.keys(window.BUILD).forEach(k=>{ const el=document.getElementById(k); if(el) el.value=window.BUILD[k]; });
+
+  rDash(); rP(); rCF();
+  document.getElementById('pt').textContent='仪表盘';
 }
+function loadS(s){return new Promise((ok,no)=>{const sc=document.createElement('script');sc.src=s+'?_t='+Date.now();sc.onload=ok;sc.onerror=no;document.head.appendChild(sc)})}
 
-function loadScript(src) {
-  return new Promise((resolve, reject) => {
-    const s = document.createElement('script');
-    s.src = src + '?_t=' + Date.now();
-    s.onload = resolve;
-    s.onerror = reject;
-    document.head.appendChild(s);
-  });
+/* ============ 导航 ============ */
+const TITLES={dash:'仪表盘',prods:'产品管理 · '+Object.keys(DB).length+' 个',build:'页面装修',pub:'发布导出'};
+function sw(pg){
+  document.querySelectorAll('.ai').forEach(e=>e.classList.toggle('active',e.dataset.pg===pg));
+  document.querySelectorAll('.ac').forEach(e=>e.classList.remove('active'));
+  document.getElementById('p-'+pg).classList.add('active');
+  document.getElementById('pt').textContent=TITLES[pg]||pg;
+  if(pg==='dash')rDash();
+  if(pg==='prods')rP();
+  if(pg==='pub')rDiff();
 }
-
-/* ============ 侧边栏导航 ============ */
-function switchPage(name) {
-  document.querySelectorAll('.admin-item').forEach(el => el.classList.toggle('active', el.dataset.page === name));
-  document.querySelectorAll('.admin-content').forEach(el => el.classList.remove('active'));
-  document.getElementById('page-' + name).classList.add('active');
-  const titles = { dashboard: '仪表盘', products: '产品管理', builder: '页面装修', publish: '发布 / 导出' };
-  document.getElementById('pageTitle').textContent = titles[name] || name;
-  if (name === 'dashboard') renderDashboard();
-  if (name === 'products') renderProducts();
-  if (name === 'publish') renderDiff();
-}
+function bt(n,el){document.querySelectorAll('.ti').forEach(e=>e.classList.remove('active'));el.classList.add('active');['global','home','about','contact','download','footer'].forEach(x=>{document.getElementById('b-'+x).classList.toggle('active',x===n);document.getElementById('b-'+x).classList.toggle('bm',x!==n)})}
+function etab(n,el){document.querySelectorAll('#pm .ti').forEach((e,i)=>{const arr=['b','f','s','v'];e.classList.toggle('active',arr[i]===n)});['b','f','s','v'].forEach(x=>document.getElementById('pe-'+x).style.display=(x===n?'':'none'))}
 
 /* ============ 仪表盘 ============ */
-function renderDashboard() {
-  const keys = Object.keys(DB);
-  const cats = new Set(keys.map(k => DB[k].category).filter(Boolean));
-  const withSpec = keys.filter(k => DB[k].features && DB[k].features.length > 0).length;
-  document.getElementById('statTotal').textContent = keys.length;
-  document.getElementById('statCat').textContent = cats.size;
-  document.getElementById('statWithSpec').textContent = withSpec;
-  const last = localStorage.getItem('nucsen_admin_last');
-  document.getElementById('statLastSave').textContent = last ? new Date(last).toLocaleString() : '—';
-  // 分类柱状图
-  const counts = {};
-  CATS.forEach(c => counts[c.id] = 0);
-  keys.forEach(k => { if (counts[DB[k].category] !== undefined) counts[DB[k].category]++ });
-  const maxV = Math.max(...Object.values(counts), 1);
-  document.getElementById('catBars').innerHTML = CATS.map(c => {
-    const v = counts[c.id] || 0;
-    const pct = (v / maxV) * 100;
-    return `<div class="flex items-center gap-3 mb-2">
-      <div class="w-40 text-xs text-gray-600">${c.name}</div>
-      <div class="flex-1 bg-gray-100 h-5 rounded overflow-hidden"><div style="width:${pct}%;background:var(--admin-red);height:100%;transition:width .3s"></div></div>
-      <div class="w-8 text-xs text-gray-700 font-bold">${v}</div>
+function rDash(){
+  const keys=Object.keys(DB);
+  const full=keys.filter(k=>(DB[k].features||[]).length>0).length;
+  const buildCount=Object.keys(window.BUILD||{}).length;
+  document.getElementById('sTot').textContent=keys.length;
+  document.getElementById('sFull').textContent=full;
+  document.getElementById('sBasic').textContent=keys.length-full;
+  document.getElementById('sBuild').textContent=buildCount;
+  const counts={};CATS.forEach(c=>counts[c.id]=0);
+  keys.forEach(k=>{if(counts[DB[k].category]!==undefined)counts[DB[k].category]++});
+  const mx=Math.max(...Object.values(counts),1);
+  document.getElementById('cBars').innerHTML=CATS.map(c=>{
+    const v=counts[c.id]||0, pct=(v/mx*100).toFixed(0);
+    return`<div class="flex items-center gap-3 mb-2"><div class="w-44 text-xs text-gray-600">${c.name}</div><div class="flex-1 bg-gray-100 h-5 rounded overflow-hidden"><div style="width:${pct}%;background:var(--ar);height:100%"></div></div><div class="w-8 text-xs font-bold text-gray-700">${v}</div></div>`;
+  }).join('');
+  // 最近修改
+  const saved=localStorage.getItem('nucsen_admin_last_edit');
+  document.getElementById('rMod').textContent=saved?saved:'—';
+}
+
+/* ============ 产品列表 ============ */
+function rCF(){document.getElementById('cF').innerHTML=
+  `<div class="cc ${activeCat==='all'?'active':''}" onclick="setCat('all')">全部 (${Object.keys(DB).length})</div>`+
+  CATS.map(c=>{const n=Object.keys(DB).filter(k=>DB[k].category===c.id).length;return `<div class="cc ${activeCat===c.id?'active':''}" onclick="setCat('${c.id}')">${c.name} (${n})</div>`}).join('')}
+function setCat(id){activeCat=id;rCF();rP()}
+function rP(){
+  const q=document.getElementById('pSrch').value.toLowerCase().trim();
+  let keys=Object.keys(DB).sort();
+  if(activeCat!=='all')keys=keys.filter(k=>DB[k].category===activeCat);
+  if(q)keys=keys.filter(k=>(k+' '+(DB[k].title||'')+' '+(DB[k].sku||'')+' '+(CID[DB[k].category]||'')).toLowerCase().includes(q));
+  document.getElementById('pG').innerHTML=keys.length===0?'<div class="col-span-3 text-center text-gray-400 py-16">没有匹配产品</div>':
+  keys.map(k=>{
+    const p=DB[k],changed=!ORIG[k]||JSON.stringify(DB[k])!==JSON.stringify(ORIG[k]);
+    return`<div class="pcm" onclick="openPM('${k}')">
+      <div class="flex justify-between items-start mb-1"><div class="font-bold text-base text-gray-800">${k}</div>${changed?'<span class="tg tg-n">已改</span>':''}</div>
+      <div class="text-xs text-gray-600 mb-2 truncate">${p.title||'(无标题)'}</div>
+      <div class="text-xs text-gray-400">
+        <span class="tg tg-c">${CID[p.category]||p.category||'—'}</span>
+        ${(p.features||[]).length?' · '+(p.features).length+' features':''}
+        ${p.img?' · 🖼':''}${p.pdf?' · 📄':''}
+      </div>
     </div>`;
   }).join('');
 }
 
-/* ============ 产品管理 ============ */
-let activeCat = 'all';
-function renderCatFilter() {
-  document.getElementById('catFilter').innerHTML =
-    `<div class="cat-chip ${activeCat==='all'?'active':''}" onclick="setCat('all')">全部</div>` +
-    CATS.map(c => `<div class="cat-chip ${activeCat===c.id?'active':''}" onclick="setCat('${c.id}')">${c.name}</div>`).join('');
-}
-function setCat(id) { activeCat = id; renderCatFilter(); renderProducts(); }
-
-function renderProducts() {
-  const search = document.getElementById('prodSearch').value.toLowerCase().trim();
-  const keys = Object.keys(DB).sort();
-  const filtered = keys.filter(k => {
-    if (activeCat !== 'all' && DB[k].category !== activeCat) return false;
-    if (search) {
-      const hay = (k + ' ' + (DB[k].title || '') + ' ' + (DB[k].sku || '')).toLowerCase();
-      return hay.includes(search);
-    }
-    return true;
-  });
-  document.getElementById('prodGrid').innerHTML = filtered.length === 0
-    ? '<div class="col-span-3 text-center text-gray-400 py-16">没有匹配的产品</div>'
-    : filtered.map(k => {
-        const p = DB[k];
-        const catName = CATS.find(c => c.id === p.category)?.name || p.category;
-        const changed = !ORIG[k] || JSON.stringify(DB[k]) !== JSON.stringify(ORIG[k]);
-        return `<div class="prod-card-mini" onclick="openProductModal('${k}')">
-          <div class="flex justify-between items-start mb-1">
-            <div class="font-bold text-base text-gray-800">${k}</div>
-            ${changed ? '<span class="tag tag-new">已修改</span>' : ''}
-          </div>
-          <div class="text-xs text-gray-600 mb-2 truncate">${p.title || '(无标题)'}</div>
-          <div class="text-xs text-gray-400">
-            <span class="tag tag-cat">${catName}</span>
-            ${(p.features||[]).length ? ' · '+p.features.length+' features' : ''}
-          </div>
-        </div>`;
-      }).join('');
-}
-
 /* ============ 产品弹窗 ============ */
-function openProductModal(key) {
-  EDITING_KEY = key || null;
-  document.getElementById('modalTitle').textContent = key ? `编辑产品：${key}` : '新增产品';
-  if (key) {
-    const p = DB[key];
-    document.getElementById('fModel').value = key;
-    document.getElementById('fCat').value = p.category || 'vi';
-    document.getElementById('fTitle').value = p.title || '';
-    document.getElementById('fSub').value = p.subtitle || '';
-    document.getElementById('fSku').value = p.sku || '';
-    document.getElementById('fInput').value = p.input || '';
-    document.getElementById('fDigits').value = p.digits || '';
-    document.getElementById('fImg').value = p.img || ('assets/images/products/' + key + '.jpg');
-    document.getElementById('fPdf').value = p.pdf || ('https://www.alstc.com/manual-en/' + key + '_en.pdf');
-    document.getElementById('fFeatures').value = (p.features || []).join('\n');
-    document.getElementById('fSpecs1').value = (p.specs1 || []).map(r => r.join(' | ')).join('\n');
-    document.getElementById('fSpecs2').value = (p.specs2 || []).map(r => r.join(' | ')).join('\n');
-    document.getElementById('fVariants').value = (p.variants || []).map(v => v.code + ' | ' + (v.note || '')).join('\n');
-    document.getElementById('fModel').readOnly = true;
-  } else {
-    ['fModel','fTitle','fSub','fSku','fInput','fDigits','fImg','fPdf','fFeatures','fSpecs1','fSpecs2','fVariants'].forEach(id => document.getElementById(id).value = '');
-    document.getElementById('fModel').readOnly = false;
+function openPM(key){
+  EDIT_KEY=key||null;
+  document.getElementById('pmT').textContent=key?`编辑：${key}`:'新增产品';
+  document.getElementById('delBtn').style.display=key?'inline-block':'none';
+  if(key){
+    const p=DB[key];
+    document.getElementById('fK').value=key;document.getElementById('fK').readOnly=true;
+    document.getElementById('fC').value=p.category||'vi';
+    document.getElementById('fT').value=p.title||'';document.getElementById('fS').value=p.subtitle||'';
+    document.getElementById('fSk').value=p.sku||'';document.getElementById('fI').value=p.input||'';document.getElementById('fO').value=p.digits||'';
+    document.getElementById('fIm').value=p.img||`assets/images/products/${key}.jpg`;
+    document.getElementById('fP').value=p.pdf||`https://www.alstc.com/manual-en/${key}_en.pdf`;
+    document.getElementById('fFe').value=(p.features||[]).join('\n');
+    document.getElementById('fS1').value=(p.specs1||[]).map(r=>r.join(' | ')).join('\n');
+    document.getElementById('fS2').value=(p.specs2||[]).map(r=>r.join(' | ')).join('\n');
+    document.getElementById('fV').value=(p.variants||[]).map(v=>v.code+' | '+(v.note||'')).join('\n');
+  }else{
+    ['fK','fC','fT','fS','fSk','fI','fO','fIm','fP','fFe','fS1','fS2','fV'].forEach(id=>document.getElementById(id).value='');
+    document.getElementById('fK').readOnly=false;
   }
-  document.getElementById('productModal').classList.add('open');
-  switchEditTab('basic', document.querySelectorAll('#productModal .tab-item')[0]);
+  document.getElementById('pm').classList.add('open');
+  etab('b',document.querySelectorAll('#pm .ti')[0]);
 }
-function closeProductModal() { document.getElementById('productModal').classList.remove('open'); EDITING_KEY = null; }
-function switchEditTab(name, el) {
-  document.querySelectorAll('#productModal .tab-item').forEach((e,i) => {
-    const names = ['basic','features','specs','variants'];
-    e.classList.toggle('active', names[i] === name);
-  });
-  ['basic','features','specs','variants'].forEach(n => document.getElementById('edit-' + n).style.display = (n === name ? '' : 'none'));
-}
-
-function saveProduct() {
-  const key = document.getElementById('fModel').value.trim();
-  if (!key) { toast('请填写型号 (key)'); return; }
-  const parseList = (str) => str.split('\n').map(s => s.trim()).filter(Boolean);
-  const parseSpecs = (str) => parseList(str).map(line => {
-    const parts = line.split('|').map(s => s.trim());
-    return parts.length >= 2 ? parts : [parts[0], ''];
-  });
-  const parseVariants = (str) => parseList(str).map(line => {
-    const parts = line.split('|').map(s => s.trim());
-    return { code: parts[0] || '', note: parts[1] || '' };
-  }).filter(v => v.code);
-
-  DB[key] = {
-    title: document.getElementById('fTitle').value.trim(),
-    subtitle: document.getElementById('fSub').value.trim(),
-    sku: document.getElementById('fSku').value.trim(),
-    category: document.getElementById('fCat').value,
-    input: document.getElementById('fInput').value.trim(),
-    digits: document.getElementById('fDigits').value.trim(),
-    img: document.getElementById('fImg').value.trim(),
-    pdf: document.getElementById('fPdf').value.trim(),
-    features: parseList(document.getElementById('fFeatures').value),
-    specs1: parseSpecs(document.getElementById('fSpecs1').value),
-    specs2: parseSpecs(document.getElementById('fSpecs2').value),
-    variants: parseVariants(document.getElementById('fVariants').value)
+function closePM(){document.getElementById('pm').classList.remove('open');EDIT_KEY=null}
+function saveP(){
+  const k=document.getElementById('fK').value.trim();if(!k){toast('请填写型号');return}
+  const pl=s=>s.split('\n').map(x=>x.trim()).filter(Boolean);
+  const psp=s=>pl(s).map(l=>{const a=l.split('|').map(x=>x.trim());return a.length>=2?a:[a[0],'']});
+  const pvar=s=>pl(s).map(l=>{const a=l.split('|').map(x=>x.trim());return{code:a[0]||'',note:a[1]||''}}).filter(v=>v.code);
+  const prev=ORIG[k]||{};
+  DB[k]={
+    title:document.getElementById('fT').value.trim()||k,
+    subtitle:document.getElementById('fS').value.trim(),
+    category:document.getElementById('fC').value,
+    sku:document.getElementById('fSk').value.trim(),
+    input:document.getElementById('fI').value.trim(),
+    digits:document.getElementById('fO').value.trim(),
+    img:document.getElementById('fIm').value.trim(),
+    pdf:document.getElementById('fP').value.trim(),
+    features:pl(document.getElementById('fFe').value),
+    specs1:psp(document.getElementById('fS1').value),
+    specs2:psp(document.getElementById('fS2').value),
+    variants:pvar(document.getElementById('fV').value),
+    alarms:prev.alarms||'',retrans:prev.retrans||'',comm:prev.comm||'—',cutout:prev.cutout||''
   };
-
-  // 辅助字段（product-detail.html 渲染用）
-  const src = ORIG[key] || {};
-  DB[key].alarms = src.alarms || DB[key].alarms || '';
-  DB[key].retrans = src.retrans || '';
-  DB[key].comm = src.comm || '—';
-  DB[key].cutout = src.cutout || '';
-
-  localStorage.setItem(LS_KEY, JSON.stringify(DB));
-  localStorage.setItem('nucsen_admin_last', Date.now().toString());
-  closeProductModal();
-  renderProducts();
-  renderDashboard();
-  toast('✓ 已保存到浏览器暂存');
+  localStorage.setItem(LS_P,JSON.stringify(DB));
+  localStorage.setItem('nucsen_admin_last_edit',`${k} · ${new Date().toLocaleString()}`);
+  closePM();rP();rDash();toast('✓ 已保存 '+k);
+}
+function delP(){
+  if(!EDIT_KEY||!confirm('确定删除 '+EDIT_KEY+' 吗？'))return;
+  delete DB[EDIT_KEY];localStorage.setItem(LS_P,JSON.stringify(DB));
+  closePM();rP();rDash();toast('🗑 已删除');
 }
 
-/* ============ 装修器 ============ */
-function switchBuilderTab(name, el) {
-  document.querySelectorAll('#page-builder .tab-item').forEach(e => e.classList.remove('active'));
-  el.classList.add('active');
-  ['theme','hero','footer'].forEach(n => document.getElementById('builder-' + n).style.display = (n === name ? '' : 'none'));
+/* ============ 装修自动保存 ============ */
+function sv(){
+  const el=document.querySelectorAll('#b-global .fi, #b-global input[type=color], #b-home .fi, #b-about .fi, #b-contact .fi, #b-download .fi, #b-footer .fi');
+  const data={};
+  el.forEach(e=>{ if(e.id) data[e.id]=e.value });
+  window.BUILD=Object.assign({},data);
+  localStorage.setItem(LS_B,JSON.stringify(window.BUILD));
+  toast('✓ 已保存装修设置');
 }
-function saveTheme(data) {
-  const cur = JSON.parse(localStorage.getItem('nucsen_theme') || '{}');
-  Object.assign(cur, data);
-  localStorage.setItem('nucsen_theme', JSON.stringify(cur));
-  toast('✓ 装修设置已保存');
-}
-function setTheme() { saveTheme({ brandRed: document.getElementById('brandRed').value, brandDark: document.getElementById('brandDark').value }); }
-function setHero() { saveTheme({ heroTitle: document.getElementById('heroTitle').value, heroSub: document.getElementById('heroSub').value }); }
-function setFooter() { saveTheme({
-  footCompany: document.getElementById('footCompany').value,
-  footAddr: document.getElementById('footAddr').value,
-  footTel: document.getElementById('footTel').value,
-  footMail: document.getElementById('footMail').value
-}); }
 
-/* ============ 发布 ============ */
-function exportJS() {
-  const lines = ['/* Nucsen product data — exported from admin */', 'window.NUCSEN_DB = {'];
-  const keys = Object.keys(DB);
-  keys.forEach((k,i) => {
-    const p = DB[k];
-    lines.push(`  ${k}: {`);
-    lines.push(`    title: ${JSON.stringify(p.title)},`);
-    lines.push(`    subtitle: ${JSON.stringify(p.subtitle)},`);
-    lines.push(`    sku: ${JSON.stringify(p.sku)},`);
-    lines.push(`    category: ${JSON.stringify(p.category)},`);
-    lines.push(`    input: ${JSON.stringify(p.input)},`);
-    lines.push(`    digits: ${JSON.stringify(p.digits)},`);
-    if (p.alarms) lines.push(`    alarms: ${JSON.stringify(p.alarms)},`);
-    if (p.retrans) lines.push(`    retrans: ${JSON.stringify(p.retrans)},`);
-    if (p.comm) lines.push(`    comm: ${JSON.stringify(p.comm)},`);
-    if (p.cutout) lines.push(`    cutout: ${JSON.stringify(p.cutout)},`);
-    lines.push(`    features: ${JSON.stringify(p.features || [])},`);
-    lines.push(`    specs1: ${JSON.stringify(p.specs1 || [])},`);
-    lines.push(`    specs2: ${JSON.stringify(p.specs2 || [])},`);
-    lines.push(`    variants: ${JSON.stringify(p.variants || [])}`);
-    lines.push(`  }${i < keys.length - 1 ? ',' : ''}`);
+/* ============ 发布导出 ============ */
+function exportJS(){
+  const keys=Object.keys(DB).sort();
+  const out=['/* Nucsen product-data.js — exported from Admin v2 */','window.NUCSEN_DB = {'];
+  keys.forEach((k,i)=>{
+    const p=DB[k]; out.push(`  ${k}: {`);
+    ['title','subtitle','sku','category','input','digits','alarms','retrans','comm','cutout','img','pdf'].forEach(f=>{if(p[f]!==undefined&&p[f]!=='')out.push(`    ${f}: ${JSON.stringify(p[f])},`)});
+    out.push(`    features: ${JSON.stringify(p.features||[])},`);
+    out.push(`    specs1: ${JSON.stringify(p.specs1||[])},`);
+    out.push(`    specs2: ${JSON.stringify(p.specs2||[])},`);
+    out.push(`    variants: ${JSON.stringify(p.variants||[])}`);
+    out.push(`  }${i<keys.length-1?',':''}`);
   });
-  lines.push('};');
-  downloadFile('product-data.js', lines.join('\n'));
-  toast('⬇️ 已下载 product-data.js');
+  out.push('};');
+  dl('product-data.js',out.join('\n'));toast('⬇️ 已下载 product-data.js ('+keys.length+' 产品)');
 }
-function exportCSS() {
-  const theme = JSON.parse(localStorage.getItem('nucsen_theme') || '{}');
-  let css = '/* Admin-exported theme variables */\n';
-  if (theme.brandRed) css += `:root { --brand-red: ${theme.brandRed}; }\n`;
-  if (theme.brandDark) css += `.site-header, .footer-main { background: ${theme.brandDark} !important; }\n`;
-  downloadFile('theme-override.css', css);
-  toast('⬇️ 已下载 theme-override.css');
+function eCSS(){
+  const b=window.BUILD||{}; let c='/* Admin-exported theme */\n';
+  if(b.gRed)c+=`:root { --brand-red: ${b.gRed}; }\n`;
+  if(b.gDark)c+=`.site-header, .footer-main { background: ${b.gDark} !important; }\n`;
+  dl('theme-override.css',c);toast('⬇️ 已下载 theme-override.css');
 }
-function exportAll() { exportJS(); setTimeout(exportCSS, 400); }
-function resetAll() {
-  if (!confirm('确定恢复原始数据吗？所有编辑将丢失！')) return;
-  localStorage.removeItem(LS_KEY);
-  localStorage.removeItem('nucsen_theme');
-  localStorage.removeItem('nucsen_admin_last');
-  location.reload();
-}
-function downloadFile(name, content) {
-  const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement('a');
-  a.href = url; a.download = name; a.click();
-  URL.revokeObjectURL(url);
-}
-function renderDiff() {
-  const keys = Object.keys(DB);
-  const changed = keys.filter(k => JSON.stringify(DB[k]) !== JSON.stringify(ORIG[k]));
-  const added = keys.filter(k => !ORIG[k]);
-  const removed = Object.keys(ORIG).filter(k => !DB[k]);
-  const preview = [];
-  if (changed.length) preview.push(`📝 已修改 ${changed.length} 个产品: ${changed.join(', ')}`);
-  if (added.length) preview.push(`➕ 新增 ${added.length} 个产品: ${added.join(', ')}`);
-  if (removed.length) preview.push(`🗑️ 删除 ${removed.length} 个产品: ${removed.join(', ')}`);
-  const theme = JSON.parse(localStorage.getItem('nucsen_theme') || '{}');
-  const themeCount = Object.keys(theme).length;
-  if (themeCount) preview.push(`🎨 装修设置: ${themeCount} 项已保存`);
-  document.getElementById('diffPreview').textContent = preview.length ? preview.join('\n') : '✓ 无变更（数据与原始版本一致）';
+function eCONTENT(){ dl('content-override.json',JSON.stringify(window.BUILD||{},null,2));toast('⬇️ 已下载 content-override.json') }
+function eALL(){ exportJS();setTimeout(eCSS,300);setTimeout(eCONTENT,600);toast('📦 全部导出完成'); }
+function resetAll(){ if(!confirm('恢复原始数据？所有编辑丢失！'))return;localStorage.removeItem(LS_P);localStorage.removeItem(LS_B);location.reload() }
+function dl(n,c){const b=new Blob([c],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.click();URL.revokeObjectURL(u)}
+function rDiff(){
+  const k=Object.keys(DB),ch=k.filter(x=>ORIG[x]&&JSON.stringify(DB[x])!==JSON.stringify(ORIG[x])),ad=k.filter(x=>!ORIG[x]),rm=Object.keys(ORIG).filter(x=>!DB[x]);
+  const prev=[];
+  if(ch.length)prev.push('📝 修改 '+ch.length+': '+ch.slice(0,10).join(',')+(ch.length>10?' ...':''));
+  if(ad.length)prev.push('➕ 新增 '+ad.length+': '+ad.slice(0,10).join(',')+(ad.length>10?' ...':''));
+  if(rm.length)prev.push('🗑 删除 '+rm.length+': '+rm.join(','));
+  const b=window.BUILD||{},bch=Object.keys(b).filter(x=>{const d={gRed:'#DC002F',gDark:'#2E3133'};return b[x]!==(d[x]!==undefined?d[x]:'')});
+  if(bch.length)prev.push('🎨 装修变更 '+bch.length+' 项');
+  document.getElementById('diff').textContent=prev.length?prev.join('\n'):'✓ 无变更';
 }
 
 /* ============ Toast ============ */
-function toast(msg) {
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  setTimeout(() => t.classList.remove('show'), 2000);
-}
+function toast(m){const t=document.getElementById('to');t.textContent=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),1800)}
 
 /* ============ 自动登录 ============ */
-window.addEventListener('load', () => {
-  if (localStorage.getItem('nucsen_admin_auth') === '1') {
-    document.getElementById('loginPage').style.display = 'none';
-    document.getElementById('adminApp').style.display = 'flex';
-    boot();
-  }
+window.addEventListener('load',()=>{
+  if(localStorage.getItem(LS_L)==='1'){document.getElementById('lp').style.display='none';document.getElementById('app').style.display='flex';boot()}
 });
 </script>
 </body>
