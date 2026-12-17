@@ -390,30 +390,35 @@ function doLogout(){localStorage.removeItem(LS_L);location.reload()}
 let DB={}, ORIG={}, EDIT_KEY=null, activeCat='all'; window.DB=DB;
 
 async function boot(){
-  // 1️⃣ 先拉 products-manifest.json（从 products.html 预提取）
+  // 1️⃣ 先拉 products-manifest.json（52 张卡片，每个都有唯一 uk key + 原始 m key）
   try{
     const mf=await fetch('assets/js/products-manifest.json?_t='+Date.now()).then(r=>r.json());
-    Object.keys(mf).forEach(k=>{
-      DB[k]={
-        title:mf[k].title||k, category:mf[k].category||'unknown', sku:k,
-        input:'', digits:'', img:mf[k].img||'', pdf:mf[k].pdf||'',
+    Object.keys(mf).forEach(uk=>{
+      const origKey=mf[uk].key||uk;
+      DB[uk]={
+        mkey: origKey,  // 原始产品型号（用于 product-data.js 合并 + product-detail 渲染）
+        title:mf[uk].title||uk, category:mf[uk].category||'unknown', sku:origKey,
+        input:'', digits:'', img:mf[uk].img||'', pdf:mf[uk].pdf||'',
         features:[], specs1:[], specs2:[], variants:[]
       };
     });
-    console.log('[boot] from manifest:',Object.keys(DB).length);
+    console.log('[boot] from manifest:',Object.keys(DB).length,'unique products');
   }catch(e){console.warn('manifest fetch fail',e)}
 
-  // 2️⃣ 再加载 product-data.js 覆盖深度字段（key 归一化：下划线→连字符）
+  // 2️⃣ 再加载 product-data.js 覆盖深度字段（按 mkey 匹配，支持下划线↔连字符归一化）
   try{
     await loadS('assets/js/product-data.js');
     if(window.NUCSEN_DB){
-      Object.keys(window.NUCSEN_DB).forEach(k=>{
-        // 尝试多个 key 变体匹配
-        const variants=[k, k.replace(/_/g,'-'), k.replace(/-/g,'_')];
-        const target=variants.find(v=>DB[v])||k;
-        DB[target]=Object.assign(DB[target]||{}, window.NUCSEN_DB[k]);
+      Object.keys(window.NUCSEN_DB).forEach(pk=>{
+        // 找所有 mkey 匹配此型号（考虑 key 变体）的 DB 条目
+        const variants=[pk, pk.replace(/_/g,'-'), pk.replace(/-/g,'_')];
+        Object.keys(DB).forEach(uk=>{
+          if(variants.includes(DB[uk].mkey)){
+            DB[uk]=Object.assign(DB[uk], window.NUCSEN_DB[pk]);
+          }
+        });
       });
-      console.log('[boot] merged product-data.js:',Object.keys(window.NUCSEN_DB).length,'→ DB now',Object.keys(DB).length);
+      console.log('[boot] merged product-data.js');
     }
   }catch(e){}
 

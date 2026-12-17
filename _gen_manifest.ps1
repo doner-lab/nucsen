@@ -1,35 +1,29 @@
 $enc=[System.Text.UTF8Encoding]::new($false)
 $hp=[System.IO.File]::ReadAllText("C:\Users\Administrator\Documents\Trae-CN\temp_20261216_01\products.html",$enc)
 $hp=$hp -replace '&amp;','&'
-
-$hrefRe=[regex]'href="(product-detail\.html\?m=([^&]+)&label=([^&]+)&pdf=([^&]*)&img=([^&]*)")'
-$ms=$hrefRe.Matches($hp)
-Write-Output "Raw matches: $($ms.Count)"
-
-$result = @{}
-foreach($m in $ms){
-  $key=$m.Groups[2].Value
-  $label=[System.Uri]::UnescapeDataString($m.Groups[3].Value)
-  $pdf=[System.Uri]::UnescapeDataString($m.Groups[4].Value)
-  $img=[System.Uri]::UnescapeDataString($m.Groups[5].Value)
-  if(-not $result.ContainsKey($key)){ $result[$key]=@{ title=$label; pdf=$pdf; img=$img; category='unknown' } }
-}
-Write-Output "Unique keys: $($result.Count)"
-
-# 找分类
-foreach($key in $result.Keys){
-  $idx=0; $last=-1
-  while(($i=$hp.IndexOf("m=$key&label=", $idx)) -ge 0){ $last=$i; $idx=$i+1 }
-  if($last -lt 0){ continue }
-  $ai=$hp.LastIndexOf('<article ', $last)
-  if($ai -ge 0){
-    $id=[regex]::Match($hp.Substring($ai,100),'id="(\w+)"').Groups[1].Value
-    if($id){ $result[$key]['category']=$id }
+$re=[regex]'<a class="prod-card" href="([^"]+)"'
+$anchors=$re.Matches($hp)
+$result=@{}
+foreach($a in $anchors){
+  $href=$a.Groups[1].Value; if(-not $href.Contains('product-detail.html')){continue}
+  $qs=$href.Split('?')[1]; $params=@{}
+  foreach($p in $qs.Split('&')){ $kv=$p.Split('=',2); if($kv.Count -ge 2){$params[$kv[0]]=$kv[1]} }
+  $uk=[System.Uri]::UnescapeDataString($params['uk']); if(-not $uk){continue}
+  $m=$params['m']; $idx=$a.Index; $ai=$hp.LastIndexOf('<article ',$idx)
+  $cat='unknown'; if($ai -ge 0){$cat=[regex]::Match($hp.Substring($ai,100),'id="(\w+)"').Groups[1].Value}
+  $result[$uk]=@{
+    key=$m
+    title=[System.Uri]::UnescapeDataString($params['label'])
+    pdf=[System.Uri]::UnescapeDataString($params['pdf'])
+    img=[System.Uri]::UnescapeDataString($params['img'])
+    category=$cat
   }
 }
-
 $json=$result | ConvertTo-Json -Depth 4
 [System.IO.File]::WriteAllText("C:\Users\Administrator\Documents\Trae-CN\temp_20261216_01\assets\js\products-manifest.json",$json,$enc)
-Write-Output "Saved assets/js/products-manifest.json"
-
-$result.GetEnumerator() | Group-Object {$_.Value.category} | Sort-Object Count -Descending | ForEach-Object { Write-Output "  $($_.Name): $($_.Count)" }
+Write-Output "52 unique keys in manifest."
+Write-Output "Sample:"
+$result.GetEnumerator() | Select-Object -First 5 | ForEach-Object {Write-Output "  $($_.Key) → m=$($_.Value.key) cat=$($_.Value.category)"}
+Write-Output ""
+Write-Output "Last 3:"
+$result.GetEnumerator() | Select-Object -Last 3 | ForEach-Object {Write-Output "  $($_.Key) → m=$($_.Value.key) cat=$($_.Value.category)"}
