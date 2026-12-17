@@ -631,10 +631,10 @@ body.is-mega-open::before {
 .prod-layout > aside {
   position: fixed;
   left: 0;
-  top: 68px;                    /* right below header */
+  top: 105px;                   /* ← exactly below 105px-tall header */
   width: 260px;
-  height: calc(100vh - 68px);   /* fill remaining viewport */
-  z-index: 60;                  /* above content, below header */
+  height: calc(100vh - 105px);
+  z-index: 40;                  /* below header z-index:50 */
 }
 .prod-sidebar {
   width: 100%;
@@ -645,7 +645,6 @@ body.is-mega-open::before {
   background: #fff;
   scrollbar-width: thin;
   list-style: none;
-  padding-top: 8px;              /* breathing room so first item isn't cut */
 }
 
 /* Push RIGHT content area to the RIGHT of fixed sidebar */
