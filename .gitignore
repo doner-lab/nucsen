@@ -40,3 +40,5 @@ install-git-and-init.ps1
 
 # Recycle bin of extracted files
 .git_recycle/
+_tmp/
+.trae-html-share-packages/
