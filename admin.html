@@ -672,64 +672,80 @@ function log(msg,color){
   el.appendChild(p); el.scrollTop=el.scrollHeight;
 }
 
-// 生成 3 个最终文件内容
-function genProductDataJS(){
+// 生成 3 个最终文件内容 — 安全版本：不破坏现有文件其他部分
+function genProductDataJS(existingContent){
+  // 只替换 window.NUCSEN_DB = { ... }; 这个块，保留原始文件的其他部分（MODEL_DB + 动态渲染 IIFE）
   const keys=Object.keys(DB).sort();
-  const out=['/* Nucsen product-data.js — exported from Admin v2 */','// Generated: '+new Date().toISOString(),'window.NUCSEN_DB = {'];
+  const dbLines=['window.NUCSEN_DB = {'];
   keys.forEach((k,i)=>{
-    const p=DB[k]; out.push(`  ${JSON.stringify(k)}: {`);
-    ['mkey','title','subtitle','sku','category','input','digits','alarms','retrans','comm','cutout','img','pdf'].forEach(f=>{if(p[f]!==undefined&&p[f]!=='')out.push(`    ${f}: ${JSON.stringify(p[f])},`)});
-    out.push(`    features: ${JSON.stringify(p.features||[])},`);
-    out.push(`    specs1: ${JSON.stringify(p.specs1||[])},`);
-    out.push(`    specs2: ${JSON.stringify(p.specs2||[])},`);
-    out.push(`    variants: ${JSON.stringify(p.variants||[])}`);
-    out.push(`  }${i<keys.length-1?',':''}`);
+    const p=DB[k]; dbLines.push(`  ${JSON.stringify(k)}: {`);
+    ['mkey','title','subtitle','sku','category','input','digits','alarms','retrans','comm','cutout','img','pdf'].forEach(f=>{if(p[f]!==undefined&&p[f]!=='')dbLines.push(`    ${f}: ${JSON.stringify(p[f])},`)});
+    dbLines.push(`    features: ${JSON.stringify(p.features||[])},`);
+    dbLines.push(`    specs1: ${JSON.stringify(p.specs1||[])},`);
+    dbLines.push(`    specs2: ${JSON.stringify(p.specs2||[])},`);
+    dbLines.push(`    variants: ${JSON.stringify(p.variants||[])}`);
+    dbLines.push(`  }${i<keys.length-1?',':''}`);
   });
-  out.push('};');
-  return out.join('\n');
+  dbLines.push('};');
+  const newDB=dbLines.join('\n');
+
+  if(!existingContent){
+    // 降级：没有现有文件就全量生成（首次发布）
+    return '/* Nucsen product-data.js — admin export '+new Date().toISOString()+' */\n'+newDB;
+  }
+  // 用 regex 替换旧 DB 块 — 精确匹配 window.NUCSEN_DB = { ... };
+  const re=/window\.NUCSEN_DB = \{[\s\S]*?\n\s*\};/;
+  if(re.test(existingContent)){
+    return existingContent.replace(re, newDB);
+  }
+  // 没找到 — 追加到文件末尾
+  return existingContent+'\n\n/* admin appended DB */\n'+newDB;
 }
 function genContentOverrideJS(){
   const b=window.BUILD||{};
-  return '/* content-override.js — runtime page decorator */\n'+
+  // 安全取默认值，防止 undefined 报错
+  const def={s1v:'',s2v:'',s3v:'',s4v:'',s1l:'',s2l:'',s3l:'',s4l:''};
+  const o=Object.assign({}, def, b);
+  // 主题 CSS 动态注入 style tag（不覆盖 style.css）
+  let themeCss='';
+  if(o.gRed)themeCss+=`--brand-red: ${o.gRed};`;
+  if(o.gDark)themeCss+=`.site-header, .site-footer { background: ${o.gDark} !important; }`;
+  return '/* content-override.js — runtime decorator (safe version) */\n'+
     '// Generated: '+new Date().toISOString()+'\n'+
-    'window.NUCSEN_OVERRIDE = '+JSON.stringify(b,null,2)+';\n'+
     '(function(){\n'+
-    '  var o=window.NUCSEN_OVERRIDE; if(!o)return;\n'+
-    '  function q(s){return document.querySelector(s)}\n'+
-    '  // 主题变量\n'+
-    '  if(o.gRed){document.documentElement.style.setProperty("--brand-red",o.gRed)}\n'+
-    '  // 品牌 Logo\n'+
-    '  if(o.gLogo){document.querySelectorAll(".logo-text, .site-header .font-extrabold, footer .font-extrabold").forEach(function(el){el.textContent=o.gLogo})}\n'+
-    '  // 首页 Hero\n'+
-    '  if(o.hTitle){var h=q(".hero-title h1")||q("h1");if(h)h.innerHTML=o.hTitle}\n'+
-    '  if(o.hSub){var s=q(".hero-sub, .hero p.text-lg");if(s)s.textContent=o.hSub}\n'+
-    '  if(o.hCta){var c=q(".hero .btn-primary, .hero a.btn");if(c)c.textContent=o.hCta}\n'+
-    '  // Stats 数字\n'+
-    '  ["s1v","s2v","s3v","s4v"].forEach(function(k,i){var v=o[k];if(v){var n=document.querySelectorAll(".stat-num, [data-stat]");if(n[i])n[i].textContent=v}})\n'+
-    '  ["s1l","s2l","s3l","s4l"].forEach(function(k,i){var v=o[k];if(v){var n=document.querySelectorAll(".stat-label");if(n[i])n[i].textContent=v}})\n'+
-    '  // 导航文字\n'+
-    '  if(o.nProducts){var np=document.querySelectorAll(".nav-item")[0];if(np)np.firstChild.textContent=o.nProducts}\n'+
-    '  if(o.nAbout){var na=document.querySelectorAll(".nav-item").forEach(function(x){if(x.textContent.match(/About|关于/))x.firstChild.textContent=o.nAbout})}\n'+
-    '  // 页脚\n'+
-    '  if(o.ftCo){var fc=q("footer .footer-company, .site-footer p");if(fc)fc.textContent=o.ftCo}\n'+
-    '  if(o.ftYr){document.title=document.title.replace(/\\d{4}/,o.ftYr)}\n'+
+    '  var B='+JSON.stringify(b)+'; if(!B)return;\n'+
+    '  function q(s){try{return document.querySelector(s)}catch(e){return null}}\n'+
+    '  function qa(s){try{return document.querySelectorAll(s)}catch(e){return []}}\n'+
+    (themeCss?'  // Theme\n  var s=document.createElement("style"); s.textContent='+JSON.stringify(themeCss)+'; document.head.appendChild(s);\n':'')+
+    '  // Hero\n'+
+    (o.hTitle?'  var h=q(".hero-title h1")||q(".hero h1"); if(h) h.innerHTML='+JSON.stringify(o.hTitle)+';\n':'')+
+    (o.hSub?'  var hs=q(".hero-sub")||q(".hero p.text-lg"); if(hs) hs.textContent='+JSON.stringify(o.hSub)+';\n':'')+
+    (o.hCta?'  var hc=q(".hero .btn-primary"); if(hc) hc.textContent='+JSON.stringify(o.hCta)+';\n':'')+
+    '  // Stats\n'+
+    '  var statNums=qa(".stat-num, [data-stat]");\n'+
+    '  var statLabels=qa(".stat-label");\n'+
+    '  var stats=['+JSON.stringify([[o.s1v,o.s1l],[o.s2v,o.s2l],[o.s3v,o.s3l],[o.s4v,o.s4l]])+'];\n'+
+    '  stats.forEach(function(s,i){ if(s[0]&&statNums[i])statNums[i].textContent=s[0]; if(s[1]&&statLabels[i])statLabels[i].textContent=s[1] });\n'+
+    '  // Footer\n'+
+    (o.ftYr?'  document.title=document.title.replace(/\\d{4}/,'+JSON.stringify(o.ftYr)+');\n':'')+
     '})();\n';
 }
 function genStyleOverrideCSS(){
-  const b=window.BUILD||{}; let c='/* Admin-exported theme */\n';
-  if(b.gRed)c+=`:root { --brand-red: ${b.gRed}; }\n`;
-  if(b.gDark)c+=`.site-header, .site-footer { background: ${b.gDark} !important; }\n`;
-  return c;
+  // 不再覆盖 style.css！主题 CSS 已移到 content-override.js 动态注入
+  return '';
 }
 
-// GitHub API: 读文件拿 sha → 写新内容
+// GitHub API: 读文件拿 sha + content (可 base64 decode)
 async function ghGetFile(owner,repo,path,token){
   const r=await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${encodeURIComponent(path)}`,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
-  if(r.status===404)return {exists:false, sha:null};
+  if(r.status===404)return {exists:false, sha:null, content:null};
   if(!r.ok)throw new Error('GET '+path+': '+r.status+' '+(await r.text()).slice(0,200));
   const data=await r.json();
-  // data 是对象 {sha:"abc123", content:"...", ...}；如果是目录则是数组（这种情况不会发生）
-  return {exists:true, sha:data.sha||null};
+  let decoded=null;
+  if(data.content && data.encoding==='base64'){
+    try{ decoded=atob(data.content.replace(/\n/g,'')); }catch(e){}
+  }
+  return {exists:true, sha:data.sha||null, content:decoded};
 }
 async function ghPutFile(owner,repo,path,token,content,sha,msg){
   const body={message:msg, content:btoa(unescape(encodeURIComponent(content)))};
@@ -747,21 +763,33 @@ async function autoPublish(){
   document.getElementById('publishLog').innerHTML='';
   const started=new Date();
 
-  // 要发布的 3 个文件
+  // 只发 2 个文件（永远不覆盖 style.css！主题 CSS 通过 content-override.js 动态注入）
+  // product-data.js: 读现有文件 → 只替换 NUCSEN_DB 块 → 保留其他全部
+  // content-override.js: 独立文件，全量覆盖 OK
   const files=[
-    {path:'assets/js/product-data.js', content:genProductDataJS(), msg:'admin: 更新产品数据 ('+Object.keys(DB).length+' 个)'},
-    {path:'assets/js/content-override.js', content:genContentOverrideJS(), msg:'admin: 页面装修/主题'},
-    {path:'assets/css/style.css', content:'/* === Admin Theme Override (appended) === */\n'+genStyleOverrideCSS(), msg:'admin: 主题 CSS 追加'}
+    {
+      path:'assets/js/product-data.js',
+      getContent: async function(gh){
+        const existing=await ghGetFile(c.owner,c.repo,this.path,c.token);
+        return genProductDataJS(existing.content);
+      },
+      msg:'admin: 更新产品数据 ('+Object.keys(DB).length+' 个)'
+    },
+    {
+      path:'assets/js/content-override.js',
+      getContent: async function(){ return genContentOverrideJS(); },
+      msg:'admin: 页面装修/主题'
+    }
   ];
-  // 额外：把 content-override.js 引用加到所有页面？不，content-override.js 自己会检查 DOM
 
   let ok=0; let fail=0;
   for(const f of files){
     try{
       log('📄 处理 '+f.path+'...','#93c5fd');
       const existing=await ghGetFile(c.owner,c.repo,f.path,c.token);
-      const res=await ghPutFile(c.owner,c.repo,f.path,c.token,f.content, existing.exists?existing.sha:null, f.msg);
-      log('  ✓ '+f.path+' → '+res.commit.sha.slice(0,7),'#86efac');
+      const content=await f.getContent(existing);
+      const res=await ghPutFile(c.owner,c.repo,f.path,c.token,content, existing.exists?existing.sha:null, f.msg);
+      log('  ✓ '+f.path+' → '+res.commit.sha.slice(0,7)+' ('+content.length+' chars)','#86efac');
       ok++;
     }catch(e){
       log('  ✗ '+f.path+' → '+e.message,'#fca5a5');
