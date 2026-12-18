@@ -595,12 +595,24 @@ function delP(){
 
 /* ============ 装修自动保存 ============ */
 function sv(){
-  const el=document.querySelectorAll('#b-global .fi, #b-global input[type=color], #b-home .fi, #b-about .fi, #b-contact .fi, #b-download .fi, #b-products .fi, #b-detail .fi, #b-nav .fi, #b-footer .fi');
+  // 安全收集所有装修表单字段 — 多选择器确保不遗漏
+  const allIds=['gRed','gDark','gLogo','gHost',
+    'hTitle','hSub','hCta','s1v','s1l','s2v','s2l','s3v','s3l','s4v','s4l',
+    'aTitle','aBody','f1','f2','f3',
+    'cCo','cMail','cTel','cFax','cAddr','cOk',
+    'dTitle','dSub',
+    'nav_vi','nav_power','nav_temp','nav_press','nav_flow','nav_counter',
+    'nav_iso','nav_comm','nav_resist','nav_loadcell','nav_display','nav_sensor',
+    'pTitle','pSub',
+    'dWarranty','dOrigin','dQuote','dPdfBtn','v1','v2','v3',
+    'nProducts','nSolutions','nDownloads','nSupport','nAbout','nContact','seoHost',
+    'ftCo','ftBr','ftYr','ftCn'];
   const data={};
-  el.forEach(e=>{ if(e.id) data[e.id]=e.value });
-  window.BUILD=Object.assign({},data);
+  allIds.forEach(id=>{ const el=document.getElementById(id); if(el){ data[id]=el.value } });
+  // 永远和 defaults + 现有值 合并 — 避免漏字段
+  window.BUILD=Object.assign({}, window.BUILD||{}, data);
   localStorage.setItem(LS_B,JSON.stringify(window.BUILD));
-  toast('✓ 已保存装修设置');
+  toast('✓ 已保存装修设置 ('+Object.keys(data).length+' 项)');
 }
 
 /* ============ 发布导出 ============ */
