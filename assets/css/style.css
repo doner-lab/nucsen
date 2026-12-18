@@ -438,34 +438,19 @@ body {
   gap: 12px 24px;
   justify-content: space-between;
 }
-.footer-social-wrap { display: flex; gap: 10px; flex-wrap: wrap; }
+.footer-social-wrap { display: flex; gap: 14px; flex-wrap: wrap; }
 .footer-social {
-  width: 36px; height: 36px;
-  border-radius: 50%;
-  background: rgba(255,255,255,.08);
+  width: 28px; height: 28px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: background .2s, transform .2s;
+  transition: transform .2s, opacity .2s;
+  background: transparent !important;
+  border-radius: 0;
 }
-.footer-social svg { display: block; transition: fill .2s; }
-.footer-social:hover { transform: translateY(-2px); }
-/* Brand-color hover fills */
-.footer-social.fs-linkedin:hover { background: #0A66C2; }
-.footer-social.fs-linkedin:hover svg path { fill: #fff; }
-.footer-social.fs-facebook:hover { background: #1877F2; }
-.footer-social.fs-facebook:hover svg path { fill: #fff; }
-.footer-social.fs-whatsapp:hover { background: #25D366; }
-.footer-social.fs-whatsapp:hover svg path { fill: #fff; }
-.footer-social.fs-youtube:hover { background: #FF0000; }
-.footer-social.fs-youtube:hover svg path { fill: #fff; }
-.footer-social.fs-tiktok:hover { background: #fff; }
-.footer-social.fs-tiktok:hover svg path { fill: #000; }
-.footer-social.fs-instagram:hover {
-  background: linear-gradient(135deg,#F58529 0%,#DD2A7B 50%,#8134AF 100%);
-}
-.footer-social.fs-instagram:hover svg path { fill: #fff; stop-color: #fff; }
-.footer-social.fs-instagram:hover svg stop { stop-color: #fff; }
+.footer-social svg { display: block; width: 24px; height: 24px; }
+.footer-social:hover { transform: scale(1.2); }
+.footer-social:hover svg path { opacity: .85; }
 
 /* ============ PRODUCT HERO (sub-pages) ============ */
 .page-hero {
