@@ -179,3 +179,20 @@ if (slides.length > 1) {
     }
   }
 })();
+
+/* ============ Footer runtime loader ============
+   全站 footer 统一从 footer-partial.html 加载。
+   以后只需改 assets/js/footer-partial.html 这一个文件，
+   所有页面下次加载自动同步。
+   JS 关闭或 fetch 失败时，保留 HTML 里写死的 footer 作为 fallback。 */
+(function () {
+  var url = 'assets/js/footer-partial.html';
+  fetch(url)
+    .then(function (r) { return r.ok ? r.text() : ''; })
+    .then(function (html) {
+      if (!html) return;
+      var existing = document.querySelector('footer.site-footer');
+      if (existing) { existing.outerHTML = html; }
+    })
+    .catch(function () { /* silent fallback */ });
+})();
