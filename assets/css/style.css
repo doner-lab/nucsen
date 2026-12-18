@@ -438,17 +438,19 @@ body {
   gap: 12px 24px;
   justify-content: space-between;
 }
-.footer-social { display: flex; gap: 10px; }
-.footer-social a {
-  width: 32px; height: 32px;
+.footer-social-wrap { display: flex; gap: 10px; flex-wrap: wrap; }
+.footer-social {
+  width: 36px; height: 36px;
   border-radius: 50%;
   background: rgba(255,255,255,.08);
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  font-size: 14px;
+  color: rgba(255,255,255,.75);
+  transition: background .2s, color .2s, transform .2s;
 }
-.footer-social a:hover { background: var(--brand-red); color: #fff; }
+.footer-social:hover { background: var(--brand-red,#E60012); color: #fff; transform: translateY(-2px); }
+.footer-social svg { display: block; }
 
 /* ============ PRODUCT HERO (sub-pages) ============ */
 .page-hero {
