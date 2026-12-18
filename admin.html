@@ -264,35 +264,54 @@ With over 30 years of R&amp;D experience and a factory equipped with SMT product
 
       <!-- 发布 -->
       <div id="p-pub" class="ac">
+        <!-- 🚀 一键自动发布（GitHub Pages） -->
+        <div class="sc" style="border-left:4px solid #22c55e">
+          <div class="font-bold text-lg mb-2">🚀 一键自动发布到 GitHub Pages</div>
+          <div class="text-sm text-gray-600 mb-4">
+            配置一次 GitHub Token 后，点击发布 → 自动写入仓库 → Pages 1 分钟生效 ✅
+          </div>
+
+          <div class="grid grid-cols-2 gap-3 mb-4">
+            <div class="fr"><label class="fl">仓库 Owner</label><input id="gOwner" class="fi" placeholder="doner-lab" value="doner-lab"></div>
+            <div class="fr"><label class="fl">仓库 Name</label><input id="gRepo" class="fi" placeholder="nucsen" value="nucsen"></div>
+          </div>
+          <div class="fr mb-4"><label class="fl">GitHub Personal Access Token（需要 repo 权限）</label>
+            <div class="flex gap-2">
+              <input id="gToken" class="fi flex-1" type="password" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" value="">
+              <button class="btn btn-s btn-sm" onclick="saveToken()">💾 保存</button>
+              <button class="btn btn-d btn-sm" onclick="clearToken()">🗑</button>
+            </div>
+            <div class="text-xs text-gray-400 mt-1">
+              Token 仅存浏览器 localStorage，不会上传任何服务器。创建：GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic) → Generate new token（勾选 repo）
+            </div>
+          </div>
+
+          <div class="flex gap-3 flex-wrap items-center">
+            <button id="btnPublish" class="btn btn-p" style="background:#22c55e" onclick="autoPublish()">🚀 一键发布到 GitHub Pages</button>
+            <button class="btn btn-s" onclick="testToken()">🔍 测试 Token</button>
+            <span id="publishStatus" class="text-xs text-gray-500"></span>
+          </div>
+          <div id="publishLog" class="mt-3 text-xs bg-gray-900 text-green-400 rounded p-3 font-mono" style="max-height:200px;overflow-y:auto;display:none"></div>
+        </div>
+
+        <!-- 📤 手动导出（备选） -->
         <div class="sc">
-          <div class="font-bold text-lg mb-2">📤 发布变更到网站</div>
+          <div class="font-bold text-lg mb-2">📤 手动导出（备选方案）</div>
           <div class="text-sm text-gray-600 mb-4">
             点击「导出」下载修改后的文件，覆盖 GitHub 仓库对应位置 push 即可。
-            <br>主要覆盖：<code>assets/js/product-data.js</code> · 全局装修合并到 <code>assets/css/style.css</code>
           </div>
           <div class="flex gap-3 flex-wrap">
-            <button class="btn btn-p" onclick="eJS()">⬇️ 导出 product-data.js（104 产品）</button>
-            <button class="btn btn-s" onclick="eCSS()">⬇️ 导出 style.css 片段（主题）</button>
-            <button class="btn btn-s" onclick="eCONTENT()">⬇️ 导出 content-override.json（装修）</button>
-            <button class="btn btn-s" onclick="eALL()">📦 全部打包导出（ZIP-like）</button>
+            <button class="btn btn-p" onclick="eJS()">⬇️ 导出 product-data.js</button>
+            <button class="btn btn-s" onclick="eCSS()">⬇️ 导出 style.css 片段</button>
+            <button class="btn btn-s" onclick="eCONTENT()">⬇️ 导出 content-override.json</button>
+            <button class="btn btn-s" onclick="eALL()">📦 全部打包导出</button>
             <button class="btn btn-d" onclick="resetAll()">↺ 恢复原始数据</button>
           </div>
         </div>
+
         <div class="sc">
           <div class="font-bold mb-2">本次变更预览</div>
           <div id="diff" class="text-xs text-gray-600 bg-gray-50 rounded p-4" style="max-height:300px;overflow-y:auto">加载中…</div>
-        </div>
-        <div class="sc">
-          <div class="font-bold mb-2">📖 手动发布步骤</div>
-          <ol class="text-sm text-gray-700 space-y-2 list-decimal pl-5">
-            <li>点击「📦 全部打包导出」下载所有变更文件</li>
-            <li>解压后覆盖 GitHub 仓库对应位置：<br>
-              <code>assets/js/product-data.js</code> ← 产品数据<br>
-              <code>assets/css/style.css</code> ← 追加主题变量（或用 content-override.json 配合 admin-apply.js 自动替换）
-            </li>
-            <li>git add . && git commit -m "admin export: product updates + theme" && git push</li>
-            <li>等待 1 分钟 GitHub Pages 生效 → Ctrl+Shift+R 硬刷新网站 ✅</li>
-          </ol>
         </div>
       </div>
 
@@ -609,6 +628,159 @@ function eCSS(){
 function eCONTENT(){ dl('content-override.json',JSON.stringify(window.BUILD||{},null,2));toast('⬇️ 已下载 content-override.json') }
 function eALL(){ exportJS();setTimeout(eCSS,300);setTimeout(eCONTENT,600);toast('📦 全部导出完成'); }
 function resetAll(){ if(!confirm('恢复原始数据？所有编辑丢失！'))return;localStorage.removeItem(LS_P);localStorage.removeItem(LS_B);location.reload() }
+
+/* ============ 🚀 GitHub 自动发布 ============ */
+const LS_GH='nucsen_gh_v1';
+// 启动时加载 token/owner/repo
+window.addEventListener('DOMContentLoaded',()=>{
+  const saved=localStorage.getItem(LS_GH);
+  if(saved){ try{
+    const s=JSON.parse(saved);
+    if(s.owner)document.getElementById('gOwner').value=s.owner;
+    if(s.repo)document.getElementById('gRepo').value=s.repo;
+    if(s.token)document.getElementById('gToken').value=s.token;
+  }catch(e){} }
+});
+function saveToken(){
+  const d={
+    owner:document.getElementById('gOwner').value.trim()||'doner-lab',
+    repo:document.getElementById('gRepo').value.trim()||'nucsen',
+    token:document.getElementById('gToken').value.trim()
+  };
+  localStorage.setItem(LS_GH,JSON.stringify(d));
+  toast('✓ GitHub 配置已保存');
+}
+function clearToken(){ localStorage.removeItem(LS_GH); document.getElementById('gToken').value=''; toast('🗑 Token 已清除') }
+function ghCfg(){ return JSON.parse(localStorage.getItem(LS_GH)||'{"owner":"doner-lab","repo":"nucsen","token":""}') }
+
+async function testToken(){
+  const c=ghCfg(); if(!c.token){alert('请先填写并保存 Token');return}
+  log('🔍 测试 Token...','blue');
+  try{
+    const r=await fetch(`https://api.github.com/repos/${c.owner}/${c.repo}`,{headers:{Authorization:'Bearer '+c.token,Accept:'application/vnd.github+json'}});
+    if(r.ok){const d=await r.json(); log('✓ Token OK — 仓库存在: '+d.full_name+' ('+d.default_branch+')','green'); toast('✓ Token OK')}
+    else{log('✗ Token 无效: '+r.status+' '+(await r.text()).slice(0,100),'red'); toast('✗ Token 无效')}
+  }catch(e){log('✗ 网络错误: '+e.message,'red')}
+}
+
+function log(msg,color){
+  const el=document.getElementById('publishLog');
+  el.style.display='block';
+  const p=document.createElement('div');
+  p.style.color=color||'#a3e635';
+  p.textContent='['+new Date().toLocaleTimeString()+'] '+msg;
+  el.appendChild(p); el.scrollTop=el.scrollHeight;
+}
+
+// 生成 3 个最终文件内容
+function genProductDataJS(){
+  const keys=Object.keys(DB).sort();
+  const out=['/* Nucsen product-data.js — exported from Admin v2 */','// Generated: '+new Date().toISOString(),'window.NUCSEN_DB = {'];
+  keys.forEach((k,i)=>{
+    const p=DB[k]; out.push(`  ${k}: {`);
+    ['mkey','title','subtitle','sku','category','input','digits','alarms','retrans','comm','cutout','img','pdf'].forEach(f=>{if(p[f]!==undefined&&p[f]!=='')out.push(`    ${f}: ${JSON.stringify(p[f])},`)});
+    out.push(`    features: ${JSON.stringify(p.features||[])},`);
+    out.push(`    specs1: ${JSON.stringify(p.specs1||[])},`);
+    out.push(`    specs2: ${JSON.stringify(p.specs2||[])},`);
+    out.push(`    variants: ${JSON.stringify(p.variants||[])}`);
+    out.push(`  }${i<keys.length-1?',':''}`);
+  });
+  out.push('};');
+  return out.join('\n');
+}
+function genContentOverrideJS(){
+  const b=window.BUILD||{};
+  return '/* content-override.js — runtime page decorator */\n'+
+    '// Generated: '+new Date().toISOString()+'\n'+
+    'window.NUCSEN_OVERRIDE = '+JSON.stringify(b,null,2)+';\n'+
+    '(function(){\n'+
+    '  var o=window.NUCSEN_OVERRIDE; if(!o)return;\n'+
+    '  function q(s){return document.querySelector(s)}\n'+
+    '  // 主题变量\n'+
+    '  if(o.gRed){document.documentElement.style.setProperty("--brand-red",o.gRed)}\n'+
+    '  // 品牌 Logo\n'+
+    '  if(o.gLogo){document.querySelectorAll(".logo-text, .site-header .font-extrabold, footer .font-extrabold").forEach(function(el){el.textContent=o.gLogo})}\n'+
+    '  // 首页 Hero\n'+
+    '  if(o.hTitle){var h=q(".hero-title h1")||q("h1");if(h)h.innerHTML=o.hTitle}\n'+
+    '  if(o.hSub){var s=q(".hero-sub, .hero p.text-lg");if(s)s.textContent=o.hSub}\n'+
+    '  if(o.hCta){var c=q(".hero .btn-primary, .hero a.btn");if(c)c.textContent=o.hCta}\n'+
+    '  // Stats 数字\n'+
+    '  ["s1v","s2v","s3v","s4v"].forEach(function(k,i){var v=o[k];if(v){var n=document.querySelectorAll(".stat-num, [data-stat]");if(n[i])n[i].textContent=v}})\n'+
+    '  ["s1l","s2l","s3l","s4l"].forEach(function(k,i){var v=o[k];if(v){var n=document.querySelectorAll(".stat-label");if(n[i])n[i].textContent=v}})\n'+
+    '  // 导航文字\n'+
+    '  if(o.nProducts){var np=document.querySelectorAll(".nav-item")[0];if(np)np.firstChild.textContent=o.nProducts}\n'+
+    '  if(o.nAbout){var na=document.querySelectorAll(".nav-item").forEach(function(x){if(x.textContent.match(/About|关于/))x.firstChild.textContent=o.nAbout})}\n'+
+    '  // 页脚\n'+
+    '  if(o.ftCo){var fc=q("footer .footer-company, .site-footer p");if(fc)fc.textContent=o.ftCo}\n'+
+    '  if(o.ftYr){document.title=document.title.replace(/\\d{4}/,o.ftYr)}\n'+
+    '})();\n';
+}
+function genStyleOverrideCSS(){
+  const b=window.BUILD||{}; let c='/* Admin-exported theme */\n';
+  if(b.gRed)c+=`:root { --brand-red: ${b.gRed}; }\n`;
+  if(b.gDark)c+=`.site-header, .site-footer { background: ${b.gDark} !important; }\n`;
+  return c;
+}
+
+// GitHub API: 读文件拿 sha → 写新内容
+async function ghGetFile(owner,repo,path,token){
+  const r=await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${encodeURIComponent(path)}`,{headers:{Authorization:'Bearer '+token,Accept:'application/vnd.github+json'}});
+  if(r.status===404)return {exists:false};
+  if(!r.ok)throw new Error('GET '+path+': '+r.status+' '+(await r.text()).slice(0,200));
+  return await r.json();
+}
+async function ghPutFile(owner,repo,path,token,content,sha,msg){
+  const body={message:msg, content:btoa(unescape(encodeURIComponent(content)))};
+  if(sha)body.sha=sha;
+  const r=await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${encodeURIComponent(path)}`,{method:'PUT',headers:{Authorization:'Bearer '+token,'Content-Type':'application/json',Accept:'application/vnd.github+json'},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error('PUT '+path+': '+r.status+' '+(await r.text()).slice(0,300));
+  return await r.json();
+}
+
+async function autoPublish(){
+  const c=ghCfg();
+  if(!c.token){alert('请先填写 GitHub Token 并点"💾 保存"');return}
+  const btn=document.getElementById('btnPublish'); btn.disabled=true; btn.textContent='⏳ 发布中...';
+  document.getElementById('publishLog').style.display='block';
+  document.getElementById('publishLog').innerHTML='';
+  const started=new Date();
+
+  // 要发布的 3 个文件
+  const files=[
+    {path:'assets/js/product-data.js', content:genProductDataJS(), msg:'admin: 更新产品数据 ('+Object.keys(DB).length+' 个)'},
+    {path:'assets/js/content-override.js', content:genContentOverrideJS(), msg:'admin: 页面装修/主题'},
+    {path:'assets/css/style.css', content:'/* === Admin Theme Override (appended) === */\n'+genStyleOverrideCSS(), msg:'admin: 主题 CSS 追加'}
+  ];
+  // 额外：把 content-override.js 引用加到所有页面？不，content-override.js 自己会检查 DOM
+
+  let ok=0; let fail=0;
+  for(const f of files){
+    try{
+      log('📄 处理 '+f.path+'...','#93c5fd');
+      const existing=await ghGetFile(c.owner,c.repo,f.path,c.token);
+      const res=await ghPutFile(c.owner,c.repo,f.path,c.token,f.content, existing.exists?existing.sha:null, f.msg);
+      log('  ✓ '+f.path+' → '+res.commit.sha.slice(0,7),'#86efac');
+      ok++;
+    }catch(e){
+      log('  ✗ '+f.path+' → '+e.message,'#fca5a5');
+      fail++;
+    }
+  }
+
+  const sec=Math.round((new Date()-started)/1000);
+  log('','white');
+  if(fail===0){
+    log('🎉 全部发布成功！'+ok+' 个文件, '+sec+'s','#22c55e');
+    log('⏳ GitHub Pages 通常 30-60s 生效 → Ctrl+Shift+R 刷新网站','#e5e7eb');
+    document.getElementById('publishStatus').textContent='✓ 发布成功 · '+sec+'s';
+    toast('🎉 发布成功！等待 Pages 生效');
+  }else{
+    log('⚠️ '+ok+' 成功, '+fail+' 失败','#fbbf24');
+    document.getElementById('publishStatus').textContent='⚠️ '+ok+' 成功 / '+fail+' 失败';
+    toast('⚠️ 部分文件发布失败');
+  }
+  btn.disabled=false; btn.textContent='🚀 一键发布到 GitHub Pages';
+}
 function dl(n,c){const b=new Blob([c],{type:'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=n;a.click();URL.revokeObjectURL(u)}
 function rDiff(){
   const k=Object.keys(DB),ch=k.filter(x=>ORIG[x]&&JSON.stringify(DB[x])!==JSON.stringify(ORIG[x])),ad=k.filter(x=>!ORIG[x]),rm=Object.keys(ORIG).filter(x=>!DB[x]);
