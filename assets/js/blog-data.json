@@ -1,0 +1,136 @@
+{
+  "categories": [
+    {"id":"machine-building","label":"Machine Building","color":"#3B82F6"},
+    {"id":"steel-mills","label":"Steel Mills","color":"#DC2626"},
+    {"id":"power-generation","label":"Power Generation","color":"#F59E0B"},
+    {"id":"water-treatment","label":"Water Treatment","color":"#06B6D4"},
+    {"id":"petrochemical","label":"Petrochemical","color":"#8B5CF6"},
+    {"id":"semiconductor","label":"Semiconductor","color":"#10B981"},
+    {"id":"food-pharma","label":"Food / Pharma","color":"#EC4899"},
+    {"id":"metal-processing","label":"Metal Processing","color":"#6366F1"},
+    {"id":"battery-testing","label":"Battery Testing","color":"#22C55E"},
+    {"id":"mining","label":"Mining & Heavy Eq.","color":"#78350F"}
+  ],
+  "posts": [
+    {
+      "id":"mb-cnc-precision-001","category":"machine-building","title":"Achieving Micron Precision in CNC Machine Control with Dual-Channel V/I Meters","date":"2025-01-12","tags":["CNC","Precision","AM5H-A"],
+      "excerpt":"How a Taiwanese toolmaker reduced servo positioning variation from 12μm to 3μm by replacing analog panel meters with AM5H-A dual-channel indicators with MODBUS feedback.",
+      "cover":"https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=800&q=70",
+      "content":"<h2>The Challenge</h2><p>A leading CNC toolmaker in Taichung was facing a persistent issue: even with closed-loop servo control, positioning variation on its 5-axis machines crept to ±12μm under high-volume production. Quality engineers traced the root cause to inaccurate feedback from aging analog panel meters monitoring spindle current and servo drive output.</p><h2>The Solution</h2><p>The engineering team installed 18 units of <strong>AM5H-A dual-channel indicators</strong> on each machine — six per axis, measuring both voltage and current simultaneously. Each unit communicates over MODBUS RTU at 200ms intervals back to the machine's PLC.</p><h2>Results</h2><ul><li>Positioning variation reduced: <strong>±12μm → ±3μm</strong></li><li>Scrap rate dropped: <strong>4.2% → 0.8%</strong></li><li>Annual savings from reduced scrap: <strong>$187,000</strong></li></ul>"
+    },
+    {
+      "id":"mb-pick-place-002","category":"machine-building","title":"Retrofitting a 2018 SMT Line with Modern Multi-Function Indicators","date":"2024-12-02","tags":["SMT","Retrofit","APM"],
+      "excerpt":"A Shenzhen EMS provider upgraded a Samsung SM481 pick-and-place line with APM multi-function power meters — gaining three-phase energy data without replacing the controller.",
+      "cover":"https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=800&q=70",
+      "content":"<h2>Background</h2><p>Shenzhen-based EMS provider Topaz Manufacturing operates 12 SMT lines. Its 2018-vintage Samsung SM481 lines lacked built-in energy monitoring, and manual clamp-meters once per shift gave unreliable data.</p><h2>Installation</h2><p>Four <strong>APM 96×96 multi-function power meters</strong> per line were installed in the main power cabinet — one per phase, plus one neutral. Installation took less than 45 minutes per line.</p><h2>Key Benefit</h2><p>The retrofit gave engineers three-phase voltage, current, power factor, and energy consumption — all accessible via MODBUS from the factory's existing SCADA system. Total investment: <strong>$2,400 per line</strong>. Payback period estimated at <strong>14 months</strong> through energy savings and predictive maintenance."
+    },
+    {
+      "id":"steel-reheat-furnace-001","category":"steel-mills","title":"Taming Reheat Furnace Temperature Swings at 1,200°C with K-Type Controllers","date":"2025-01-08","tags":["Steel","Furnace","GA5-T"],
+      "excerpt":"A Hebei steel mill stabilized slab reheat furnace output to ±4°C across 16 zones using networked temperature controllers — cutting energy use by 11%.",
+      "cover":"https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=70",
+      "content":"<h2>The Problem</h2><p>At its 3-million-ton-per-year rebar rolling mill, HBIS Hebei operates three walking-beam reheat furnaces. Temperature variation across the 16 controlled zones routinely hit ±18°C — forcing operators to overheat by 15°C to ensure all slabs reached rolling temperature, wasting significant energy.</p><h2>Approach</h2><p>Each of the 16 zones now uses a <strong>GA5-T temperature controller</strong> with a K-type thermocouple input and PID auto-tuning. Controllers are linked via MODBUS to the mill's central DCS, which logs zone temperatures every 5 seconds.</p><h2>Outcomes</h2><ul><li>Zone temperature variation: <strong>±18°C → ±3.8°C</strong></li><li>Fuel (natural gas) consumption: <strong>-11.2%</strong></li><li>Rolling yield improved: <strong>+2.3%</strong></li></ul>"
+    },
+    {
+      "id":"steel-ladle-weight-002","category":"steel-mills","title":"Accurate Ladle Weighing in High-Vibration Environments","date":"2024-11-18","tags":["Load Cell","Ladle","AMB-L"],
+      "excerpt":"How a load-cell strain gauge indicator survives the 8g vibrations of a 60-ton ladle transfer car — and stays accurate to ±5kg.",
+      "cover":"https://images.unsplash.com/photo-1504328345606-18bbc8c9d7d1?auto=format&fit=crop&w=800&q=70",
+      "content":"<h2>Environment</h2><p>Transfer cars carrying 60-ton molten steel ladles generate severe vibration — acceleration spikes up to 8g, with frequencies from 5Hz to 80Hz. Traditional load cell indicators filter vibration too aggressively and lose accuracy.</p><h2>Solution</h2><p>The <strong>AMB-L load cell indicator</strong> uses a 24-bit ADC with adjustable digital filtering. Engineers set the filter to 10Hz cutoff, which damps vibration but retains step response fast enough to catch slag weight variations during filling.</p><h2>Result</h2><p>Weighing accuracy stayed within <strong>±5kg</strong> across the full transfer cycle — enabling the mill to reduce downstream refractory erosion by matching alloy additions precisely to actual ladle weight."
+    },
+    {
+      "id":"power-plant-watt-hour-001","category":"power-generation","title":"10-Digit Watt-Hour Totalizer for Cogeneration Plant Revenue Metering","date":"2025-01-05","tags":["Power","Revenue","AM5P-FW"],
+      "excerpt":"A 4.8MW natural gas cogeneration plant in southern Vietnam switched from electromechanical meters to 10-digit watt-hour totalizers — gaining sub-kWh resolution for power wheeling contracts.",
+      "cover":"https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=70",
+      "content":"<h2>Background</h2><p>Cogeneration plants that wheel power back to the grid need accurate revenue metering. The plant's old electromechanical meters resolved only to the nearest 10kWh — unacceptable for contracts specifying sub-kWh settlement.</p><h2>Upgrade</h2><p>Twelve <strong>AM5P-FW 10-digit watt-hour totalizers</strong> were installed on the plant's three main feeders and nine distribution lines. Each unit accumulates forward and reverse energy independently.</p><h2>Accuracy</h2><p>Independent verification by Vietnam's Electricity Regulatory Authority confirmed <strong>Class 0.2S accuracy</strong> — well above the contractual Class 0.5 requirement. Revenue settlement disputes dropped from 3 per quarter to zero."
+    },
+    {
+      "id":"power-transformer-protection-002","category":"power-generation","title":"Three-Phase Protection Relay Detects Subtle Transformer Overload","date":"2024-12-10","tags":["Relay","Protection","GRVA"],
+      "excerpt":"GRVA 3-phase protection relay caught a 15% balanced overload on a 220kV transformer — 90 minutes before thermal alarms would have triggered.",
+      "cover":"https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=800&q=70",
+      "content":"<h2>The Incident</h2><p>On a Tuesday evening, a 220kV step-down transformer at a coal-fired plant began carrying 15% above nameplate — a balanced overload that thermal protection typically misses until temperatures rise dangerously.</p><h2>Detection</h2><p>The plant's <strong>GRVA 3-phase protection relay</strong> — monitoring all three phases, neutral, and negative-sequence current — triggered an alarm within 40 seconds of the overload starting. Engineers discovered a malfunctioning on-load tap changer failing to step down under load.</p><h2>Impact</h2><p>Fast detection prevented what could have been a multi-million-dollar transformer failure and 36+ hours of downtime."
+    },
+    {
+      "id":"water-flow-totalizer-001","category":"water-treatment","title":"10-Digit Flow Totalizers at Taiwan's Largest Desalination Plant","date":"2024-12-15","tags":["Flow","Desal","GTA"],
+      "excerpt":"Tainan desalination plant upgraded 72 flow totalizers — each managing 1,200 m³/hr of reverse-osmosis permeate with 0.1% accuracy.",
+      "cover":"https://images.unsplash.com/photo-1565043667867-2c9f38f7b9a7?auto=format&fit=crop&w=800&q=70",
+      "content":"<h2>Scale</h2><p>Tainan's desalination plant supplies 500,000 m³ of drinking water daily — the largest in Taiwan. Its reverse-osmosis lines require precise flow measurement at every stage to balance membrane loading.</p><h2>Upgrade</h2><p>72 <strong>GTA 10-digit flow totalizers</strong> replaced older 6-digit units on the RO permeate and concentrate lines. Each pair measures a 1,200 m³/hr line to ±1.2 m³/hr accuracy.</p><h2>Result</h2><p>Balancing accuracy improved from 3.2% to <strong>0.9%</strong>, reducing membrane fouling and extending element life by an estimated <strong>14 months</strong>."
+    },
+    {
+      "id":"water-pump-amp-002","category":"water-treatment","title":"Amp-Hour Totalizer Tracks Pump Bearing Degradation in Real Time","date":"2024-11-22","tags":["Amp-Hour","Pump","GAH"],
+      "excerpt":"By monitoring cumulative current consumption on 36 booster pumps, a Singapore water authority predicts bearing failures 2-3 weeks in advance.",
+      "cover":"https://images.unsplash.com/photo-1565043667867-2c9f38f7b9a7?auto=format&fit=crop&w=800&q=70",
+      "content":"<h2>Predictive Maintenance</h2><p>Booster pump bearing degradation manifests as gradually increasing no-load current. Singapore's PUB water authority wanted to catch this trend before it caused complete pump failure.</p><h2>Solution</h2><p>Each of 36 critical pumps has a <strong>GAH amp-hour totalizer</strong> connected to its motor supply. Total daily amp-hours are logged to a SCADA database. A simple rule: if daily amp-hours exceed the 30-day average by 8%, a work order is generated.</p><h2>Performance</h2><p>In the first 6 months, the system correctly predicted <strong>9 out of 11 bearing failures</strong> — with false positives triggered only twice. Average pump downtime dropped from 14 hours to 2 hours per incident."
+    },
+    {
+      "id":"petro-pressure-vessel-001","category":"petrochemical","title":"Precision Pressure Control on Batch Polymerization Vessels","date":"2025-01-03","tags":["Pressure","Reactor","AM5H-BD"],
+      "excerpt":"A Zhejiang chemical plant reduced batch-to-batch pressure variation on 200L polymerization reactors from ±2.5 bar to ±0.3 bar using dual-input pressure controllers.",
+      "cover":"https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?auto=format&fit=crop&w=800&q=70",
+      "content":"<h2>Critical Control</h2><p>Batch polymerization reactors require extremely tight pressure control — variations larger than ±0.5 bar shift molecular weight distribution and ruin product quality.</p><h2>Upgrade</h2><p>Each reactor now uses an <strong>AM5H-BD dual-input pressure controller</strong> with two redundant pressure transmitters. The controller's intelligent PID switches to the backup sensor if the primary drifts more than 0.2 bar.</p><h2>Quality Result</h2><p>Pressure variation improved from ±2.5 bar to <strong>±0.28 bar</strong>. Final polymer molecular weight distribution narrowed by 40%, and first-pass yield on critical-grade products jumped from 81% to <strong>97%</strong>."
+    },
+    {
+      "id":"petro-tank-level-002","category":"petrochemical","title":"Vacuum Level Measurement in Ethanol Storage Tanks","date":"2024-12-18","tags":["Vacuum","Level","LM5"],
+      "excerpt":"Vacuum-capable LM5 industrial indicators monitor ethanol storage tanks from -100kPa to +200kPa — eliminating vapor-lock issues with conventional DP transmitters.",
+      "cover":"https://images.unsplash.com/photo-1518621736915-f3b1c41bfd00?auto=format&fit=crop&w=800&q=70",
+      "content":"<h2>The Challenge</h2><p>DP transmitters used for ethanol tank level measurement suffered frequent vapor-lock — ethanol's low boiling point causes the impulse line to flash, losing contact with the tank.</p><h2>Solution</h2><p>Eight <strong>LM5 industrial pressure indicators</strong> with vacuum-capable sensors (-100kPa to +200kPa) replaced the DP transmitters. Units are mounted directly on the tank nozzle, eliminating impulse lines entirely.</p><h2>Uptime</h2><p>Measurement availability increased from <strong>91%</strong> to <strong>99.6%</strong>. Operators no longer perform weekly impulse-line purges. Annual maintenance hours reduced by <strong>240 hours</strong>."
+    },
+    {
+      "id":"semi-thermocouple-001","category":"semiconductor","title":"Sub-0.1°C Wafer Chuck Temperature Control for 2nm Process","date":"2024-12-20","tags":["Temp","Wafer Chuck","AM5H-T"],
+      "excerpt":"Precision thermocouple controllers hold wafer chuck temperatures within ±0.08°C across 300mm wafers — enabling next-generation etching processes.",
+      "cover":"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70",
+      "content":"<h2>Next-Gen Requirement</h2><p>3nm and sub-2nm semiconductor processes demand wafer chuck temperatures held within ±0.1°C across the entire 300mm wafer surface. Even tiny temperature gradients cause critical dimension variations.</p><h2>Multi-Channel Control</h2><p>Each chuck is divided into 6 independently controlled zones. Six <strong>AM5H-T thermocouple controllers</strong> (Type T, ±0.05°C accuracy) manage zone heating/cooling with feedforward compensation for zone-to-zone thermal coupling.</p><h2>Validation</h2><p>Metrology verification across 50 production runs showed chuck temperature uniformity of <strong>±0.08°C</strong> — meeting the process specification with margin."
+    },
+    {
+      "id":"semi-humidity-002","category":"semiconductor","title":"Temperature/Humidity Control in Photoresist Spin Coating Cleanroom","date":"2024-11-30","tags":["Humidity","Cleanroom","AM5H-DD"],
+      "excerpt":"Photoresist coating quality is exquisitely sensitive to humidity fluctuations. Here's how AM5H-DD dual controllers keep coating thickness within 2nm.",
+      "cover":"https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=70",
+      "content":"<h2>Sensitivity</h2><p>Photoresist spin coating — where a 1μm-thick polymer layer must be uniform within 2nm — is exquisitely sensitive to relative humidity variations greater than ±2%RH.</p><h2>Control System</h2><p>Two <strong>AM5H-DD temperature/humidity controllers</strong> per coating cell — one controlling the cell's HVAC, another monitoring the exhaust for secondary validation. Both share setpoint data over MODBUS to a central environmental control unit.</p><h2>Coating Uniformity</h2><p>Coating thickness standard deviation improved from 3.8nm to <strong>1.9nm</strong>. First-pass yield on high-end photoresist products improved by <strong>7 percentage points</strong>."
+    },
+    {
+      "id":"food-oven-profile-001","category":"food-pharma","title":"Recovering FDA Compliance with Accurate Oven Temperature Profiling","date":"2025-01-10","tags":["FDA","Oven","Profile"],
+      "excerpt":"After an FDA warning letter for inaccurate oven temperature recording, a Taiwanese food processor used precise thermocouple loggers to restore compliance in 3 weeks.",
+      "cover":"https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=70",
+      "content":"<h2>The Warning Letter</h2><p>The FDA found that the company's manual temperature logs for its 185°C thermal processing oven contained gaps and estimated values — a direct compliance violation.</p><h2>Automated Solution</h2><p>Two <strong>AM5H-T thermocouple controllers</strong> with built-in data logging now record oven temperatures every 60 seconds at 12 measurement points (6 zone sensors, 2 each), storing 30 days of data on removable SD card. Records are automatically uploaded to a compliance server every 24 hours.</p><h2>Outcome</h2><p>The FDA accepted the corrected system on a follow-up inspection. No further citations. Total implementation time: <strong>3 weeks</strong>. Total cost: <strong>$4,200</strong>."
+    },
+    {
+      "id":"pharma-vial-weight-002","category":"food-pharma","title":"In-Process Vial Weighing with Resolution Better Than 1mg","date":"2024-12-05","tags":["Weight","Pharma","AMB-P"],
+      "excerpt":"A contract drug manufacturer added in-process vial weighing to its filling line — meeting 1mg resolution requirements for high-value injectable drugs.",
+      "cover":"https://images.unsplash.com/photo-1504307651254-35680f356dfd?auto=format&fit=crop&w=800&q=70",
+      "content":"<h2>Regulatory Requirement</h2><p>For drugs where the active ingredient costs over $200 per gram, fill weight accuracy becomes a critical quality parameter — both for efficacy and for avoiding costly under-filled batches.</p><h2>Installation</h2><p>A filling line was equipped with six load cells feeding an <strong>AMB-P potentiometer/weight indicator</strong>. The AMB-P's 24-bit ADC, paired with a 300g capacity load cell with 1mg resolution, gives reliable 1mg readability across the entire filling range.</p><h2>Performance</h2><p>Production data over three months showed fill weight standard deviation of <strong>2.8mg</strong> — well within the ±15mg specification. The line passed EU GMP audit on the first attempt."
+    },
+    {
+      "id":"metal-welding-current-001","category":"metal-processing","title":"Welding Current Waveform Analysis for Consistent Aluminum MIG Welds","date":"2024-11-25","tags":["Welding","MIG","AM5S-A"],
+      "excerpt":"How 12-channel compact indicators captured welding current waveforms — revealing why some aluminum MIG welds were failing bend tests.",
+      "cover":"https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=70",
+      "content":"<h2>The Problem</h2><p>Some MIG welds on 6061 aluminum pressure vessels failed bend tests — the weld was too cold, resulting in brittle fracture. But welding machine digital displays only showed average current, not waveform.</p><h2>Capturing the Waveform</h2><p>Twelve <strong>AM5S-A compact indicators</strong> were connected across the welding machines' current shunts. Their 10Hz sampling rate captured enough waveform detail to show that certain machines had worn contact tips causing current spikes followed by arcs.</p><h2>Fix</h2><p>Replacing contact tips on four machines eliminated the problem. Bend test pass rate returned to <strong>100%</strong>. The compact 24×48mm panel fit perfectly in the welding control cabinet's existing gauge cutouts."
+    },
+    {
+      "id":"metal-hardness-tester-002","category":"metal-processing","title":"Integrating Load Cell Measurement into Brinell Hardness Testers","date":"2024-10-18","tags":["Hardness","Load Cell","GA4-L"],
+      "excerpt":"A Taiwanese testing equipment manufacturer upgraded its Brinell hardness tester from analog dial to digital load cell measurement — achieving ±1kg test force accuracy.",
+      "cover":"https://images.unsplash.com/photo-1519389950473-47ba0277781c?auto=format&fit=crop&w=800&q=70",
+      "content":"<h2>Analog Limitation</h2><p>Conventional Brinell hardness testers use dead weights and analog dials — test force accuracy limited to ±5kg, operator-dependent.</p><h2>Digital Upgrade</h2><p>Each tester now uses a <strong>GA4-L load cell indicator</strong> paired with a high-precision 3000kg load cell. The indicator's peak-hold function captures the maximum force applied during the indentation cycle — no operator judgment needed.</p><h2>Result</h2><p>Test force accuracy improved to <strong>±0.8kg</strong>. Brinell hardness value repeatability improved from ±2.1 HB to <strong>±0.4 HB</strong>. The upgraded tester passes ISO 6507-1 verification on the first attempt."
+    },
+    {
+      "id":"battery-cycling-001","category":"battery-testing","title":"Precision Battery Cycling for 21700 Cell Development","date":"2025-01-14","tags":["Battery","Cycling","ATM"],
+      "excerpt":"A Chinese EV battery developer built a 48-channel cycling rig using analog isolation transmitters — achieving 1mA current measurement accuracy at 100A charge/discharge rates.",
+      "cover":"https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=800&q=70",
+      "content":"<h2>Measurement Challenge</h2><p>Battery cycle testing requires simultaneous measurement of high currents (up to 100A) with sub-mA resolution for leakage detection — plus accurate voltage measurement to detect cell imbalance.</p><h2>Isolation Solution</h2><p>Each of the 48 channels uses an <strong>ATM-A analog isolation transmitter</strong> to condition current sensor signals and a second <strong>ATM-V</strong> for voltage. Optical isolation between the high-power cycling circuit and the data acquisition system eliminates ground-loop interference.</p><h2>Accuracy</h2><p>System validation showed 1mA current accuracy across the full 0-100A range, and 0.1mV voltage resolution. The rig is currently being used for 21700 LFP cell development for a major EV program."
+    },
+    {
+      "id":"battery-esr-002","category":"battery-testing","title":"In-Service Battery Pack ESR Monitoring for Early Failure Detection","date":"2024-12-22","tags":["ESR","BMS","GT"],
+      "excerpt":"Signal isolators enable cost-effective ESR measurement on production EV battery packs — catching cell-to-cell resistance imbalance before thermal runaway.",
+      "cover":"https://images.unsplash.com/photo-1620714223084-8fcacc6dfd8d?auto=format&fit=crop&w=800&q=70",
+      "content":"<h2>The Failure Mode</h2><p>Cell internal resistance (ESR) imbalance in battery packs leads to uneven heating. An early-warning system needs to monitor ESR non-invasively during normal vehicle operation.</p><h2>How It Works</h2><p>The system injects a 1kHz AC signal into each cell pair's balancing circuit. A <strong>GT signal isolator</strong> couples the AC voltage and current signals to a data acquisition board without creating ground loops across battery voltages of 400V+.</p><h2>Performance</h2><p>Field trials on 120 production packs detected ESR imbalances of 15% or greater with 94% accuracy — catching three packs that would likely have developed thermal issues within 3 months of fleet service."
+    },
+    {
+      "id":"mining-excavator-pump-001","category":"mining","title":"Telemetry Upgrade for Mining Excavator Hydraulic Systems","date":"2024-11-15","tags":["Mining","Hydraulic","KFM"],
+      "excerpt":"An Australian iron ore miner upgraded 24 excavator hydraulic systems with CAN-bus flow totalizers — diagnosing pump wear before hydraulic failures cause costly downtime.",
+      "cover":"https://images.unsplash.com/photo-1504473669587-266987c1f58b?auto=format&fit=crop&w=800&q=70",
+      "content":"<h2>The Cost of Downtime</h2><p>A 500-ton mining excavator costs approximately <strong>$18,000 per hour</strong> in lost production when it stops. Pump failures are the second most costly cause — typically giving less than 4 hours of warning through pressure drop alone.</p><h2>Early Warning Signals</h2><p>Pump wear causes internal leakage that manifests as reduced effective flow rate for a given input speed. But measuring flow in a noisy 350 bar hydraulic system is challenging.</p><h2>Solution</h2><p>24 excavators now have a <strong>KFM-A flow totalizer</strong> on each pump outlet. Flow data feeds over CAN bus to the excavator's existing telemetry system, which compares measured flow to the baseline for each pump speed.</p><h2>Result</h2><p>Over 10 months, the system detected <strong>17 early pump degradation events</strong> — each repaired during scheduled shift changes rather than causing unscheduled downtime. Estimated savings: <strong>$1.4 million</strong>."
+    },
+    {
+      "id":"mining-dump-truck-002","category":"mining","title":"Precision Wheel Speed Sensors Prevent Dump Truck Jackknifing","date":"2024-10-05","tags":["Speed","Dump Truck","GR5"],
+      "excerpt":"Wheel speed sensing upgrade on 140-ton haul trucks enables traction control — reducing jackknife incidents by 78% on wet haul roads.",
+      "cover":"https://images.unsplash.com/photo-1504473669587-266987c1f58b?auto=format&fit=crop&w=800&q=70",
+      "content":"<h2>Jackknifing Risk</h2><p>On wet haul roads, articulated dump trucks can jackknife in less than a second — with repair costs exceeding $250,000 and significant safety risk to operators and nearby personnel.</p><h2>Wheel Speed Solution</h2><p>Each axle now has an <strong>GR5 RPM/frequency indicator</strong> sensing the output of a magnetic wheel-speed pickoff. When a speed differential of more than 15% is detected between axles, the truck's existing traction control system is engaged.</p><h2>Incident Reduction</h2><p>Over two rainy season months, jackknife incidents dropped from 23 per year to <strong>5</strong> — a <strong>78% reduction</strong>. Zero injuries. Cost of upgrade per truck: <strong>$340</strong>."
+    }
+  ]
+}

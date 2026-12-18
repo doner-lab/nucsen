@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Article Loading… | Nucsen Solutions</title>
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { colors: { brand: { red:'#DC002F', charcoal:'#2E3133', dark:'#333333', mid:'#484B4C', muted:'#707273', line:'#e5e7eb', soft:'#FAFAFA' } } } } }
+  </script>
+  <link rel="stylesheet" href="assets/css/style.css?v=21" />
+  <style>
+    .post-content h2{font-size:1.5rem;font-weight:700;margin:2rem 0 .75rem;color:var(--brand-charcoal,#2E3133);border-left:3px solid var(--brand-red,#DC002F);padding-left:.75rem}
+    .post-content p{margin-bottom:1rem;line-height:1.8;color:var(--brand-mid,#484B4C)}
+    .post-content ul{list-style:disc;padding-left:1.5rem;margin-bottom:1rem}
+    .post-content ul li{margin-bottom:.4rem;color:var(--brand-mid,#484B4C);line-height:1.7}
+    .post-content strong{color:var(--brand-charcoal,#2E3133)}
+    .not-found{padding:6rem 2rem;text-align:center}
+    .not-found h2{font-size:1.5rem;font-weight:700;color:var(--brand-charcoal)}
+    .not-found p{color:var(--brand-muted);margin-top:.5rem}
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="h-9 bg-[#f5f5f5] border-b border-brand-line text-xs text-brand-mid hidden md:block">
+      <div class="container-n flex items-center justify-between h-full">
+        <div class="flex items-center gap-4">
+          <a href="tel:+886-2-8686-5330" class="hover:text-brand-red font-medium">📞 +886-2-8686-5330</a>
+          <span class="text-brand-muted">|</span>
+          <a href="mailto:sales@nucsen.com" class="hover:text-brand-red font-medium">✉️ sales@nucsen.com</a>
+        </div>
+      </div>
+    </div>
+    <div class="container-n">
+      <nav class="site-nav">
+        <a href="index.html" class="site-logo">
+          <span class="site-logo-mark">N</span>
+          <span class="site-logo-text">NUCSEN<small>ALISH TECHNOLOGY</small></span>
+        </a>
+        <button class="nav-mobile-toggle" aria-label="Menu">☰</button>
+        <ul class="nav-menu" id="navMenu">
+          <li class="nav-item"><a href="index.html">Home</a></li>
+          <li class="nav-item"><a href="products.html">Products</a></li>
+          <li class="nav-item"><a href="blog.html">Solutions</a></li>
+          <li class="nav-item"><a href="about.html">About</a></li>
+          <li class="nav-item"><a href="download.html">Download</a></li>
+          <li class="nav-item"><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="postArea">
+    <div class="container-n py-20 text-center text-brand-muted">Loading article…</div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container-n py-10 text-center text-sm text-brand-muted border-t border-brand-line">
+      © 2025 Alish Technology Co., Ltd. &nbsp;·&nbsp; <a href="index.html" class="hover:text-brand-red">Home</a> &nbsp;·&nbsp; <a href="blog.html" class="hover:text-brand-red">All Solutions</a>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+  <script>
+    (function(){
+      const id = new URLSearchParams(location.search).get('id');
+      const CAT_COLORS = {
+        'machine-building':'#3B82F6','steel-mills':'#DC2626','power-generation':'#F59E0B',
+        'water-treatment':'#06B6D4','petrochemical':'#8B5CF6','semiconductor':'#10B981',
+        'food-pharma':'#EC4899','metal-processing':'#6366F1','battery-testing':'#22C55E','mining':'#78350F'
+      };
+      fetch('assets/js/blog-data.json').then(r => r.json()).then(d => {
+        const post = d.posts.find(p => p.id === id);
+        const area = document.getElementById('postArea');
+        if(!post){
+          area.innerHTML = '<div class="not-found container-n"><h2>Article not found</h2><p>The article you requested may have been moved or removed.</p><p class="mt-4"><a href="blog.html" class="text-brand-red font-medium">← Back to all Solutions</a></p></div>';
+          return;
+        }
+        const color = CAT_COLORS[post.category] || '#666';
+        const catObj = d.categories.find(c => c.id === post.category);
+        const catLabel = catObj ? catObj.label : post.category;
+        const related = d.posts.filter(p => p.category === post.category && p.id !== post.id).slice(0, 3);
+        document.title = post.title + ' | Nucsen Solutions';
+        area.innerHTML = `
+          <article>
+            <!-- HERO -->
+            <div class="relative bg-brand-charcoal text-white overflow-hidden">
+              <div class="absolute inset-0 opacity-25 bg-cover bg-center" style="background-image:url('${post.cover}')"></div>
+              <div class="absolute inset-0 bg-gradient-to-r from-black/85 to-black/40"></div>
+              <div class="container-n relative py-16 md:py-24">
+                <a href="blog.html?cat=${post.category}" class="inline-block text-[11px] font-bold tracking-[.22em] uppercase px-3 py-1 rounded-full text-white mb-4" style="background:${color}">${catLabel}</a>
+                <h1 class="text-3xl md:text-5xl font-extrabold leading-tight max-w-4xl">${post.title}</h1>
+                <div class="mt-4 flex items-center gap-4 text-sm text-white/70">
+                  <span>📅 ${post.date}</span>
+                  <span>·</span>
+                  <span class="flex gap-2">${post.tags.map(t => `<span class="bg-white/10 px-2 py-0.5 rounded">#${t}</span>`).join('')}</span>
+                </div>
+              </div>
+            </div>
+            <!-- CONTENT -->
+            <div class="container-n py-12 md:py-16 max-w-4xl">
+              <p class="text-lg text-brand-mid leading-relaxed border-l-4 border-brand-red pl-4 bg-brand-soft py-3 rounded">${post.excerpt}</p>
+              <div class="post-content mt-8">${post.content}</div>
+              <!-- CTA -->
+              <div class="mt-12 p-6 bg-brand-soft rounded-xl border border-brand-line">
+                <h3 class="font-bold text-brand-dark mb-2">Need help with a similar challenge?</h3>
+                <p class="text-sm text-brand-mid mb-4">Our application engineers help companies in ${catLabel} specify the right meters, controllers and isolation equipment — with MODBUS integration and PID tuning support.</p>
+                <a href="contact.html" class="inline-flex bg-brand-red text-white px-5 py-2.5 rounded-lg font-medium hover:bg-black transition-colors">Ask an Engineer →</a>
+              </div>
+            </div>
+          </article>
+          ${related.length ? `
+          <!-- RELATED -->
+          <section class="bg-brand-soft border-t border-brand-line py-12">
+            <div class="container-n">
+              <h2 class="text-xl font-bold text-brand-dark mb-6">More in ${catLabel}</h2>
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                ${related.map(r => `
+                  <a href="blog-post.html?id=${r.id}" class="block group bg-white rounded-lg p-4 border border-brand-line hover:border-brand-red transition">
+                    <img src="${r.cover}" class="w-full h-36 object-cover rounded mb-3" loading="lazy"/>
+                    <div class="text-xs text-brand-muted">${r.date}</div>
+                    <h4 class="font-bold text-brand-dark mt-1 group-hover:text-brand-red leading-snug">${r.title}</h4>
+                  </a>
+                `).join('')}
+              </div>
+            </div>
+          </section>` : ''}
+          <div class="container-n py-6">
+            <a href="blog.html?cat=${post.category}" class="text-brand-red font-medium">← Back to ${catLabel} articles</a>
+          </div>
+        `;
+      }).catch(() => {
+        document.getElementById('postArea').innerHTML = '<div class="container-n py-20 text-center text-brand-muted">Failed to load articles. <a href="blog.html" class="text-brand-red">Go to Solutions</a></div>';
+      });
+    })();
+  </script>
+</body>
+</html>
