@@ -155,7 +155,7 @@
       '}',
       '#nu-editor .nu-btns .nu-ok { background:#10b981; color:#fff; }',
       '#nu-editor .nu-btns .nu-cancel { background:#e2e8f0; color:#334155; }'
-    ].join('\n'));
+    ].join('\n');
     document.head.appendChild(modeCSS);
     document.body.classList.add('nu-edit');
 
