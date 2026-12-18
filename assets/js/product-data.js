@@ -710,7 +710,7 @@ var NUCSEN_KEY_MAP = {
       { label: 'Cutout', v: d.cutout }
     ];
     sg.innerHTML = sFields.map(function (s) {
-      return '<div><span class="text-brand-muted">' + s.label + '</span><br/><strong class="text-brand-dark">' + (s.v || 'ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ') + '</strong></div>';
+      return '<div><span class="text-brand-muted">' + s.label + '</span><br/><strong class="text-brand-dark">' + (s.v || 'ÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ') + '</strong></div>';
     }).join('');
   }
 
@@ -742,7 +742,7 @@ var NUCSEN_KEY_MAP = {
   if (ft) ft.textContent = 'What makes the ' + m + ' different?';
   if (fl && d.features && d.features.length) {
     fl.innerHTML = d.features.map(function (f) {
-      return '<li class="flex gap-3"><span class="text-brand-red font-bold">ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ</span><span>' + f + '</span></li>';
+      return '<li class="flex gap-3"><span class="text-brand-red font-bold">ÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ</span><span>' + f + '</span></li>';
     }).join('');
   }
 
@@ -752,7 +752,7 @@ var NUCSEN_KEY_MAP = {
     vr.innerHTML = d.variants.map(function (v, i) {
       return '<div class="p-3 border border-brand-line rounded-sm ' + (i % 2 === 1 ? 'bg-brand-soft' : '') + ' flex justify-between items-center">' +
         '<div><strong>' + v.code + '</strong><div class="text-xs text-brand-muted">' + v.note + '</div></div>' +
-        '<a href="contact.html?sku=' + encodeURIComponent(v.code) + '" class="text-xs font-bold text-brand-red hover:underline">Request Quote ÃÂÃÂ¢ÃÂÃÂÃÂÃÂ</a>' +
+        '<a href="contact.html?sku=' + encodeURIComponent(v.code) + '" class="text-xs font-bold text-brand-red hover:underline">Request Quote ÃÂÃÂÃÂÃÂ¢ÃÂÃÂÃÂÃÂÃÂÃÂÃÂÃÂ</a>' +
       '</div>';
     }).join('');
   }
