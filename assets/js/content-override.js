@@ -1,99 +1,85 @@
-/* Nucsen Admin Content Override Runtime
-   发布后：把 admin 导出的 content-override.json 内容粘到这里即可
-   或者：<script>window.NUCSEN_OVERRIDE = {...}</script> 直接内嵌
-*/
+/* content-override.js — runtime page decorator */
+// Generated: 2026-12-18T01:35:15.933Z
+window.NUCSEN_OVERRIDE = {
+  "gRed": "#000000",
+  "gDark": "#000000",
+  "gLogo": "NUCSEN",
+  "gHost": "https://doner-lab.github.io/nucsen",
+  "hTitle": "",
+  "hSub": "",
+  "hCta": "View Products",
+  "s1v": "30+",
+  "s1l": "Years Experience",
+  "s2v": "500+",
+  "s2l": "Models",
+  "s3v": "100k+",
+  "s3l": "Units Shipped",
+  "s4v": "40+",
+  "s4l": "Countries",
+  "aTitle": "About Alish Technology",
+  "aBody": "Founded in 1993, Alish Technology Co., Ltd. is a leading manufacturer of industrial panel meters, controllers, and signal isolators based in Taiwan. Our Nucsen international brand serves customers across 40+ countries with reliable, CE-approved instruments for power, temperature, pressure, and process measurement.\n\nWith over 30 years of R&D experience and a factory equipped with SMT production lines, we offer both standard catalog models and OEM / ODM customization for panel builders, system integrators, and industrial equipment manufacturers worldwide.",
+  "f1": "SMT Automated Production Line",
+  "f2": "EMC / ESD Testing Laboratory",
+  "f3": "30+ Years Industrial R&D",
+  "cCo": "Alish Technology Co., Ltd.",
+  "cMail": "sales@nucsen.com",
+  "cTel": "+886-2-8686-5330",
+  "cFax": "+886-2-8686-5331",
+  "cAddr": "No. 8, Lane 12, Fuxing Rd, Xizhi Dist, New Taipei City 221, Taiwan",
+  "cOk": "✓ 感谢您的咨询，我们会在 1-2 个工作日内回复。",
+  "dTitle": "Downloads — Datasheets & Catalogs",
+  "dSub": "Download the latest product datasheets, catalogs, and technical documentation for all Nucsen instrument models. All PDFs are hosted on the official Alish Technology website.",
+  "ftCo": "Alish Technology Co., Ltd.",
+  "ftBr": "Nucsen",
+  "ftYr": "2025",
+  "ftCn": "China",
+  "nav_vi": "Voltage / Current Meters",
+  "nav_power": "Power / Multi-Function",
+  "nav_temp": "Temperature Controllers",
+  "nav_press": "Pressure / Vacuum",
+  "nav_flow": "Flow / Totalizer",
+  "nav_counter": "Counters / RPM / Freq",
+  "nav_iso": "Signal Isolators",
+  "nav_comm": "MODBUS / RS-485",
+  "nav_resist": "Resistance / Potentio",
+  "nav_loadcell": "Load Cell / Strain",
+  "nav_display": "Dot-Matrix Displays",
+  "nav_sensor": "Sensors & Accessories",
+  "pTitle": "Industrial Panel Meters & Controllers",
+  "pSub": "Alish Technology — Taiwan's leading manufacturer of industrial instruments since 1993",
+  "dWarranty": "12 months",
+  "dOrigin": "China",
+  "dQuote": "contact.html?sku=",
+  "dPdfBtn": "📄 Download Datasheet",
+  "v1": "-A | AC input",
+  "v2": "-D | DC input",
+  "v3": "-R | with 2 relays",
+  "nProducts": "Products",
+  "nSolutions": "Solutions",
+  "nDownloads": "Downloads",
+  "nSupport": "Support",
+  "nAbout": "About Us",
+  "nContact": "Contact Us",
+  "seoHost": "https://doner-lab.github.io/nucsen"
+};
 (function(){
-  const ov = window.NUCSEN_OVERRIDE || {};
-  if(!ov || Object.keys(ov).length === 0) return;
-
-  // 辅助：找到元素并替换
-  function setText(selector, html){
-    if(!html) return;
-    const el = document.querySelector(selector);
-    if(el) el.innerHTML = html;
-  }
-  function setValue(selector, val){
-    if(val === undefined || val === null) return;
-    const el = document.querySelector(selector);
-    if(el) el.value = val;
-  }
-  function setAttr(selector, attr, val){
-    if(!val) return;
-    const el = document.querySelector(selector);
-    if(el) el.setAttribute(attr, val);
-  }
-  function setCSSVar(name, val){
-    if(!val) return;
-    document.documentElement.style.setProperty(name, val);
-  }
-
-  // ==== 全局 ====
-  if(ov.global){
-    setCSSVar('--brand-red', ov.global.brandRed);
-    setCSSVar('--brand-dark', ov.global.brandDark);
-    setText('.site-logo-text', ov.global.logoText);
-  }
-
-  // ==== 首页 Hero ====
-  if(ov.home){
-    setText('.hero-title h1', ov.home.title);
-    setText('.hero-subtitle, .hero-desc', ov.home.subtitle);
-    setText('.hero-cta-btn', ov.home.ctaText);
-    // Stats 数字块
-    if(ov.home.stats){
-      const stats = ov.home.stats;
-      const statEls = document.querySelectorAll('.stat-card, [class*="stat-"]');
-      // 简化：直接写固定 id
-      setText('#stat1-num', stats.num1); setText('#stat1-label', stats.label1);
-      setText('#stat2-num', stats.num2); setText('#stat2-label', stats.label2);
-      setText('#stat3-num', stats.num3); setText('#stat3-label', stats.label3);
-      setText('#stat4-num', stats.num4); setText('#stat4-label', stats.label4);
-    }
-  }
-
-  // ==== 关于页 ====
-  if(ov.about){
-    setText('.about-story h2, #about-story h2', ov.about.storyTitle);
-    setText('.about-story p, .about-story-content, #about-story-body', ov.about.storyBody);
-    // Key Facilities
-    if(ov.about.facilities){
-      const fs = ov.about.facilities;
-      setText('#facility-1', fs.f1); setText('#facility-2', fs.f2); setText('#facility-3', fs.f3);
-    }
-  }
-
-  // ==== 联系页 ====
-  if(ov.contact){
-    setText('#co-company, .contact-company', ov.contact.company);
-    setText('#co-email, .contact-email', ov.contact.email);
-    setText('#co-phone, .contact-phone', ov.contact.phone);
-    setText('#co-fax, .contact-fax', ov.contact.fax);
-    setText('#co-address, .contact-address', ov.contact.address);
-    setText('#form-success-text', ov.contact.successMsg);
-  }
-
-  // ==== 下载页 ====
-  if(ov.download){
-    setText('.page-hero h1, .download-title', ov.download.title);
-    setText('.page-hero p, .download-subtitle', ov.download.subtitle);
-  }
-
-  // ==== 页脚 ====
-  if(ov.footer){
-    setText('.footer-company, #footer-company', ov.footer.company);
-    setText('.footer-brand, #footer-brand', ov.footer.brand);
-    setText('.footer-year, #footer-year', ov.footer.year);
-    setText('.footer-origin, #footer-origin', ov.footer.origin);
-    setText('.footer-copyright', (ov.footer.copyright || `© ${ov.footer.year || 2025} ${ov.footer.company || 'Nucsen'}. All rights reserved.`));
-  }
-
-  // ==== 导航 ====
-  if(ov.nav){
-    // mega-menu 分类名（如果存在）
-    Object.keys(ov.nav).forEach(k=>{
-      setText('#nav-'+k, ov.nav[k]);
-    });
-  }
-
-  console.log('[content-override] applied', Object.keys(ov).length, 'sections');
+  var o=window.NUCSEN_OVERRIDE; if(!o)return;
+  function q(s){return document.querySelector(s)}
+  // 主题变量
+  if(o.gRed){document.documentElement.style.setProperty("--brand-red",o.gRed)}
+  // 品牌 Logo
+  if(o.gLogo){document.querySelectorAll(".logo-text, .site-header .font-extrabold, footer .font-extrabold").forEach(function(el){el.textContent=o.gLogo})}
+  // 首页 Hero
+  if(o.hTitle){var h=q(".hero-title h1")||q("h1");if(h)h.innerHTML=o.hTitle}
+  if(o.hSub){var s=q(".hero-sub, .hero p.text-lg");if(s)s.textContent=o.hSub}
+  if(o.hCta){var c=q(".hero .btn-primary, .hero a.btn");if(c)c.textContent=o.hCta}
+  // Stats 数字
+  ["s1v","s2v","s3v","s4v"].forEach(function(k,i){var v=o[k];if(v){var n=document.querySelectorAll(".stat-num, [data-stat]");if(n[i])n[i].textContent=v}})
+  ["s1l","s2l","s3l","s4l"].forEach(function(k,i){var v=o[k];if(v){var n=document.querySelectorAll(".stat-label");if(n[i])n[i].textContent=v}})
+  // 导航文字
+  if(o.nProducts){var np=document.querySelectorAll(".nav-item")[0];if(np)np.firstChild.textContent=o.nProducts}
+  if(o.nAbout){var na=document.querySelectorAll(".nav-item").forEach(function(x){if(x.textContent.match(/About|关于/))x.firstChild.textContent=o.nAbout})}
+  // 页脚
+  if(o.ftCo){var fc=q("footer .footer-company, .site-footer p");if(fc)fc.textContent=o.ftCo}
+  if(o.ftYr){document.title=document.title.replace(/\d{4}/,o.ftYr)}
 })();
