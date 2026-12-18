@@ -608,7 +608,7 @@ function exportJS(){
   const keys=Object.keys(DB).sort();
   const out=['/* Nucsen product-data.js — exported from Admin v2 */','window.NUCSEN_DB = {'];
   keys.forEach((k,i)=>{
-    const p=DB[k]; out.push(`  ${k}: {`);
+    const p=DB[k]; out.push(`  ${JSON.stringify(k)}: {`);
     ['title','subtitle','sku','category','input','digits','alarms','retrans','comm','cutout','img','pdf'].forEach(f=>{if(p[f]!==undefined&&p[f]!=='')out.push(`    ${f}: ${JSON.stringify(p[f])},`)});
     out.push(`    features: ${JSON.stringify(p.features||[])},`);
     out.push(`    specs1: ${JSON.stringify(p.specs1||[])},`);
@@ -677,7 +677,7 @@ function genProductDataJS(){
   const keys=Object.keys(DB).sort();
   const out=['/* Nucsen product-data.js — exported from Admin v2 */','// Generated: '+new Date().toISOString(),'window.NUCSEN_DB = {'];
   keys.forEach((k,i)=>{
-    const p=DB[k]; out.push(`  ${k}: {`);
+    const p=DB[k]; out.push(`  ${JSON.stringify(k)}: {`);
     ['mkey','title','subtitle','sku','category','input','digits','alarms','retrans','comm','cutout','img','pdf'].forEach(f=>{if(p[f]!==undefined&&p[f]!=='')out.push(`    ${f}: ${JSON.stringify(p[f])},`)});
     out.push(`    features: ${JSON.stringify(p.features||[])},`);
     out.push(`    specs1: ${JSON.stringify(p.specs1||[])},`);
