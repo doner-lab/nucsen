@@ -451,8 +451,6 @@ body {
 .footer-social svg { display: block; width: 24px; height: 24px; }
 .footer-social:hover { transform: scale(1.2); }
 .footer-social:hover svg path { opacity: .85; }
-/* TikTok needs a little breathing room — note sits at edge */
-.footer-social.fs-tiktok { padding: 2px; width: 30px; height: 30px; }
 
 /* ============ PRODUCT HERO (sub-pages) ============ */
 .page-hero {
