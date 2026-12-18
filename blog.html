@@ -34,7 +34,9 @@
           <span class="site-logo-mark">N</span>
           <span class="site-logo-text">NUCSEN<small>ALISH TECHNOLOGY</small></span>
         </a>
-        <button class="nav-mobile-toggle" aria-label="Menu">☰</button>
+        <button class="md:hidden inline-flex w-10 h-10 items-center justify-center rounded border border-brand-line text-brand-dark" data-nav-toggle aria-label="Menu">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
+        </button>
         <ul class="nav-menu" id="navMenu">
           <li class="nav-item"><a href="index.html">Home</a></li>
           <li class="nav-item nav-has-mega">
@@ -96,6 +98,19 @@
           <li class="nav-item"><a href="contact.html">Contact</a></li>
         </ul>
       </nav>
+    </div>
+
+    <!-- Mobile menu drawer -->
+    <div class="mobile-menu md:hidden border-t border-brand-line bg-white" data-nav-menu>
+      <div class="container-n py-4 flex flex-col gap-1 text-sm font-semibold">
+        <a href="index.html" class="py-2 border-b border-brand-line">Home</a>
+        <a href="products.html" class="py-2 border-b border-brand-line">Products</a>
+        <a href="blog.html" class="py-2 border-b border-brand-line">Solutions</a>
+        <a href="download.html" class="py-2 border-b border-brand-line">Downloads</a>
+        <a href="about.html" class="py-2 border-b border-brand-line">About</a>
+        <a href="contact.html" class="py-2 border-b border-brand-line">Contact</a>
+        <a href="contact.html" class="btn btn-primary mt-2 justify-center">Request a Quote</a>
+      </div>
     </div>
   </header>
 
