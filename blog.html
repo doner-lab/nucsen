@@ -452,7 +452,11 @@ ul.flex.items-center > li.nav-item.nav-support:nth-of-type(4) > div.mega-menu > 
       }
 
       document.addEventListener('DOMContentLoaded', () => {
-        loadData().then(d => { DATA = d; render(); updateChips(); });
+        loadData()
+          .then(d => { DATA = d; render(); updateChips(); })
+          .catch(() => {
+            document.getElementById('blogList').innerHTML = '<div class="col-span-full text-center py-20 text-brand-muted">Unable to load articles. Please refresh the page and try again.</div>';
+          });
         document.querySelectorAll('.cat-chip').forEach(btn => {
           btn.addEventListener('click', () => {
             const cat = btn.dataset.cat;

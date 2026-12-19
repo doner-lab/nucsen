@@ -399,7 +399,6 @@ div.container-n.py-14 > div.grid.md\:grid-cols-4:nth-of-type(1) > div:nth-of-typ
         var ld = document.createElement('script');
         ld.type = 'application/ld+json';
         ld.setAttribute('data-article-ld', '');
-        var catObj = d.categories.find(function(c){ return c.id === post.category; });
         ld.textContent = JSON.stringify({
           "@context": "https://schema.org",
           "@type": "BlogPosting",
