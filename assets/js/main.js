@@ -196,3 +196,92 @@ if (slides.length > 1) {
     })
     .catch(function () { /* silent fallback */ });
 })();
+
+/* ============ Language Switcher (Google Translate) ============
+   1. Inject Google Translate widget DIV
+   2. Click on dropdown item → translate page
+   3. Remember choice in localStorage → auto-restore on next visit
+   4. Hide Google's default toolbar (we use our own dropdown) */
+(function () {
+  // Inject the hidden Google Translate container
+  var placeholder = document.createElement('div');
+  placeholder.id = 'google_translate_element';
+  placeholder.style.cssText = 'position:fixed;left:-9999px;top:-9999px;width:1px;height:1px;overflow:hidden;opacity:0;pointer-events:none;';
+  document.body.appendChild(placeholder);
+
+  // Load Google Translate script (only once)
+  var existingScript = document.querySelector('script[src*="translate.google.com/translate_a/element.js"]');
+  if (!existingScript) {
+    var gtScript = document.createElement('script');
+    gtScript.src = 'https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit';
+    gtScript.async = true;
+    document.head.appendChild(gtScript);
+  }
+
+  // Callback Google will call when widget is ready
+  window.googleTranslateElementInit = function () {
+    if (!window.google || !window.google.translate) return;
+    new window.google.translate.TranslateElement(
+      { pageLanguage: 'en', autoDisplay: false },
+      'google_translate_element'
+    );
+
+    // Auto-restore saved language
+    var saved = localStorage.getItem('nucsen_lang');
+    if (saved && saved !== 'en') {
+      applyLanguage(saved);
+    }
+  };
+
+  // Actual language switching
+  function applyLanguage(langCode) {
+    if (!window.google || !window.google.translate) {
+      // Not ready yet — queue and retry
+      setTimeout(function () { applyLanguage(langCode); }, 300);
+      return;
+    }
+    var combo = document.querySelector('#google_translate_element select');
+    if (combo) {
+      combo.value = langCode;
+      // Fire change event to trigger translation
+      var evt = new Event('change', { bubbles: true });
+      combo.dispatchEvent(evt);
+      combo.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+    // Update visible label in the button
+    var label = document.getElementById('currentLang');
+    var fullNames = {
+      'en': 'English', 'zh-CN': '简体中文', 'th': 'ไทย', 'id': 'Bahasa Indonesia',
+      'ms': 'Bahasa Melayu', 'vi': 'Tiếng Việt', 'es': 'Español', 'pt': 'Português',
+      'de': 'Deutsch', 'fr': 'Français', 'hi': 'हिन्दी'
+    };
+    if (label) label.textContent = fullNames[langCode] || langCode;
+    localStorage.setItem('nucsen_lang', langCode);
+  }
+
+  // Bind click to every dropdown item
+  document.addEventListener('click', function (e) {
+    var item = e.target.closest('a[data-lang]');
+    if (!item) return;
+    e.preventDefault();
+    var langCode = item.getAttribute('data-lang');
+    if (langCode === 'en') {
+      // English = reset to original (Google stores original as 'en')
+      applyLanguage('en');
+    } else {
+      applyLanguage(langCode);
+    }
+  });
+
+  // Hide Google's top bar — it has a fixed position that looks ugly
+  var hideGoogleBar = function () {
+    var style = document.createElement('style');
+    style.textContent = '.goog-te-banner-frame{display:none!important} body{top:0!important} #goog-gt-tt{display:none!important}';
+    document.head.appendChild(style);
+  };
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', hideGoogleBar);
+  } else {
+    hideGoogleBar();
+  }
+})();
