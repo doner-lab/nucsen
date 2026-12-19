@@ -849,5 +849,40 @@ div.container-n.py-14 > div.grid.md\:grid-cols-4:nth-of-type(1) > div:nth-of-typ
 
   <script src="assets/js/main.js?v=14"></script>
 
+  <!-- JSON-LD: BreadcrumbList + ItemList -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://doner-lab.github.io/nucsen/"},
+          {"@type": "ListItem", "position": 2, "name": "Products", "item": "https://doner-lab.github.io/nucsen/products.html"}
+        ]
+      },
+      {
+        "@type": "ItemList",
+        "name": "Nucsen Product Categories",
+        "description": "12 categories of industrial instrumentation and panel meters by Nucsen.",
+        "numberOfItems": 12,
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Voltage / Current Meters", "item": "https://doner-lab.github.io/nucsen/products.html#vi"},
+          {"@type": "ListItem", "position": 2, "name": "Power / Multi-Function Meters", "item": "https://doner-lab.github.io/nucsen/products.html#power"},
+          {"@type": "ListItem", "position": 3, "name": "Temperature Controllers", "item": "https://doner-lab.github.io/nucsen/products.html#temp"},
+          {"@type": "ListItem", "position": 4, "name": "Pressure / Vacuum Meters", "item": "https://doner-lab.github.io/nucsen/products.html#press"},
+          {"@type": "ListItem", "position": 5, "name": "Flow / Totalizer Meters", "item": "https://doner-lab.github.io/nucsen/products.html#flow"},
+          {"@type": "ListItem", "position": 6, "name": "Counters / RPM Meters", "item": "https://doner-lab.github.io/nucsen/products.html#counter"},
+          {"@type": "ListItem", "position": 7, "name": "Signal Isolators / Transmitters", "item": "https://doner-lab.github.io/nucsen/products.html#iso"},
+          {"@type": "ListItem", "position": 8, "name": "MODBUS / RS-485 Communication", "item": "https://doner-lab.github.io/nucsen/products.html#comm"},
+          {"@type": "ListItem", "position": 9, "name": "Resistance / Potentiometer Meters", "item": "https://doner-lab.github.io/nucsen/products.html#resist"},
+          {"@type": "ListItem", "position": 10, "name": "Load Cell / Strain Gauge Indicators", "item": "https://doner-lab.github.io/nucsen/products.html#loadcell"},
+          {"@type": "ListItem", "position": 11, "name": "Dot-Matrix Displays", "item": "https://doner-lab.github.io/nucsen/products.html#display"},
+          {"@type": "ListItem", "position": 12, "name": "Sensors & Accessories", "item": "https://doner-lab.github.io/nucsen/products.html#sensor"}
+        ]
+      }
+    ]
+  }
+  </script>
 </body>
 </html>

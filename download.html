@@ -536,5 +536,26 @@ href="https://www.alstc.com/manual-en/APM_en.pdf" target="_blank" rel="noopener"
 
   <script src="assets/js/main.js?v=14"></script>
 
+  <!-- JSON-LD: BreadcrumbList + CollectionPage -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://doner-lab.github.io/nucsen/"},
+          {"@type": "ListItem", "position": 2, "name": "Downloads", "item": "https://doner-lab.github.io/nucsen/download.html"}
+        ]
+      },
+      {
+        "@type": "CollectionPage",
+        "name": "Downloads — Datasheets, Manuals, CE Certificates",
+        "url": "https://doner-lab.github.io/nucsen/download.html",
+        "about": {"@type": "Thing", "name": "Product Documentation and Technical Resources"}
+      }
+    ]
+  }
+  </script>
 </body>
 </html>

@@ -3,7 +3,19 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Article Loading… | Nucsen Solutions</title>
+  <title>Industry Case Studies & Technical Articles | Nucsen Solutions</title>
+  <meta name="description" content="Real-world industrial instrumentation case studies and technical application notes from Nucsen — voltage meters, power analyzers, temperature controllers, pressure transmitters, signal isolators in 10 industries." />
+  <link rel="canonical" href="https://doner-lab.github.io/nucsen/blog-post.html" />
+  <!-- Open Graph (initial; dynamically updated by JS) -->
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Industry Case Studies & Technical Articles | Nucsen Solutions" />
+  <meta property="og:description" content="Real-world industrial instrumentation case studies and technical application notes from Nucsen." />
+  <meta property="og:url" content="https://doner-lab.github.io/nucsen/blog-post.html" />
+  <meta property="og:image" content="https://doner-lab.github.io/nucsen/assets/images/solutions/machine-building.jpg" />
+  <meta property="og:site_name" content="Nucsen — Alish Technology" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Industry Case Studies | Nucsen" />
+  <meta name="twitter:description" content="Real-world industrial instrumentation case studies from Nucsen." />
   <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -353,6 +365,59 @@ div.container-n.py-14 > div.grid.md\:grid-cols-4:nth-of-type(1) > div:nth-of-typ
         const catLabel = catObj ? catObj.label : post.category;
         const related = d.posts.filter(p => p.category === post.category && p.id !== post.id).slice(0, 3);
         document.title = post.title + ' | Nucsen Solutions';
+
+        // Dynamically update meta tags for SEO / social sharing
+        const fullUrl = window.location.origin + window.location.pathname + '?id=' + id;
+        const ogImg = (post.cover && post.cover.startsWith('http')) ? post.cover : (window.location.origin + '/' + post.cover);
+        const shortDesc = (post.excerpt || '').substring(0, 155) + ((post.excerpt || '').length > 155 ? '…' : '');
+        function setMeta(selector, attr, val) {
+          var el = document.querySelector(selector);
+          if (el) { if (attr) el.setAttribute(attr, val); else el.textContent = val; }
+          else {
+            el = document.createElement('meta');
+            if (attr) el.setAttribute(attr, val); else el.textContent = val;
+            document.head.appendChild(el);
+          }
+        }
+        setMeta('meta[name="description"]', 'content', shortDesc);
+        setMeta('link[rel="canonical"]', 'href', fullUrl);
+        setMeta('meta[property="og:title"]', 'content', post.title);
+        setMeta('meta[property="og:description"]', 'content', shortDesc);
+        setMeta('meta[property="og:url"]', 'content', fullUrl);
+        setMeta('meta[property="og:image"]', 'content', ogImg);
+        setMeta('meta[name="twitter:title"]', 'content', post.title);
+        setMeta('meta[name="twitter:description"]', 'content', shortDesc);
+
+        // JSON-LD Article schema (dynamic — generated per article)
+        var existingLd = document.querySelector('script[data-article-ld]');
+        if (existingLd) existingLd.remove();
+        var ld = document.createElement('script');
+        ld.type = 'application/ld+json';
+        ld.setAttribute('data-article-ld', '');
+        var catObj = d.categories.find(function(c){ return c.id === post.category; });
+        ld.textContent = JSON.stringify({
+          "@context": "https://schema.org",
+          "@type": "BlogPosting",
+          "headline": post.title,
+          "description": shortDesc,
+          "image": (post.cover && post.cover.startsWith('http')) ? post.cover : (window.location.origin + '/' + post.cover),
+          "datePublished": post.date,
+          "dateModified": post.date,
+          "author": {"@type": "Organization", "name": "Nucsen"},
+          "publisher": {
+            "@type": "Organization",
+            "name": "Nucsen",
+            "logo": {"@type": "ImageObject", "url": window.location.origin + "/assets/images/logo.svg"}
+          },
+          "mainEntityOfPage": {
+            "@type": "WebPage",
+            "@id": fullUrl
+          },
+          "articleSection": catObj ? catObj.label : post.category,
+          "keywords": (post.tags || []).join(", ")
+        });
+        document.head.appendChild(ld);
+
         area.innerHTML = `
           <article>
             <!-- HERO -->
