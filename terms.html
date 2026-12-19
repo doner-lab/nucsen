@@ -26,7 +26,203 @@
 </head>
 <body>
   <header class="site-header">
-    <!-- TOPBAR PLACEHOLDER -->
+    <!-- Utility Bar (minimal) -->
+    <div class="h-9 bg-[#f5f5f5] border-b border-brand-line text-xs text-brand-mid hidden md:block">
+      <div class="container-n flex items-center justify-end h-full">
+        <!-- Language Selector -->
+        <div class="relative group">
+          <button class="flex items-center gap-1 hover:text-brand-red font-medium">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+            <span id="currentLang">English</span>
+            <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="absolute right-0 top-full mt-1 bg-white border border-brand-line shadow-lg rounded-sm min-w-[220px] z-50 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-150">
+            <a href="#" class="block px-4 py-2 hover:bg-brand-soft hover:text-brand-red font-medium" data-lang="en">🇬🇧 English</a>
+            <a href="#" class="block px-4 py-2 hover:bg-brand-soft hover:text-brand-red" data-lang="zh-CN">🇨🇳 简体中文</a>
+            <a href="#" class="block px-4 py-2 hover:bg-brand-soft hover:text-brand-red" data-lang="th">🇹🇭 ไทย</a>
+            <a href="#" class="block px-4 py-2 hover:bg-brand-soft hover:text-brand-red" data-lang="id">🇮🇩 Bahasa Indonesia</a>
+            <a href="#" class="block px-4 py-2 hover:bg-brand-soft hover:text-brand-red" data-lang="ms">🇲🇾 Bahasa Melayu</a>
+            <a href="#" class="block px-4 py-2 hover:bg-brand-soft hover:text-brand-red" data-lang="vi">🇻🇳 Tiếng Việt</a>
+            <a href="#" class="block px-4 py-2 hover:bg-brand-soft hover:text-brand-red" data-lang="es">🇪🇸 Español</a>
+            <a href="#" class="block px-4 py-2 hover:bg-brand-soft hover:text-brand-red" data-lang="pt">🇧🇷 Português</a>
+            <a href="#" class="block px-4 py-2 hover:bg-brand-soft hover:text-brand-red" data-lang="de">🇩🇪 Deutsch</a>
+            <a href="#" class="block px-4 py-2 hover:bg-brand-soft hover:text-brand-red" data-lang="fr">🇫🇷 Français</a>
+            <a href="#" class="block px-4 py-2 hover:bg-brand-soft hover:text-brand-red" data-lang="hi">🇮🇳 हिन्दी</a>          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Nav Row -->
+    <div class="h-[68px] border-b border-brand-line bg-white">
+      <div class="container-n flex items-center justify-between h-full">
+        <a href="index.html" class="flex items-center gap-2 font-extrabold text-brand-dark text-xl">
+          <span class="inline-flex w-9 h-9 rounded-sm bg-brand-red items-center justify-center font-black text-white">N</span>
+          Nucsen
+        </a>
+
+        <nav class="hidden md:flex items-center h-full">
+          <ul class="flex items-center h-full text-[14px] font-bold">
+
+            <!-- ============================================= -->
+            <!-- PRODUCTS — Text-only nested mega-menu         -->
+            <!-- ============================================= -->
+            <li class="nav-item nav-products">
+              <a class="nav-trigger" href="products.html">Products<span class="nav-arrow">▾</span></a>
+              <div class="mega-menu">
+                <div class="mega-menu-body">
+                  <div class="container-n py-8">
+                    <div class="mega-3col">
+                      <div><a href="products.html#vi" class="mega-icon-link"><span class="mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></svg></span>Voltage / Current Meters</a></div>
+                      <div><a href="products.html#power" class="mega-icon-link"><span class="mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V12M9 20V6M14 20V12M19 20V8"/></svg></span>Power / Multi-Function</a></div>
+                      <div><a href="products.html#temp" class="mega-icon-link"><span class="mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4a2 2 0 0 0-4 0v10.5a4 4 0 1 0 4 0Z"/><circle cx="12" cy="17" r="1.5" fill="currentColor" stroke="none"/></svg></span>Temperature Controllers</a></div>
+                      <div><a href="products.html#press" class="mega-icon-link"><span class="mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"/><path d="M12 12 16 8"/></svg></span>Pressure / Vacuum</a></div>
+                      <div><a href="products.html#flow" class="mega-icon-link"><span class="mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h3M8 14h3M12 10h3M16 14h3M19 10l-2-2M19 10l-2 2"/></svg></span>Flow / Totalizer</a></div>
+                      <div><a href="products.html#counter" class="mega-icon-link"><span class="mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 14a9 9 0 1 1 18 0"/><path d="M12 14 16 10"/><path d="M12 14v3"/></svg></span>Counters / RPM / Freq</a></div>
+                      <div><a href="products.html#iso" class="mega-icon-link"><span class="mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="7" height="12" rx="1"/><rect x="14" y="6" width="7" height="12" rx="1"/><path d="M10 12h4"/></svg></span>Signal Isolators</a></div>
+                      <div><a href="products.html#comm" class="mega-icon-link"><span class="mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h2M17 12h2M8 8v8M16 8v8M10 6v12M14 6v12"/></svg></span>MODBUS / RS-485</a></div>
+                      <div><a href="products.html#resist" class="mega-icon-link"><span class="mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h2l2-4 3 8 3-8 3 8 2-4h3"/></svg></span>Resistance / Potentio</a></div>
+                      <div><a href="products.html#loadcell" class="mega-icon-link"><span class="mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v8M6 12h12M8 16l4 4 4-4"/></svg></span>Load Cell / Strain</a></div>
+                      <div><a href="products.html#display" class="mega-icon-link"><span class="mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="13" rx="1.5"/><path d="M7 10h2M11 10h2M15 10h2M7 14h2M11 14h2M15 14h2"/></svg></span>Dot-Matrix Displays</a></div>
+                      <div><a href="products.html#sensor" class="mega-icon-link"><span class="mega-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="2.5"/><path d="M7 7a7 7 0 0 1 10 0M4 4a11 11 0 0 1 16 0"/></svg></span>Sensors &amp; Accessories</a></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- ============================================= -->
+            <!-- SOLUTIONS — Image tiles                        -->
+            <!-- ============================================= -->
+            <li class="nav-item nav-solutions">
+              <a class="nav-trigger" href="blog.html">Solutions<span class="nav-arrow">▾</span></a>
+              <div class="mega-menu">
+                <div class="mega-menu-body">
+                  <div class="container-n py-6">
+                    <h3 class="text-[11px] font-bold tracking-[.18em] text-brand-muted uppercase mb-3">Industry / Application</h3>
+                    <div class="grid grid-cols-5 gap-3 mb-6">
+                      <a href="blog.html?cat=machine-building" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/solutions/machine-building.jpg')"></div><div class="solution-label">Machine Building</div></a>
+                      <a href="blog.html?cat=steel-mills" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/solutions/steel-mills.jpg')"></div><div class="solution-label">Steel Mills</div></a>
+                      <a href="blog.html?cat=power-generation" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/solutions/power-generation.jpg')"></div><div class="solution-label">Power Generation</div></a>
+                      <a href="blog.html?cat=water-treatment" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/solutions/water-treatment.jpg')"></div><div class="solution-label">Water Treatment</div></a>
+                      <a href="blog.html?cat=petrochemical" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/solutions/petrochemical.jpg')"></div><div class="solution-label">Petrochemical</div></a>
+                      <a href="blog.html?cat=semiconductor" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/solutions/semiconductor.jpg')"></div><div class="solution-label">Semiconductor</div></a>
+                      <a href="blog.html?cat=food-pharma" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/solutions/food-pharma.jpg')"></div><div class="solution-label">Food / Pharma</div></a>
+                      <a href="blog.html?cat=metal-processing" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/solutions/metal-processing.jpg')"></div><div class="solution-label">Metal Processing</div></a>
+                      <a href="blog.html?cat=battery-testing" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/solutions/battery-testing.jpg')"></div><div class="solution-label">Battery Testing</div></a>
+                      <a href="blog.html?cat=mining" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/solutions/mining.jpg')"></div><div class="solution-label">Mining &amp; Heavy Eq.</div></a>
+                    </div>
+                    <div class="border-t border-brand-line pt-4 text-sm flex flex-wrap gap-x-6 gap-y-2">
+                      <a href="contact.html" class="hover:text-brand-red">✉️ Ask an Engineer</a>
+                      <a href="contact.html" class="hover:text-brand-red">💰 Price Inquiry</a>
+                      <a href="contact.html" class="hover:text-brand-red">🧪 Free Trial Unit</a>
+                      <a href="contact.html" class="hover:text-brand-red">📦 Request Sample</a>
+                      <a href="blog.html" class="hover:text-brand-red">📚 Case Studies</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- ============================================= -->
+            <!-- DOWNLOADS — 6 image tiles                      -->
+            <!-- ============================================= -->
+            <li class="nav-item nav-downloads">
+              <a class="nav-trigger" href="download.html">Downloads<span class="nav-arrow">▾</span></a>
+              <div class="mega-menu">
+                <div class="mega-menu-body">
+                  <div class="container-n py-6 grid grid-cols-6 gap-3">
+                    <a href="download.html" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/categories/display.jpg')"></div><div class="solution-label">Catalogs</div></a>
+                    <a href="download.html" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/categories/power.jpg')"></div><div class="solution-label">Datasheets</div></a>
+                    <a href="download.html" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/categories/comm.jpg')"></div><div class="solution-label">Operation Manuals</div></a>
+                    <a href="download.html" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/categories/sensor.jpg')"></div><div class="solution-label">Dimension Drawings</div></a>
+                    <a href="download.html" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/products/D01-AM5H-F.jpg"></div><div class="solution-label">CE Certificates</div></a>
+                    <a href="download.html" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/products/GT.jpg"></div><div class="solution-label">MODBUS Protocol</div></a>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- ============================================= -->
+            <!-- SUPPORT — 3 image tiles + sublinks             -->
+            <!-- ============================================= -->
+            <li class="nav-item nav-support">
+              <a class="nav-trigger" href="#">Support<span class="nav-arrow">▾</span></a>
+              <div class="mega-menu">
+                <div class="mega-menu-body">
+                  <div class="container-n py-6">
+                    <div class="grid grid-cols-5 gap-3 mb-6">
+                      <a href="contact.html" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/solutions/machine-building.jpg')"></div><div class="solution-label">Product User Support</div></a>
+                      <a href="contact.html" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/categories/sensor.jpg')"></div><div class="solution-label">Free Trial Unit</div></a>
+                      <a href="contact.html" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/products/GR5.jpg"></div><div class="solution-label">Demo / Test Request</div></a>
+                      <a href="#" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/solutions/machine-building.jpg')"></div><div class="solution-label">Repair Service</div></a>
+                      <a href="download.html" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/categories/display.jpg')"></div><div class="solution-label">Certified Models</div></a>
+                    </div>
+                    <div class="border-t border-brand-line pt-4 text-sm flex flex-wrap gap-x-6 gap-y-2">
+                      <span class="text-brand-mid">📞 +886-2-8686-5330 (Mon–Fri 09:00–18:00 GMT+8)</span>
+                      <a href="mailto:sales@nucsen.com" class="hover:text-brand-red">✉️ sales@nucsen.com</a>
+                      <a href="download.html" class="hover:text-brand-red">📚 All Manuals</a>
+                      <a href="#" class="hover:text-brand-red">🔧 Repair Request</a>
+                      <a href="#" class="hover:text-brand-red">📖 General Catalog</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- ============================================= -->
+            <!-- ABOUT US — 5 image tiles + sublinks            -->
+            <!-- ============================================= -->
+            <li class="nav-item nav-about">
+              <a class="nav-trigger" href="about.html">About Us<span class="nav-arrow">▾</span></a>
+              <div class="mega-menu">
+                <div class="mega-menu-body">
+                  <div class="container-n py-6">
+                    <div class="grid grid-cols-5 gap-3 mb-6">
+                      <a href="about.html" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/products/FF11-Pressure-BPS.jpg"></div><div class="solution-label">Corporate Overview</div></a>
+                      <a href="about.html" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/solutions/machine-building.jpg')"></div><div class="solution-label">Our Technology</div></a>
+                      <a href="about.html" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/products/D01-AM5H-F.jpg"></div><div class="solution-label">Manufacturing</div></a>
+                      <a href="about.html#oem" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/products/GR5.jpg"></div><div class="solution-label">OEM / ODM Service</div></a>
+                      <a href="#" class="solution-tile"><div class="solution-img" style="background-image:url('assets/images/solutions/machine-building.jpg')"></div><div class="solution-label">Certifications</div></a>
+                    </div>
+                    <div class="border-t border-brand-line pt-4 text-sm flex flex-wrap gap-x-6 gap-y-2">
+                      <a href="contact.html" class="hover:text-brand-red">Contact Us</a>
+                      <a href="#" class="hover:text-brand-red">Global Offices</a>
+                      <a href="#" class="hover:text-brand-red">Trade Shows</a>
+                      <a href="#" class="hover:text-brand-red">Careers</a>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </li>
+
+            <!-- ============================================= -->
+            <!-- CONTACT US — Plain CTA button                  -->
+            <!-- ============================================= -->
+            <li class="nav-item ml-3">
+              <a class="btn btn-primary" href="contact.html">Contact Us</a>
+            </li>
+
+          </ul>
+        </nav>
+
+        <!-- Mobile toggle -->
+        <button class="md:hidden inline-flex w-10 h-10 items-center justify-center rounded border border-brand-line text-brand-dark" data-nav-toggle aria-label="Menu">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18" stroke-linecap="round"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile menu drawer -->
+    <div class="mobile-menu md:hidden border-t border-brand-line bg-white" data-nav-menu>
+      <div class="container-n py-4 flex flex-col gap-1 text-sm font-semibold">
+        <a href="products.html" class="py-2 border-b border-brand-line">Products</a>
+        <a href="blog.html" class="py-2 border-b border-brand-line">Solutions</a>
+        <a href="download.html" class="py-2 border-b border-brand-line">Downloads</a>
+        <a href="#" class="py-2 border-b border-brand-line">Support</a>
+        <a href="about.html" class="py-2 border-b border-brand-line">About Us</a>
+        <a href="contact.html" class="btn btn-primary mt-2 justify-center">Contact Us</a>
+      </div>
+    </div>
   </header>
 
   <section class="relative bg-gradient-to-br from-brand-charcoal to-gray-800 text-white py-14 md:py-20">
