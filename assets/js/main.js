@@ -336,7 +336,7 @@ if (slides.length > 1) {
   if (btn) {
     var paint = function () {
       btn.classList.toggle('muted', muted);
-      btn.textContent = muted ? '馃攪' : '馃攰';
+      btn.textContent = muted ? '🔊' : '🔇';
     };
     paint();
     btn.addEventListener('click', function (e) {
