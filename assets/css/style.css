@@ -1065,3 +1065,84 @@ body.is-mega-open::before {
 @media (min-width: 1024px) {
   .prod-cat-label { font-size: 12.5px; }
 }
+/* ============ PROD CAT CARD ANIMATION ============ */
+.prod-cat-card { will-change: transform; transition: transform .3s cubic-bezier(.2,.85,.35,1.25), border-color .2s ease, box-shadow .3s ease; }
+.prod-cat-card:hover { transform: translateY(-6px) scale(1.06); border-color: var(--brand-red); box-shadow: 0 18px 42px rgba(220,0,47,.16), 0 4px 14px rgba(0,0,0,.08); z-index: 2; }
+.prod-cat-ic { transition: transform .3s cubic-bezier(.2,.85,.35,1.25), box-shadow .3s ease; }
+.prod-cat-card:hover .prod-cat-ic { transform: scale(1.14); box-shadow: 0 0 0 4px rgba(220,0,47,.10); }
+.prod-cat-card:hover .prod-cat-ic svg { filter: drop-shadow(0 0 5px rgba(220,0,47,.5)); }
+.prod-cat-ic svg { width: 24px; height: 24px; }
+
+/* vi 鈥?lightning draw + sparks */
+.ic-vi .bolt-draw { stroke-dasharray: 62; animation: boltDraw 2.8s ease-in-out infinite; }
+.ic-vi .spark { opacity: 0; animation: sparkBlink 2.8s linear infinite; }
+.ic-vi .s2 { animation-delay: 1.4s; }
+@keyframes boltDraw { 0% { stroke-dashoffset: 62; } 45% { stroke-dashoffset: 0; } 72% { stroke-dashoffset: 0; opacity: 1; } 88% { opacity: .35; } 100% { stroke-dashoffset: -62; opacity: 1; } }
+@keyframes sparkBlink { 0%, 40%, 60%, 100% { opacity: 0; } 46%, 54% { opacity: 1; } }
+
+/* power 鈥?pulsing bars */
+.ic-power .bar { transform-box: fill-box; transform-origin: 50% 100%; animation: barPulse 1.6s ease-in-out infinite; }
+.ic-power .b2 { animation-delay: .2s; } .ic-power .b3 { animation-delay: .4s; } .ic-power .b4 { animation-delay: .6s; }
+@keyframes barPulse { 0%, 100% { transform: scaleY(.45); } 50% { transform: scaleY(1); } }
+
+/* temp 鈥?mercury rises */
+.ic-temp .mercury { stroke-dasharray: 7; animation: mercuryRise 2.6s ease-in-out infinite; }
+.ic-temp .bulb { animation: bulbPulse 2.6s ease-in-out infinite; }
+@keyframes mercuryRise { 0%, 100% { stroke-dashoffset: 7; } 55% { stroke-dashoffset: 0; } 75% { stroke-dashoffset: 0; } }
+@keyframes bulbPulse { 0%, 100% { opacity: .45; } 60%, 75% { opacity: 1; } }
+
+/* press 鈥?sweeping needle */
+.ic-press .needle { transform-box: view-box; transform-origin: 12px 12px; animation: needleSweep 3s ease-in-out infinite; }
+@keyframes needleSweep { 0%, 100% { transform: rotate(-95deg); } 50% { transform: rotate(25deg); } }
+
+/* flow 鈥?streaming dashes */
+.ic-flow .flow-l { stroke-dasharray: 4 3; animation: flowMove 1.1s linear infinite; }
+.ic-flow .f2 { animation-delay: -.35s; } .ic-flow .f3 { animation-delay: -.7s; }
+@keyframes flowMove { to { stroke-dashoffset: -14; } }
+
+/* counter 鈥?spinning hand */
+.ic-counter .hand { transform-box: view-box; transform-origin: 12px 14px; animation: handSpin 3.2s cubic-bezier(.6,.05,.4,.95) infinite; }
+@keyframes handSpin { to { transform: rotate(360deg); } }
+
+/* iso 鈥?signal crossing the barrier */
+.ic-iso .iso-pulse { stroke-dasharray: 3 3; animation: isoMove 1.2s linear infinite; }
+.ic-iso .blk1 { animation: blockGlow 2.4s ease-in-out infinite; }
+.ic-iso .blk2 { animation: blockGlow 2.4s ease-in-out 1.2s infinite; }
+@keyframes isoMove { to { stroke-dashoffset: -12; } }
+@keyframes blockGlow { 0%, 100% { opacity: .55; } 50% { opacity: 1; } }
+
+/* comm 鈥?equalizer data bars */
+.ic-comm .eq { transform-box: fill-box; transform-origin: 50% 100%; animation: barPulse 1.2s ease-in-out infinite; }
+.ic-comm .e2 { animation-delay: .15s; } .ic-comm .e3 { animation-delay: .3s; } .ic-comm .e4 { animation-delay: .45s; }
+
+/* resist 鈥?waveform drawing through */
+.ic-resist .wave { stroke-dasharray: 42; animation: waveDraw 3s linear infinite; }
+@keyframes waveDraw { 0% { stroke-dashoffset: 42; } 55% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -42; } }
+
+/* loadcell 鈥?pressing arrow */
+.ic-loadcell .press-arrow { transform-box: fill-box; animation: loadPress 1.8s ease-in-out infinite; }
+@keyframes loadPress { 0%, 100% { transform: translateY(-1.5px); } 50% { transform: translateY(2px); } }
+
+/* display 鈥?scanning dots */
+.ic-display .dot { opacity: .15; animation: dotScan 2.4s linear infinite; }
+.ic-display .d2 { animation-delay: .2s; } .ic-display .d3 { animation-delay: .4s; }
+.ic-display .d4 { animation-delay: .6s; } .ic-display .d5 { animation-delay: .8s; } .ic-display .d6 { animation-delay: 1s; }
+@keyframes dotScan { 0%, 100% { opacity: .15; } 30% { opacity: 1; } 60% { opacity: 1; } }
+
+/* sensor 鈥?radar ping */
+.ic-sensor .radar { transform-box: fill-box; transform-origin: center; animation: radarPing 2.2s ease-out infinite; opacity: 0; }
+.ic-sensor .r2 { animation-delay: .55s; } .ic-sensor .r3 { animation-delay: 1.1s; } .ic-sensor .r4 { animation-delay: 1.65s; }
+@keyframes radarPing { 0% { opacity: 0; transform: scale(.35); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.12); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ic-vi .bolt-draw, .ic-vi .spark, .ic-power .bar, .ic-temp .mercury, .ic-temp .bulb,
+  .ic-press .needle, .ic-flow .flow-l, .ic-counter .hand, .ic-iso .iso-pulse, .ic-iso .block,
+  .ic-comm .eq, .ic-resist .wave, .ic-loadcell .press-arrow, .ic-display .dot, .ic-sensor .radar { animation: none; }
+  .ic-display .dot { opacity: 1; }
+}
+
+/* sound toggle */
+.card-sound-wrap { display: inline-flex; align-items: center; }
+.card-sound-toggle { border: 1px solid var(--brand-line); background: #fff; border-radius: 9999px; width: 34px; height: 34px; display: inline-flex; align-items: center; justify-content: center; font-size: 15px; cursor: pointer; transition: border-color .2s, transform .2s; margin-left: .75rem; }
+.card-sound-toggle:hover { border-color: var(--brand-red); transform: scale(1.08); }
+.card-sound-toggle.muted { opacity: .55; filter: grayscale(1); }

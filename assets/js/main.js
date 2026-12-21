@@ -1,4 +1,4 @@
-﻿/* =============== Nucsen — JS =============== */
+/* =============== Nucsen — JS =============== */
 
 // 1. Mobile nav
 document.addEventListener('click', e => {
@@ -286,5 +286,65 @@ if (slides.length > 1) {
     document.addEventListener('DOMContentLoaded', hideGoogleBar);
   } else {
     hideGoogleBar();
+  }
+})();
+
+
+/* ============ CARD HOVER SOUND (WebAudio, no audio files) ============
+   Short synth blip on hovering a homepage product-category card.
+   Pitch rises per card (pentatonic-ish scale). Browsers require one
+   user gesture before audio can start; before that, hover stays silent. */
+(function () {
+  var ctx = null;
+  var unlocked = false;
+  var muted = false;
+  try { muted = localStorage.getItem('nucsen-card-sound') === 'off'; } catch (e) {}
+  var NOTES = [523.25, 587.33, 659.25, 783.99, 880.00, 987.77, 1046.5, 1174.7, 1318.5, 1568.0, 1760.0, 2093.0];
+
+  function ensureCtx() {
+    if (!ctx) {
+      try { ctx = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { ctx = null; return; }
+    }
+    if (ctx && ctx.state === 'suspended') { ctx.resume().catch(function () {}); }
+  }
+  document.addEventListener('pointerdown', function () { ensureCtx(); unlocked = true; }, { passive: true });
+  document.addEventListener('keydown', function () { ensureCtx(); unlocked = true; }, { passive: true });
+
+  function blip(i) {
+    if (muted || !ctx || !unlocked || ctx.state !== 'running') return;
+    try {
+      var t = ctx.currentTime;
+      var o = ctx.createOscillator();
+      var g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(NOTES[i % NOTES.length], t);
+      o.frequency.exponentialRampToValueAtTime(NOTES[i % NOTES.length] * 1.6, t + 0.09);
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(0.10, t + 0.02);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
+      o.connect(g); g.connect(ctx.destination);
+      o.start(t); o.stop(t + 0.24);
+    } catch (e) {}
+  }
+
+  var cards = document.querySelectorAll('.prod-cat-card');
+  cards.forEach(function (card, i) {
+    card.addEventListener('mouseenter', function () { ensureCtx(); blip(i); });
+  });
+
+  var btn = document.getElementById('cardSoundToggle');
+  if (btn) {
+    var paint = function () {
+      btn.classList.toggle('muted', muted);
+      btn.textContent = muted ? '馃攪' : '馃攰';
+    };
+    paint();
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      muted = !muted;
+      try { localStorage.setItem('nucsen-card-sound', muted ? 'off' : 'on'); } catch (e) {}
+      if (!muted) { ensureCtx(); unlocked = true; blip(0); }
+      paint();
+    });
   }
 })();
