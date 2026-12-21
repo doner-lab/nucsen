@@ -584,7 +584,7 @@ body {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: var(--brand-mid);
+  color: var(--brand-red);
   transition: color .15s ease;
 }
 .mega-ic svg { width: 20px; height: 20px; display: block; }
@@ -813,7 +813,7 @@ body.is-mega-open::before {
   align-items: center;
   justify-content: center;
   margin-right: 10px;
-  color: var(--brand-mid);
+  color: var(--brand-red);
   transition: color .12s ease, transform .12s ease;
 }
 .prod-sidebar-link .psi-icon svg { width: 18px; height: 18px; display: block; }
