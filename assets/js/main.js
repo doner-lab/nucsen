@@ -331,3 +331,126 @@ if (slides.length > 1) {
     card.addEventListener('mouseenter', function () { ensureCtx(); blip(i); });
   });
 })();
+
+/* ============ PRODUCT CARD LIVE LED READOUT ============ */
+(function () {
+  var cards = document.querySelectorAll('.prod-card');
+  if (!cards.length || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var configs = {
+    vi: { units: ['V', 'A'], decimals: 2 },
+    power: { units: ['kW'], decimals: 1 },
+    temp: { units: ['\u00B0C'], decimals: 1 },
+    press: { units: ['bar'], decimals: 2 },
+    flow: { units: ['L/min', 'm\u00B3/h'], decimals: 1 },
+    counter: { units: ['Hz', 'rpm'], decimals: 0 },
+    iso: { units: ['mA', 'V'], decimals: 2 },
+    comm: { units: ['%'], decimals: 0 },
+    resist: { units: ['\u03A9', '%'], decimals: 1 },
+    loadcell: { units: ['kg', 't'], decimals: 2 },
+    display: { units: [''], decimals: 0 },
+    sensor: { units: ['mm'], decimals: 2 }
+  };
+  var digitMap = {
+    '0': 'abcdef', '1': 'bc', '2': 'abdeg', '3': 'abcdg', '4': 'bcfg',
+    '5': 'acdfg', '6': 'acdefg', '7': 'abc', '8': 'abcdefg', '9': 'abcdfg'
+  };
+  var segmentPaths = {
+    a: 'M8 4 12 0h12l4 4-4 4H12Z',
+    g: 'M8 32l4-4h12l4 4-4 4H12Z',
+    d: 'M8 60l4-4h12l4 4-4 4H12Z',
+    f: 'M4 8l4 4v16l-4 4-4-4V12Z',
+    b: 'M32 8l-4 4v16l4 4 4-4V12Z',
+    e: 'M4 36l4 4v16l-4 4-4-4V40Z',
+    c: 'M32 36l-4 4v16l4 4 4-4V40Z'
+  };
+  var svgNS = 'http://www.w3.org/2000/svg';
+
+  function createDigit() {
+    var svg = document.createElementNS(svgNS, 'svg');
+    svg.setAttribute('viewBox', '0 0 36 64');
+    svg.setAttribute('class', 'led-digit');
+    Object.keys(segmentPaths).forEach(function (key) {
+      var path = document.createElementNS(svgNS, 'path');
+      path.setAttribute('d', segmentPaths[key]);
+      path.setAttribute('data-segment', key);
+      svg.appendChild(path);
+    });
+    return svg;
+  }
+
+  function setDigit(svg, char) {
+    var active = digitMap[char] || '';
+    svg.querySelectorAll('path').forEach(function (path) {
+      path.classList.toggle('on', active.indexOf(path.getAttribute('data-segment')) !== -1);
+    });
+  }
+
+  function createState(card) {
+    var article = card.closest('article[id]');
+    var cfg = configs[article ? article.id : 'vi'] || configs.vi;
+    var overlay = document.createElement('span');
+    overlay.className = 'led-sim';
+    overlay.setAttribute('aria-hidden', 'true');
+    var readout = document.createElement('span');
+    readout.className = 'led-readout';
+    var digits = [];
+    var dots = [];
+    for (var i = 0; i < 5; i++) {
+      var holder = document.createElement('span');
+      holder.className = 'led-char';
+      var digit = createDigit();
+      var dot = document.createElement('i');
+      dot.className = 'led-decimal';
+      holder.appendChild(digit);
+      holder.appendChild(dot);
+      readout.appendChild(holder);
+      digits.push(digit);
+      dots.push(dot);
+    }
+    var unit = document.createElement('span');
+    unit.className = 'led-unit';
+    readout.appendChild(unit);
+    overlay.appendChild(readout);
+    card.querySelector('.thumb').appendChild(overlay);
+    return { overlay: overlay, readout: readout, digits: digits, dots: dots, unit: unit, cfg: cfg, timer: null };
+  }
+
+  function render(state) {
+    var value = String(Math.floor(Math.random() * 100000)).padStart(5, '0');
+    state.digits.forEach(function (digit, i) { setDigit(digit, value.charAt(i)); });
+    state.dots.forEach(function (dot, i) {
+      dot.classList.toggle('show', state.cfg.decimals > 0 && i === 4 - state.cfg.decimals);
+    });
+    state.unit.textContent = state.cfg.units[Math.floor(Math.random() * state.cfg.units.length)];
+    state.overlay.setAttribute('data-value', value);
+    state.readout.classList.toggle('flicker', Math.random() < 0.12);
+  }
+
+  function start(card) {
+    var state = card._ledState || (card._ledState = createState(card));
+    if (state.timer) return;
+    card.classList.add('led-active');
+    render(state);
+    state.timer = window.setInterval(function () { render(state); }, 160);
+  }
+
+  function stop(card) {
+    var state = card._ledState;
+    if (!state) return;
+    window.clearInterval(state.timer);
+    state.timer = null;
+    card.classList.remove('led-active');
+  }
+
+  cards.forEach(function (card) {
+    var img = card.querySelector('.thumb img');
+    if (!img || /BLV-GM/i.test(img.getAttribute('src') || '')) return;
+    card.addEventListener('mouseenter', function () { start(card); });
+    card.addEventListener('mouseleave', function () { stop(card); });
+    card.addEventListener('focusin', function () { start(card); });
+    card.addEventListener('focusout', function () {
+      if (!card.contains(document.activeElement)) stop(card);
+    });
+  });
+})();
