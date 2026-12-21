@@ -297,8 +297,7 @@ if (slides.length > 1) {
 (function () {
   var ctx = null;
   var unlocked = false;
-  var muted = false;
-  try { muted = localStorage.getItem('nucsen-card-sound') === 'off'; } catch (e) {}
+  var muted = false; /* no toggle UI anymore; kept for the blip guard below */
   var NOTES = [523.25, 587.33, 659.25, 783.99, 880.00, 987.77, 1046.5, 1174.7, 1318.5, 1568.0, 1760.0, 2093.0];
 
   function ensureCtx() {
@@ -331,20 +330,4 @@ if (slides.length > 1) {
   cards.forEach(function (card, i) {
     card.addEventListener('mouseenter', function () { ensureCtx(); blip(i); });
   });
-
-  var btn = document.getElementById('cardSoundToggle');
-  if (btn) {
-    var paint = function () {
-      btn.classList.toggle('muted', muted);
-      btn.textContent = muted ? '🔊' : '🔇';
-    };
-    paint();
-    btn.addEventListener('click', function (e) {
-      e.preventDefault();
-      muted = !muted;
-      try { localStorage.setItem('nucsen-card-sound', muted ? 'off' : 'on'); } catch (e) {}
-      if (!muted) { ensureCtx(); unlocked = true; blip(0); }
-      paint();
-    });
-  }
 })();
