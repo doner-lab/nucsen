@@ -186,7 +186,10 @@ if (slides.length > 1) {
    所有页面下次加载自动同步。
    JS 关闭或 fetch 失败时，保留 HTML 里写死的 footer 作为 fallback。 */
 (function () {
-  var url = 'assets/js/footer-partial.html';
+  var self = document.currentScript;
+  var base = 'assets/js/';
+  if (self && self.src) { base = self.src.replace(/main\.js(\?.*)?$/, ''); }
+  var url = base + 'footer-partial.html';
   fetch(url)
     .then(function (r) { return r.ok ? r.text() : ''; })
     .then(function (html) {
