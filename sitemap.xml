@@ -25,10 +25,9 @@
     <priority>0.6</priority>
   </url>
   <url>
-    <loc>https://doner-lab.github.io/nucsen/download.html</loc>
-    <lastmod>2026-12-21</lastmod>
+    <loc>https://doner-lab.github.io/nucsen/support.html</loc>
     <changefreq>monthly</changefreq>
-    <priority>0.6</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://doner-lab.github.io/nucsen/contact.html</loc>

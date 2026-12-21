@@ -194,6 +194,9 @@ if (slides.length > 1) {
     .then(function (r) { return r.ok ? r.text() : ''; })
     .then(function (html) {
       if (!html) return;
+      if (window.location.pathname.indexOf('/solutions/') !== -1) {
+        html = html.replace(/(href|src)="(?!https?:|#|\/|mailto:|tel:|\.\.\/)([^"]*)"/g, '$1="../$2"');
+      }
       var existing = document.querySelector('footer.site-footer');
       if (existing) { existing.outerHTML = html; }
     })
