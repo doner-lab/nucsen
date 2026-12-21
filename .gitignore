@@ -38,6 +38,9 @@ local-config.js
 *.exe
 install-git-and-init.ps1
 
+# Local tooling: HTML Visual Tweaker extension (local-only, never commit)
+tools/
+
 # Recycle bin of extracted files
 .git_recycle/
 _tmp/
