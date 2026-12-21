@@ -1140,3 +1140,7 @@ body.is-mega-open::before {
   .ic-comm .eq, .ic-resist .wave, .ic-loadcell .press-arrow, .ic-display .dot, .ic-sensor .radar { animation: none; }
   .ic-display .dot { opacity: 1; }
 }
+/* ============ MEGA MENU ICON PAUSE (save CPU when closed) ============ */
+.mega-menu [class*="ic-"] svg [class] { animation-play-state: paused; }
+.nav-item:hover .mega-menu [class*="ic-"] svg [class],
+.nav-item:focus-within .mega-menu [class*="ic-"] svg [class] { animation-play-state: running; }
