@@ -1156,10 +1156,27 @@ body.is-mega-open::before {
 .ic-sensor .r2 { animation-delay: .55s; } .ic-sensor .r3 { animation-delay: 1.1s; } .ic-sensor .r4 { animation-delay: 1.65s; }
 @keyframes radarPing { 0% { opacity: 0; transform: scale(.35); } 35% { opacity: 1; } 100% { opacity: 0; transform: scale(1.12); } }
 
+/* rpm / line-speed — spinning rotor + speed sweep */
+.ic-rpm .rpm-fan { transform-box: view-box; transform-origin: 9px 12px; animation: rpmSpin 2.8s linear infinite; }
+@keyframes rpmSpin { to { transform: rotate(360deg); } }
+.ic-rpm .rpm-sweep { stroke-dasharray: 3 4; opacity: .7; animation: rpmDash 1.6s linear infinite; }
+@keyframes rpmDash { to { stroke-dashoffset: -14; } }
+
+/* potentiometer — wiper arrow adjusting over the resistor wave */
+.ic-potentio .wave { stroke-dasharray: 42; animation: waveDraw 3s linear infinite; }
+.ic-potentio .pot-wiper { transform-box: fill-box; animation: potWiper 2.4s ease-in-out infinite; }
+@keyframes potWiper { 0%, 100% { transform: translateY(-1.5px); } 50% { transform: translateY(1.5px); } }
+
+/* sensors & accessories — transducer body with pulsing signal waves */
+.ic-accessory .sig { animation: sigPulse 2s ease-in-out infinite; }
+.ic-accessory .s2 { animation-delay: .2s; } .ic-accessory .s3 { animation-delay: .4s; }
+@keyframes sigPulse { 0%, 100% { opacity: .3; } 50% { opacity: 1; } }
+
 @media (prefers-reduced-motion: reduce) {
   .ic-vi .bolt-draw, .ic-vi .spark, .ic-power .bar, .ic-temp .mercury, .ic-temp .bulb,
   .ic-press .needle, .ic-flow .flow-l, .ic-counter .hand, .ic-iso .iso-pulse, .ic-iso .block,
-  .ic-comm .eq, .ic-resist .wave, .ic-loadcell .press-arrow, .ic-display .dot, .ic-sensor .radar { animation: none; }
+  .ic-comm .eq, .ic-resist .wave, .ic-loadcell .press-arrow, .ic-display .dot, .ic-sensor .radar,
+  .ic-rpm .rpm-fan, .ic-rpm .rpm-sweep, .ic-potentio .wave, .ic-potentio .pot-wiper, .ic-accessory .sig { animation: none; }
   .ic-display .dot { opacity: 1; }
 }
 /* ============ MEGA MENU ICON PAUSE (save CPU when closed) ============ */
