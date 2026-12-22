@@ -20,7 +20,7 @@
   <script>
     tailwind.config = { theme: { extend: { colors: { brand: { red:'#DC002F', charcoal:'#2E3133', dark:'#333333', mid:'#484B4C', muted:'#707273', line:'#e5e7eb', soft:'#FAFAFA' } } } } }
   </script>
-  <link rel="stylesheet" href="assets/css/style.css?v=34" />
+  <link rel="stylesheet" href="assets/css/style.css?v=35" />
   <!-- SEO: canonical, Open Graph, Twitter Cards -->
   <link rel="canonical" href="https://doner-lab.github.io/nucsen/" />
   <meta property="og:type" content="website" />
@@ -489,7 +489,7 @@ section.section:nth-of-type(5) > div.container-n > div.section-header:nth-of-typ
         </div>
       </div>
 
-      <div class="grid md:grid-cols-4 gap-5">
+      <div class="grid md:grid-cols-4 gap-5 featured-products">
         <a href="assets/pdfs/GMDA.pdf" class="prod-card fade-up">
           <div class="thumb"><img src="assets/images/products/GA5.jpg" alt="AM5H-A V/I Controller" loading="lazy"/></div>
           <div class="prod-card-body">
@@ -560,29 +560,84 @@ section.section:nth-of-type(5) > div.container-n > div.section-header:nth-of-typ
 
   <!-- ==================== NEWS ==================== -->
   <section class="section">
-    <div class="container-n">
+    <div class="container-n news-carousel" data-news-carousel>
       <div class="section-header">
         <div>
           <span class="section-eyebrow">News &amp; Events</span>
-          <h2 class="section-title">Latest from Nucsen</h2>
+          <h2 class="section-title">Industry News &amp; Application Insights</h2>
+        </div>
+        <div class="news-carousel-actions">
+          <span class="news-progress" data-news-status>01 / 12</span>
+          <button type="button" class="news-control" data-news-prev aria-label="Previous industry news" aria-controls="news-list">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+          </button>
+          <button type="button" class="news-control" data-news-next aria-label="Next industry news" aria-controls="news-list">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>
+          </button>
         </div>
       </div>
-      <div class="grid md:grid-cols-4 gap-6">
-        <div class="fade-up">
-          <span class="news-date">December 2026</span><span class="news-cat">NEW</span>
-          <a href="#" class="news-title">AM5H Series Firmware Update — New Math Functions for Dual-Input Models</a>
-        </div>
-        <div class="fade-up">
-          <span class="news-date">November 2026</span><span class="news-cat">PRODUCT</span>
-          <a href="#" class="news-title">New GT Series Slim Isolators — 2000V Isolation in 6 mm DIN Rail Width</a>
-        </div>
-        <div class="fade-up">
-          <span class="news-date">October 2026</span><span class="news-cat">SUPPORT</span>
-          <a href="#" class="news-title">MODBUS RTU Communication Manual v3.0 Released — New Function Codes Added</a>
-        </div>
-        <div class="fade-up">
-          <span class="news-date">September 2026</span><span class="news-cat">CASE STUDY</span>
-          <a href="#" class="news-title">Steel Mill Case Study — LM5 Pressure Controllers Reduce Downtime by 40%</a>
+      <div id="news-list" class="news-viewport" data-news-viewport tabindex="0" role="region" aria-label="Industry news carousel" aria-live="off">
+        <div class="news-track">
+          <article class="news-slide">
+            <div class="news-card-top"><time class="news-date" datetime="2026-12-18">Dec 18, 2026</time><span class="news-cat">POWER</span></div>
+            <h3 class="news-title">Panel-Level Measurement for Modern Switchgear</h3>
+            <p class="news-summary">Feeder-level voltage, current and power readings help operators identify load imbalance and plan maintenance around real operating conditions.</p>
+          </article>
+          <article class="news-slide">
+            <div class="news-card-top"><time class="news-date" datetime="2026-12-11">Dec 11, 2026</time><span class="news-cat">AUTOMATION</span></div>
+            <h3 class="news-title">Connecting Panel Meters to PLC and SCADA Systems</h3>
+            <p class="news-summary">RS-485 MODBUS RTU provides a practical path from field measurements to supervisory dashboards without replacing existing control architecture.</p>
+          </article>
+          <article class="news-slide">
+            <div class="news-card-top"><time class="news-date" datetime="2026-12-04">Dec 04, 2026</time><span class="news-cat">PROCESS</span></div>
+            <h3 class="news-title">Protecting 4–20 mA Loops Across Long Cable Runs</h3>
+            <p class="news-summary">Signal isolation and careful grounding reduce interference between sensors, controllers and remote indicators in electrically noisy installations.</p>
+          </article>
+          <article class="news-slide">
+            <div class="news-card-top"><time class="news-date" datetime="2026-11-27">Nov 27, 2026</time><span class="news-cat">ENERGY</span></div>
+            <h3 class="news-title">Turning Instantaneous Readings into Energy Trends</h3>
+            <p class="news-summary">Power and watt-hour monitoring gives production teams a clearer basis for comparing shifts, production lines and energy-saving measures.</p>
+          </article>
+          <article class="news-slide">
+            <div class="news-card-top"><time class="news-date" datetime="2026-11-20">Nov 20, 2026</time><span class="news-cat">BATTERY</span></div>
+            <h3 class="news-title">Stable DC Measurement on Battery Test Benches</h3>
+            <p class="news-summary">High-resolution voltage and current displays support repeatable charge-discharge testing, while alarm outputs add an independent monitoring layer.</p>
+          </article>
+          <article class="news-slide">
+            <div class="news-card-top"><time class="news-date" datetime="2026-11-13">Nov 13, 2026</time><span class="news-cat">TEMPERATURE</span></div>
+            <h3 class="news-title">Thermocouple or RTD: Matching the Input to the Process</h3>
+            <p class="news-summary">Temperature range, response speed, wiring distance and required stability all influence the choice of sensor and controller configuration.</p>
+          </article>
+          <article class="news-slide">
+            <div class="news-card-top"><time class="news-date" datetime="2026-11-06">Nov 06, 2026</time><span class="news-cat">ELECTRONICS</span></div>
+            <h3 class="news-title">Environmental Monitoring Around Electronics Production</h3>
+            <p class="news-summary">Visible temperature and humidity readings help production teams maintain consistent conditions in assembly, storage and test areas.</p>
+          </article>
+          <article class="news-slide">
+            <div class="news-card-top"><time class="news-date" datetime="2026-10-30">Oct 30, 2026</time><span class="news-cat">WATER</span></div>
+            <h3 class="news-title">Combining Flow Totalization with Pump Monitoring</h3>
+            <p class="news-summary">Flow totals and motor current readings offer complementary insight into water-transfer performance, blockage and changing pump loads.</p>
+          </article>
+          <article class="news-slide">
+            <div class="news-card-top"><time class="news-date" datetime="2026-10-23">Oct 23, 2026</time><span class="news-cat">METALWORKING</span></div>
+            <h3 class="news-title">RPM and Line-Speed Feedback for Production Lines</h3>
+            <p class="news-summary">Local speed indication and programmable alarms help operators detect abnormal motion before product quality or machine safety is affected.</p>
+          </article>
+          <article class="news-slide">
+            <div class="news-card-top"><time class="news-date" datetime="2026-10-16">Oct 16, 2026</time><span class="news-cat">OEM / ODM</span></div>
+            <h3 class="news-title">Designing Private-Label Panels Around Standard Meter Sizes</h3>
+            <p class="news-summary">Standard DIN cutouts, configurable display ranges and customized faceplates give equipment builders a practical route to consistent panel branding.</p>
+          </article>
+          <article class="news-slide">
+            <div class="news-card-top"><time class="news-date" datetime="2026-10-09">Oct 09, 2026</time><span class="news-cat">FOOD &amp; PHARMA</span></div>
+            <h3 class="news-title">Repeatable Thermal Processes Start with Reliable Inputs</h3>
+            <p class="news-summary">Accurate sensor scaling, clear deviation alarms and documented controller settings support consistent oven and process-temperature profiles.</p>
+          </article>
+          <article class="news-slide">
+            <div class="news-card-top"><time class="news-date" datetime="2026-09-30">Sep 30, 2026</time><span class="news-cat">MACHINE BUILDING</span></div>
+            <h3 class="news-title">Alarm Setpoints that Protect without Nuisance Trips</h3>
+            <p class="news-summary">Thoughtful thresholds, hysteresis and alarm-delay settings help machine builders separate meaningful faults from normal start-up fluctuations.</p>
+          </article>
         </div>
       </div>
     </div>
@@ -674,7 +729,7 @@ section.section:nth-of-type(5) > div.container-n > div.section-header:nth-of-typ
     </div>
   </footer>
 
-  <script src="assets/js/main.js?v=18"></script>
+  <script src="assets/js/main.js?v=19"></script>
 
   <!-- JSON-LD Structured Data -->
   <script type="application/ld+json">

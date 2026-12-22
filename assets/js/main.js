@@ -72,6 +72,100 @@ if (slides.length > 1) {
   prevBtn?.addEventListener('click', () => show((idx - 1 + slides.length) % slides.length));
   setInterval(() => show((idx + 1) % slides.length), 6000);
 }
+// 6. Industry news carousel — static cards, automatic horizontal rotation
+(function () {
+  var root = document.querySelector('[data-news-carousel]');
+  if (!root) return;
+
+  var viewport = root.querySelector('[data-news-viewport]');
+  var track = root.querySelector('.news-track');
+  var items = Array.prototype.slice.call(root.querySelectorAll('.news-slide'));
+  var prev = root.querySelector('[data-news-prev]');
+  var next = root.querySelector('[data-news-next]');
+  var status = root.querySelector('[data-news-status]');
+  if (!viewport || !track || items.length < 2) return;
+
+  var index = 0;
+  var timer = null;
+  var scrollFrame = null;
+  var motionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function metrics() {
+    var gap = parseFloat(window.getComputedStyle(track).gap) || 0;
+    var step = items[0].getBoundingClientRect().width + gap;
+    var visible = Math.max(1, Math.floor((viewport.clientWidth + gap) / step));
+    return { step: step, last: Math.max(0, items.length - visible) };
+  }
+
+  function updateStatus() {
+    if (status) status.textContent = String(index + 1).padStart(2, '0') + ' / ' + items.length;
+  }
+
+  function goTo(nextIndex, animate) {
+    var m = metrics();
+    index = Math.max(0, Math.min(nextIndex, m.last));
+    viewport.scrollTo({
+      left: index * m.step,
+      behavior: animate && !motionQuery.matches ? 'smooth' : 'auto'
+    });
+    updateStatus();
+  }
+
+  function showNext() {
+    var m = metrics();
+    goTo(index >= m.last ? 0 : index + 1, true);
+  }
+
+  function showPrevious() {
+    var m = metrics();
+    goTo(index <= 0 ? m.last : index - 1, true);
+  }
+
+  function stopAuto() {
+    if (timer) window.clearInterval(timer);
+    timer = null;
+  }
+
+  function startAuto() {
+    stopAuto();
+    if (!motionQuery.matches && !document.hidden) {
+      timer = window.setInterval(showNext, 4500);
+    }
+  }
+
+  if (prev) prev.addEventListener('click', function () { showPrevious(); startAuto(); });
+  if (next) next.addEventListener('click', function () { showNext(); startAuto(); });
+
+  root.addEventListener('mouseenter', stopAuto);
+  root.addEventListener('mouseleave', startAuto);
+  root.addEventListener('focusin', stopAuto);
+  root.addEventListener('focusout', function (e) {
+    if (!root.contains(e.relatedTarget)) startAuto();
+  });
+  viewport.addEventListener('touchstart', stopAuto, { passive: true });
+  viewport.addEventListener('touchend', startAuto, { passive: true });
+
+  viewport.addEventListener('scroll', function () {
+    if (scrollFrame) return;
+    scrollFrame = window.requestAnimationFrame(function () {
+      var m = metrics();
+      index = Math.max(0, Math.min(Math.round(viewport.scrollLeft / m.step), m.last));
+      updateStatus();
+      scrollFrame = null;
+    });
+  });
+
+  window.addEventListener('resize', function () { goTo(index, false); });
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) stopAuto(); else startAuto();
+  });
+  if (motionQuery.addEventListener) motionQuery.addEventListener('change', startAuto);
+  else motionQuery.addListener(startAuto);
+
+  goTo(0, false);
+  startAuto();
+})();
+
 /* ============================================
    Products Sidebar — Click-to-Expand Tree Menu
    ============================================ */
