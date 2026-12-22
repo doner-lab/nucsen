@@ -477,6 +477,31 @@ body {
 .breadcrumb { font-size: 13px; color: rgba(255,255,255,.6); margin-bottom: 16px; }
 .breadcrumb a { color: rgba(255,255,255,.75); }
 
+.page-hero--image {
+  position: relative;
+  background-size: cover;
+  background-position: center;
+}
+.page-hero--image::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(12,16,20,.92) 0%, rgba(12,16,20,.78) 38%, rgba(12,16,20,.38) 70%, rgba(12,16,20,.16) 100%);
+}
+.page-hero--image > .container-n {
+  position: relative;
+  z-index: 1;
+}
+.page-hero--image p { color: rgba(255,255,255,.88); }
+.page-hero--about {
+  background-image: url('../images/nav/about-manufacturing.jpg');
+  background-position: center 58%;
+}
+.page-hero--products {
+  background-image: url('../images/hero/products-catalog-banner.jpg');
+  background-position: center 52%;
+}
+
 /* ============ SPEC TABLE ============ */
 .specs-block {
   margin-top: 3.5rem;
