@@ -29,6 +29,7 @@ ehthumbs.db
 .tmp/
 temp/
 .cache/
+*.bak
 
 # Local files
 local-config.js

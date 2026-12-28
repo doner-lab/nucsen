@@ -104,6 +104,9 @@ body {
 }
 .hero-slide-bg {
   position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center;
   background-size: cover;
   background-position: center;
   transition: opacity .6s ease;
@@ -482,24 +485,31 @@ body {
   background-size: cover;
   background-position: center;
 }
+.page-hero-bg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .page-hero--image::before {
   content: "";
   position: absolute;
   inset: 0;
   background: linear-gradient(90deg, rgba(12,16,20,.92) 0%, rgba(12,16,20,.78) 38%, rgba(12,16,20,.38) 70%, rgba(12,16,20,.16) 100%);
+  z-index: 1;
 }
 .page-hero--image > .container-n {
   position: relative;
-  z-index: 1;
+  z-index: 2;
 }
 .page-hero--image p { color: rgba(255,255,255,.88); }
-.page-hero--about {
-  background-image: url('../images/nav/about-manufacturing.jpg');
-  background-position: center 58%;
+.page-hero--about .page-hero-bg {
+  object-position: center 58%;
 }
-.page-hero--products {
-  background-image: url('../images/hero/products-engineering-production-banner.jpg');
-  background-position: center 52%;
+.page-hero--products .page-hero-bg {
+  object-position: center 52%;
 }
 
 /* ============ SPEC TABLE ============ */
@@ -650,12 +660,13 @@ body {
 }
 
 /* ============ ANIMATIONS ============ */
-.fade-up {
+.fade-up { opacity: 1; transform: none; }
+.js .fade-up {
   opacity: 0;
   transform: translateY(16px);
   transition: opacity .5s ease, transform .5s ease;
 }
-.fade-up.is-visible { opacity: 1; transform: translateY(0); }
+.js .fade-up.is-visible { opacity: 1; transform: translateY(0); }
 
 /* ============================================
    KEYENCE-STYLE MEGA MENU NAV
@@ -796,11 +807,10 @@ body.is-mega-open::before {
   position: relative;
 }
 
-/* ===== LEFT SIDEBAR — Click-to-Expand Tree Menu (position:fixed, bulletproof) ===== */
+/* ===== LEFT SIDEBAR — sticky below header; starts at its natural spot below the hero ===== */
 .prod-layout > aside {
-  position: fixed;
-  left: 0;
-  top: 105px;                   /* ← exactly below 105px-tall header */
+  position: sticky;
+  top: 105px;                   /* sticks exactly below the 105px-tall header */
   width: 260px;
   height: calc(100vh - 105px);
   z-index: 40;                  /* below header z-index:50 */
@@ -816,10 +826,7 @@ body.is-mega-open::before {
   list-style: none;
 }
 
-/* Push RIGHT content area to the RIGHT of fixed sidebar */
-.prod-layout > .prod-content {
-  margin-left: 260px;
-}
+/* Right content area sits beside the in-flow sidebar (no extra margin needed) */
 .prod-sidebar::-webkit-scrollbar { width: 6px; }
 .prod-sidebar::-webkit-scrollbar-thumb { background: #ddd; border-radius: 3px; }
 .prod-sidebar-title {
@@ -994,6 +1001,11 @@ body.is-mega-open::before {
 /* ===== MOBILE ===== */
 @media (max-width: 968px) {
   .prod-layout { flex-direction: column; }
+  .prod-layout > aside {
+    position: static;
+    width: 100%;
+    height: auto;
+  }
   .prod-sidebar {
     position: static;
     width: 100%;
